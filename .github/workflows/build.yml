@@ -1,0 +1,127 @@
+name: Build Celebrate (website, Android, Windows)
+
+# Every push to main builds:
+#   - the website on GitHub Pages
+#   - the Android app (.apk)
+#   - the Windows app (.exe)
+# and puts the .apk and .exe on the Releases page.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    # GitHub Pages needs a public repository (or a paid GitHub plan); the apps still build without it.
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+        with: { enablement: true }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: www }
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run build
+      - name: Make the Android project
+        run: |
+          npx cap add android
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#FFFDF7' --splashBackgroundColor '#FFFDF7' || echo "icons skipped"
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />#' "$M"
+          # version shown on the phone: 1.0.<build number>
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+          npx cap sync android
+      - name: Build the APK
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          cd android && chmod +x gradlew
+          KS_CLEAN=$(printf '%s' "$KS_B64" | tr -cd 'A-Za-z0-9+/=')
+          export KS_PASS=$(printf '%s' "$KS_PASS" | tr -d ' \t\r\n"')
+          if [ -n "$KS_CLEAN" ] && printf '%s' "$KS_CLEAN" | base64 -d > app.keystore 2>/dev/null && keytool -list -keystore app.keystore -storepass "$KS_PASS" >/dev/null 2>&1; then
+            # signed with the same key every time, so phones can update without uninstalling
+            ALIAS=$(keytool -list -keystore app.keystore -storepass "$KS_PASS" | grep -i PrivateKeyEntry | head -1 | cut -d, -f1)
+            ./gradlew assembleRelease || { sleep 30; ./gradlew assembleRelease --refresh-dependencies; }
+            BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+            "$ANDROID_HOME/build-tools/$BT/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+            "$ANDROID_HOME/build-tools/$BT/apksigner" sign --ks app.keystore --ks-pass env:KS_PASS --ks-key-alias "$ALIAS" --key-pass env:KS_PASS --out ../Celebrate.apk aligned.apk
+            rm app.keystore; echo "Signed release build"
+          else
+            rm -f app.keystore
+            ./gradlew assembleDebug || { sleep 30; ./gradlew assembleDebug --refresh-dependencies; }
+            cp app/build/outputs/apk/debug/app-debug.apk ../Celebrate.apk
+          fi
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: Celebrate.apk }
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm version 1.0.${{ github.run_number }} --no-git-tag-version
+      - run: npm run pc:dist
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: "dist/*.exe" }
+
+  release:
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: android, path: files }
+      - uses: actions/download-artifact@v4
+        with: { name: windows, path: files }
+      - name: Same file names every time, so download links never change
+        run: |
+          cd files
+          for f in Celebrate-Setup-*.exe; do mv "$f" Celebrate-Setup.exe; done
+          for f in Celebrate-Portable-*.exe; do mv "$f" Celebrate-Portable.exe; done
+          ls -l
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Celebrate 1.0.${{ github.run_number }}
+          make_latest: true
+          body: |
+            ## Download Celebrate – Events & Memories
+
+            | | Download | |
+            |---|---|---|
+            | 📱 **Android phone** | [**Celebrate.apk**](https://github.com/${{ github.repository }}/releases/latest/download/Celebrate.apk) | Open the file and tap Install |
+            | 💻 **Windows computer** | [**Celebrate-Setup.exe**](https://github.com/${{ github.repository }}/releases/latest/download/Celebrate-Setup.exe) | Installs with a desktop icon |
+            | 💻 **Windows, no install** | [**Celebrate-Portable.exe**](https://github.com/${{ github.repository }}/releases/latest/download/Celebrate-Portable.exe) | Runs straight away |
+            | 🌐 **Browser** | [**Open the website**](https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/) | Any phone or computer |
+          files: files/*

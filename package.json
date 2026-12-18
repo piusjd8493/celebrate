@@ -1,0 +1,43 @@
+{
+  "name": "celebrate",
+  "version": "1.0.0",
+  "description": "Celebrate – Events & Memories: plan celebrations, design invitations, manage guests, RSVP and budget. Web, Android and Windows.",
+  "private": true,
+  "main": "electron/main.js",
+  "author": "Celebrate",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "npm run build && npx --yes http-server www -p 8080 -c-1",
+    "icons": "node scripts/icons.mjs",
+    "android:sync": "npm run build && npx cap sync android",
+    "pc": "npm run build && electron .",
+    "pc:dist": "npm run build && electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/share": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.0.0",
+    "sharp": "^0.35.6"
+  },
+  "build": {
+    "appId": "com.celebrate.events",
+    "productName": "Celebrate",
+    "directories": { "output": "dist" },
+    "files": ["electron/**", "www/**", "package.json", "!node_modules/**"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],
+      "icon": "www/icon-512.png"
+    },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "Celebrate", "artifactName": "Celebrate-Setup-${version}.exe" },
+    "portable": { "artifactName": "Celebrate-Portable-${version}.exe" }
+  }
+}

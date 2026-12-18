@@ -1,0 +1,10 @@
+{
+  "appId": "com.celebrate.events",
+  "appName": "Celebrate",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#B8935A" }
+  }
+}
