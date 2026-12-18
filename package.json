@@ -20,7 +20,8 @@
     "@capacitor/core": "^9.1.1",
     "@capacitor/filesystem": "^9.0.0",
     "@capacitor/local-notifications": "^9.0.0",
-    "@capacitor/share": "^9.0.2"
+    "@capacitor/share": "^9.0.2",
+    "firebase": "^13.5.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^9.1.1",
@@ -31,13 +32,41 @@
   "build": {
     "appId": "com.celebrate.events",
     "productName": "Celebrate",
-    "directories": { "output": "dist" },
-    "files": ["electron/**", "www/**", "package.json", "!node_modules/**"],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**",
+      "www/**",
+      "package.json",
+      "!node_modules/**"
+    ],
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "icon": "www/icon-512.png"
     },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "Celebrate", "artifactName": "Celebrate-Setup-${version}.exe" },
-    "portable": { "artifactName": "Celebrate-Portable-${version}.exe" }
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Celebrate",
+      "artifactName": "Celebrate-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Celebrate-Portable-${version}.exe"
+    }
   }
 }

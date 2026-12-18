@@ -1,0 +1,282 @@
+rules_version = '2';
+// Tanza data rules.
+// Each shop lives under tenants/<shop code>. Only devices that know the code can read or write it.
+// Nobody can list all shops.
+//
+// Subscriptions:
+//  - licenses/<shop code> { until } says how long a shop may use ShopPro. Only the app's developer
+//    (an account listed in admins/<uid>) can write it, or a shop can redeem an unused activation code.
+//  - codes/<CODE> { days, used } are activation codes made by the developer.
+//  - A new shop gets a free trial (TRIAL_DAYS) counted from the server's clock, so changing the phone's
+//    date does not help.
+//  - Shops made before subscriptions existed are free until LEGACY_END.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function licPath(shop) { return /databases/$(database)/documents/licenses/$(shop); }
+    function trialDays() {
+      let c = /databases/$(database)/documents/config/seller;
+      return exists(c) && get(c).data.get('trialDays', 7) is int ? get(c).data.get('trialDays', 7) : 7;
+    }
+    function trialOk(shop) {
+      let t = get(/databases/$(database)/documents/tenants/$(shop)).data;
+      return t.get('created', 0) is timestamp
+        ? request.time < t.created + duration.value(trialDays(), 'd') // free days for new shops, set in Tanza Admin
+        : request.time < timestamp.date(2027, 2, 1);                   // LEGACY_END
+    }
+    function active(shop) {
+      return exists(licPath(shop)) ? get(licPath(shop)).data.until > request.time : trialOk(shop);
+    }
+
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, write: if false;           // add the developer by hand in the Firebase console
+    }
+
+    match /tenants/{shop} {
+      allow get: if signedIn();
+      allow create: if signedIn() && shop.size() >= 10
+        && (shop.matches('LOGIN-.*') || request.resource.data.created == request.time);
+      allow update: if signedIn() && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['created']);
+      allow list: if isAdmin();               // the developer's admin app lists every shop
+      allow delete: if isAdmin();             // the developer can delete a shop for good
+
+      match /{sub}/{rest=**} {
+        allow read, write: if signedIn() && (isAdmin() || active(shop));
+      }
+      // messages and payments between a shop and Tanza: they work even when the shop's time has ended
+      match /support/{id} {
+        allow read: if signedIn();
+        allow create: if signedIn() && (isAdmin() || request.resource.data.from == 'shop');
+        allow update, delete: if isAdmin();
+      }
+      // in-app voice and video calls between a shop and Tanza: they work even when the shop's time has ended
+      match /scall/{id} {
+        allow read, create, update: if signedIn();
+        allow delete: if isAdmin();
+      }
+    }
+
+    match /licenses/{shop} {
+      allow get: if signedIn();
+      allow list: if isAdmin();
+      allow delete: if isAdmin();
+      // the developer can set anything; a shop can only add the days of an unused code it redeems in the same write
+      allow create, update: if isAdmin() || (
+        signedIn()
+        && request.resource.data.keys().hasOnly(['until', 'code', 'at', 'plan'])
+        && request.resource.data.code is string
+        && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.used == ''
+        && getAfter(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.used == shop
+        && request.resource.data.until is timestamp
+        && request.resource.data.until > request.time
+        && request.resource.data.until <=
+             ((resource != null && resource.data.until > request.time) ? resource.data.until : request.time)
+             + duration.value(get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.days + 1, 'd')
+      );
+    }
+
+    match /config/{doc} {
+      allow get: if signedIn() && (doc != 'private' || isAdmin());   // config/private holds the developer's own notes
+      allow write: if isAdmin();
+    }
+
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow list, create, delete: if isAdmin();
+      // a shop marks an unused code as used by itself, together with its licence
+      allow update: if isAdmin() || (
+        signedIn()
+        && resource.data.used == ''
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedAt'])
+        && request.resource.data.used is string && request.resource.data.used.size() >= 10
+        && request.resource.data.usedAt == request.time
+        && getAfter(licPath(request.resource.data.used)).data.code == code
+      );
+    }
+
+    // ---------- Buyers and the marketplace ----------
+    // market/<customer code> is a business's public page: name, photos, products and selling prices only.
+    // The customer code is NOT the secret business code. A device proves it belongs to the business by
+    // writing market/<code>/staff/<its uid> with the business code; the rule checks that business really uses that customer code.
+    function isShop(pub) { return signedIn() && exists(/databases/$(database)/documents/market/$(pub)/staff/$(request.auth.uid)); }
+
+    match /market/{pub} {
+      allow get: if signedIn();
+      allow list: if signedIn() && resource.data.listed == true;
+      allow write: if isShop(pub);
+
+      match /staff/{uid} {
+        allow get: if signedIn() && request.auth.uid == uid;
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && request.resource.data.t is string && request.resource.data.sid is string
+          && get(/databases/$(database)/documents/tenants/$(request.resource.data.t)/shops/$(request.resource.data.sid)).data.settings.pub == pub;
+        allow delete: if signedIn() && request.auth.uid == uid;
+      }
+      match /items/{id} {
+        allow read: if signedIn();
+        allow write: if isShop(pub);
+      }
+      match /img/{id} {
+        allow read: if signedIn();
+        allow write: if isShop(pub);
+      }
+      match /orders/{id} {
+        allow get: if signedIn() && (isShop(pub) || resource.data.buyer == request.auth.uid);
+        allow list: if isShop(pub);
+        allow create: if signedIn() && request.resource.data.buyer == request.auth.uid
+          && request.resource.data.status == 'new' && request.resource.data.paid == false
+          && exists(/databases/$(database)/documents/market/$(pub));
+        // the business changes anything; the buyer may only say they paid, or cancel while the order is new
+        allow update: if isShop(pub) || (signedIn() && resource.data.buyer == request.auth.uid
+          && request.resource.data.buyer == resource.data.buyer
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bpaid', 'status', 'cancelBy', 'upd'])
+          && (request.resource.data.status == resource.data.status
+              || (resource.data.status == 'new' && request.resource.data.status == 'cancelled' && request.resource.data.cancelBy == 'b')));
+        allow delete: if false;
+      }
+      match /chats/{buyer} {
+        allow read, write: if isShop(pub) || (signedIn() && request.auth.uid == buyer);
+        match /msgs/{id} {
+          allow read, create: if isShop(pub) || (signedIn() && request.auth.uid == buyer);
+          allow update, delete: if false;
+        }
+      }
+    }
+
+    // a buyer's own profile: name, phone, saved businesses
+    match /buyers/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+  
+    // ======================= Celebrate (collections named cel_*) =======================
+    // Paste this block inside Tanza's rules, just above the last two closing braces.
+    // It uses signedIn() and isAdmin() from Tanza's rules (admins/<uid> = the app owner).
+    function celRole(e) { return e.members.get(request.auth.uid, {}).get('role', 'member'); }
+    function celEv(id) { return get(/databases/$(database)/documents/cel_events/$(id)).data; }
+    function celMember(id) {
+      return signedIn() && exists(/databases/$(database)/documents/cel_events/$(id))
+        && request.auth.uid in celEv(id).memberUids;
+    }
+    function celRoleIn(id, roles) { return celMember(id) && celRole(celEv(id)) in roles; }
+    function celNotAnon() { return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+
+    match /cel_users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow get, list: if isAdmin();
+    }
+
+    match /cel_events/{id} {
+      allow get: if isAdmin() || (signedIn() && request.auth.uid in resource.data.memberUids);
+      allow list: if isAdmin() || (signedIn() && request.auth.uid in resource.data.memberUids);
+      allow create: if celNotAnon() && request.resource.data.owner == request.auth.uid
+        && request.resource.data.memberUids == [request.auth.uid];
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+      // members: anything but the owner; only the organiser, chair and secretary change the committee
+      // (anyone may take themselves out)
+      allow update: if signedIn() && request.auth.uid in resource.data.memberUids
+        && request.resource.data.owner == resource.data.owner
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['members', 'memberUids'])
+            || celRole(resource.data) in ['owner', 'chair', 'secretary']
+            || (!(request.auth.uid in request.resource.data.memberUids)
+                && request.resource.data.memberUids.size() == resource.data.memberUids.size() - 1
+                && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([request.auth.uid])));
+      // joining with the committee code: adds only yourself, as a plain member
+      allow update: if celNotAnon() && !(request.auth.uid in resource.data.memberUids)
+        && request.resource.data.joinedWith == resource.data.joinCode
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids', 'members', 'joinedWith'])
+        && request.resource.data.memberUids.hasAll(resource.data.memberUids)
+        && request.resource.data.memberUids.size() == resource.data.memberUids.size() + 1
+        && request.auth.uid in request.resource.data.memberUids
+        && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([request.auth.uid])
+        && request.resource.data.members[request.auth.uid].role == 'member';
+
+      // guests, contributors, expenses, tasks, committee, messages
+      match /{kind}/{doc} {
+        allow read: if isAdmin() || celMember(id);
+        allow write: if celMember(id) && !(kind in ['payments', 'log', 'rsvps']);
+      }
+      // money received: never deleted. A wrong payment is cancelled (status "voided") with a reason.
+      match /payments/{doc} {
+        allow create: if celMember(id) && request.resource.data.amount is number && request.resource.data.amount > 0
+          && (request.resource.data.status == 'pending' || celRoleIn(id, ['owner', 'chair', 'treasurer']));
+        allow update: if celRoleIn(id, ['owner', 'chair', 'treasurer', 'finance'])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'confirmedBy', 'confirmedAt', 'voidReason', 'voidBy', 'voidAt', 'receiptSent'])
+          && resource.data.status != 'voided';
+        allow delete: if false;
+      }
+      // history: written once, never changed or deleted
+      match /log/{doc} {
+        allow create: if celMember(id) && request.resource.data.by.uid == request.auth.uid;
+        allow update, delete: if false;
+      }
+      // RSVP replies from the public invitation page (guests sign in anonymously)
+      match /rsvps/{doc} {
+        allow create: if signedIn() && exists(/databases/$(database)/documents/cel_events/$(id))
+          && request.resource.data.keys().hasOnly(['at', 'g', 'name', 'answer', 'count', 'msg', 'phone'])
+          && request.resource.data.answer in ['yes', 'maybe', 'no'];
+        allow update: if celMember(id) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['applied']);
+        allow delete: if false;
+      }
+    }
+
+    // committee codes -> event
+    match /cel_joins/{code} {
+      allow get: if signedIn();
+      allow create: if celNotAnon() && request.resource.data.by == request.auth.uid && celMember(request.resource.data.ev);
+      allow update, delete: if false;
+    }
+
+    // subscriptions
+    match /cel_licenses/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list, delete: if isAdmin();
+      // the owner sets anything; a user adds only the days of an unused code they redeem in the same write
+      allow create, update: if isAdmin() || (
+        signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['until', 'plan', 'code', 'at', 'name', 'login'])
+        && request.resource.data.code is string
+        && get(/databases/$(database)/documents/cel_codes/$(request.resource.data.code)).data.used == ''
+        && getAfter(/databases/$(database)/documents/cel_codes/$(request.resource.data.code)).data.used == uid
+        && request.resource.data.plan == get(/databases/$(database)/documents/cel_codes/$(request.resource.data.code)).data.plan
+        && request.resource.data.until is number
+        && request.resource.data.until <=
+             ((resource != null && resource.data.until > request.time.toMillis()) ? resource.data.until : request.time.toMillis())
+             + (get(/databases/$(database)/documents/cel_codes/$(request.resource.data.code)).data.days + 1) * 86400000
+      );
+    }
+    match /cel_codes/{code} {
+      allow get: if signedIn();
+      allow list, create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        signedIn() && resource.data.used == ''
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedAt', 'usedBy'])
+        && request.resource.data.used == request.auth.uid
+        && getAfter(/databases/$(database)/documents/cel_licenses/$(request.auth.uid)).data.code == code
+      );
+    }
+    match /cel_payreqs/{id} {
+      allow create: if celNotAnon() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'pending';
+      allow get, list: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+    match /cel_config/{doc} {
+      allow get: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /cel_announce/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /cel_support/{id} {
+      allow create: if celNotAnon() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'open';
+      allow get, list: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replies', 'status', 'seenAdmin']));
+      allow delete: if isAdmin();
+    }
+    // ===================== end of Celebrate =====================
+  }
+}

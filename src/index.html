@@ -14,10 +14,25 @@
 <body>
 <div id="app"></div>
 <script src="config.js"></script>
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="i18n.js"></script>
+<script src="i18n/sw.js"></script>
+<script src="i18n/fr.js"></script>
+<script src="i18n/es.js"></script>
+<script src="i18n/pt.js"></script>
+<script src="i18n/ar.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="store.js"></script>
 <script src="invite.js"></script>
 <script src="app.js"></script>
+<script src="team.js"></script>
+<script src="michango.js"></script>
+<script src="budget.js"></script>
+<script src="reports.js"></script>
+<script src="account.js"></script>
 <script>
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });

@@ -1,44 +1,48 @@
 # Celebrate – Events & Memories
 
-Plan engagements, weddings, birthdays, graduations, baby showers, anniversaries and every other celebration in one place.
-One app for **the web, Android phones and Windows computers**. Design: champagne gold, ivory white and soft beige.
+Plan engagements, weddings, birthdays, graduations, send-offs, baby showers, anniversaries and every other celebration in one place, together with your committee.
+One app for **the web, Android phones and Windows computers**, plus **Celebrate Admin** for the owner. Design: champagne gold, ivory white and soft beige.
+Languages: English, Kiswahili, Français, Español, Português, العربية (right-to-left).
 
-## Phase 1 (this version)
+## What it does
 
 | Feature | What it does |
 | --- | --- |
-| Accounts | Register and log in with phone number or email. Choose *I'm planning a celebration* or *I offer services* (service providers get a business profile ready for the Phase 2 marketplace). |
-| Dashboard | Welcome, next celebration with live countdown, upcoming events, guests invited, confirmed, planning progress, budget overview, recent invitations, reminders. |
-| Events | Create, edit and delete: type, name, host, date, time, location, theme, expected guests, budget, description. |
-| Invitation designer | 8 designs (4 free, 4 premium), your photo, names, message, Bible verse (English and Kiswahili), 6 fonts, 8 colours + your own, QR code to the RSVP page, download as **PNG** or **PDF**, share by **WhatsApp**, **SMS** or any app. |
-| Guests & RSVP | Add guests, import (phone contacts, .vcf/.csv file, or paste a list), groups (family, friends, colleagues…), accompanying guests, send one by one by WhatsApp/SMS with a personal RSVP link, track *not sent / sent / delivered*, record replies, attendance report (print/PDF or Excel/CSV). |
-| RSVP page | Guests open the link or scan the QR code, see the details and countdown, answer Yes / Maybe / No and how many are coming; the reply goes to the host by WhatsApp or SMS with a code. The host pastes replies in **Record replies** and the guest list updates. |
-| Countdown | Days, hours, minutes and seconds on the dashboard, the event and the RSVP page. |
-| Budget | Categories (venue, catering, decoration, photography, clothing, entertainment, transport, miscellaneous); estimated, actual, paid, still to pay, remaining budget, spending by category. |
-| Checklist | A ready planning checklist for each type of event, with suggested dates; add your own tasks. |
-| Reminders | Days to the event, guests not invited or not replied, payments due, overdue tasks. Alerts on the phone (even when the app is closed) and on the computer. |
-| Plans | Free, Standard, Premium and Business. Payments are not connected yet: during testing every plan can be tried for free. |
+| Accounts | Log in with a phone number (any country code) or email. Online accounts sync on every phone and computer (Firebase, same project as Tanza, collections named `cel_*`). Works offline and sends changes when the internet returns. |
+| Committee | Organiser, chairperson, secretary, treasurer, finance, food, decoration, transport and entertainment committees, members. Join by code or link. Each role has its own permissions. |
+| Michango (contributions) | Pledges with deadlines, payments in installments, balance per person, M-Pesa, Airtel Money, Mixx by Yas, HaloPesa, bank, cash, card. Transaction codes checked for duplicates, receipt photos, payments by members wait for the treasurer, thank-you receipts, statements, import from contacts/guests/a pasted list. |
+| Money history | Payments can never be deleted, only cancelled with a reason. Every money change and committee action goes into a history that can't be edited (enforced by the database rules). |
+| Budget | Categories with limits, estimated vs actual, paid and still to pay, supplier phone and due dates, receipts and contracts, approval of large expenses, overspend alerts. |
+| Progress | Tasks with the responsible person, deadline, estimated and actual cost, status, notes and photo; achievements; a readiness score (tasks, money, invitations, suppliers). |
+| Reminders & reports | Payment reminders (before the deadline, repeated, after the deadline), task reminders, supplier payments, quiet hours, message wording in English/Kiswahili/French, weekly/monthly committee report by WhatsApp, full report to print/PDF, CSV. Each message opens WhatsApp or SMS ready to send. |
+| Invitations & RSVP | 8 designs, photo, QR code, PNG/PDF, personal RSVP links; replies come back into the app live (online) or by WhatsApp/SMS code. |
+| Plans | Free, Standard, Premium, Business. Pay by mobile money and send the transaction code, or use a code. Prices and payment instructions are set in Celebrate Admin. |
+| Help | News from the team, messages to support with replies, WhatsApp support, common questions. |
+| Celebrate Admin | Approve or reject payments (opens the plan), make codes, users and their plans, events summary, news, support messages, prices and payment instructions. |
 
-Data is kept on each device in this version (with Backup/Restore in Profile). Online accounts that sync between devices and live RSVP come with the online backend.
+## Fully automatic WhatsApp
+
+Today every reminder opens in WhatsApp or SMS ready to send with one tap. Sending with no tap at all needs the official WhatsApp Business Platform (a Meta business account, a business phone number and approved templates) and a small server. When those exist, the same messages can be sent automatically.
+
+## Set-up for the owner
+
+1. **Firestore rules**: paste `firebase/celebrate.rules` into the Tanza rules in the Firebase console (just above the last two closing braces), or publish `firebase/firestore.rules`, which is Tanza's rules plus the Celebrate block.
+2. **Sign-in methods** (Firebase console → Authentication): Email/Password (already on for Tanza) and **Anonymous** (for guests' RSVP replies).
+3. **Admin**: Celebrate Admin uses the same admin account as Tanza Admin (`admins/<uid>`).
+4. **Android signing**: add repository secrets `ANDROID_KEYSTORE_B64` and `ANDROID_KEYSTORE_PASSWORD` so every APK updates over the old one.
 
 ## Download
 
-Open **Releases** and download `Celebrate.apk` (Android), `Celebrate-Setup.exe` or `Celebrate-Portable.exe` (Windows), or open the website.
+Open **Releases**: `Celebrate.apk`, `Celebrate-Setup.exe`, `Celebrate-Portable.exe`, `Celebrate-Admin.apk`, `Celebrate-Admin-Setup.exe`, or open the website (`admin.html` for the admin).
 
 ## For developers
 
 ```bash
-npm ci
-npm run build     # makes www/ from src/ (also www/celebrate-single.html, the whole app in one file)
-npm run serve     # website on http://localhost:8080
-npm run pc        # computer app (Electron)
-npm run icons     # PNG icons from src/logo.svg
+npm install
+npm run build            # www/ (website, Android and Windows use it) + www/celebrate-single.html (offline preview)
+npx serve www            # open http://localhost:3000 (add ?local=1 to keep data on the device only)
+npm run pc               # Windows/Mac/Linux app
+python3 scripts/i18n-build.py   # rebuild src/i18n/*.js from scripts/i18n-src/*.txt
 ```
 
-- `src/index.html`, `src/app.css`, `src/app.js` – the app screens.
-- `src/store.js` – accounts and data (local now; the only file to change for an online backend).
-- `src/invite.js` – invitation designs, QR code, PNG/PDF export.
-- `src/config.js` – the website address used in RSVP links and QR codes from the phone and PC apps.
-- `electron/` – the Windows app. `capacitor.config.json` – the Android app.
-- `.github/workflows/build.yml` – on every push to `main`: website to GitHub Pages, APK and .exe to Releases.
-- Fonts: Great Vibes, Playfair Display, Cormorant Garamond, Dancing Script, Montserrat, Cinzel (SIL Open Font License). QR code: qrcode-generator by Kazuhiko Arase (MIT).
+Files: `src/store.js` (accounts and data), `src/app.js` (screens), `src/team.js` (committee, tasks, readiness), `src/michango.js` (contributions), `src/budget.js`, `src/reports.js` (reminders and reports), `src/account.js` (plans and help), `src/invite.js` (invitation drawing), `src/admin.js` (Celebrate Admin), `firebase/` (rules).

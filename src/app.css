@@ -95,6 +95,8 @@ h1 { font-size: 26px; } h2 { font-size: 20px; } h3 { font-size: 17px; }
 .grid { display: grid; gap: 14px; }
 .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid > .btn { white-space: normal; text-align: center; line-height: 1.2; padding: 8px 12px; }
 @media (min-width: 700px) { .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .md-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .md-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .lg-g3 { grid-template-columns: 2fr 1fr; } }
 .row { display: flex; align-items: center; gap: 10px; }

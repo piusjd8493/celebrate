@@ -1,0 +1,125 @@
+a celebration|sherehe|une fête|una celebración|uma celebração|مناسبة
+active event|sherehe hai|événement actif|evento activo|evento ativo|مناسبة نشطة
+added by {p}|imeongezwa na {p}|ajouté par {p}|añadido por {p}|adicionado por {p}|أضافه {p}
+before the celebration|kabla ya sherehe|avant la fête|antes de la celebración|antes da celebração|قبل المناسبة
+decor, photos, food…|mapambo, picha, chakula…|déco, photos, repas…|decoración, fotos, comida…|decoração, fotos, comida…|زينة، تصوير، طعام…
+feature free.|bure.|gratuitement.|gratis.|de graça.|مجانًا.
+from the committee|kutoka kamati|du comité|del comité|do comitê|من اللجنة
+gets your reply. 💛|apate jibu lako. 💛|reçoive votre réponse. 💛|reciba tu respuesta. 💛|receba sua resposta. 💛|ردك. 💛
+guests per event.|wageni kwa kila sherehe.|invités par événement.|invitados por evento.|convidados por evento.|ضيفًا لكل مناسبة.
+in one beautiful place|mahali pamoja pazuri|dans un seul bel endroit|en un solo lugar hermoso|em um só lugar lindo|في مكان واحد جميل
+is now|sasa ni|est maintenant|es ahora|agora é|أصبح الآن
+over by {m}|imezidi kwa {m}|dépassé de {m}|excedido en {m}|excedido em {m}|تجاوز بمقدار {m}
+plan allows|kifurushi kinaruhusu|la formule permet|el plan permite|o plano permite|تسمح الخطة بـ
+recorded by {p}|imerekodiwa na {p}|enregistré par {p}|registrado por {p}|registrado por {p}|سجّله {p}
+requested by {p}|imeombwa na {p}|demandé par {p}|solicitado por {p}|solicitado por {p}|طلبه {p}
+tasks done for|kazi zimekamilika kwa|tâches faites pour|tareas hechas para|tarefas feitas para|مهام منجزة لـ
+the host|mwenyeji|l'hôte|el anfitrión|o anfitrião|المضيف
+to pay|ya kulipa|à payer|por pagar|a pagar|للدفع
+to send personal links.|ili kutuma viungo binafsi.|pour envoyer des liens personnels.|para enviar enlaces personales.|para enviar links pessoais.|لإرسال روابط شخصية.
+unpaid pledges|ahadi hazijalipwa|promesses non payées|promesas sin pagar|promessas não pagas|وعود غير مدفوعة
+you are invited|umealikwa|vous êtes invité|estás invitado|você está convidado|أنت مدعو
+your celebration|sherehe yako|votre fête|tu celebración|sua celebração|مناسبتك
+{c} is over its limit by {m} ({e}).|{c} imezidi kikomo kwa {m} ({e}).|{c} dépasse sa limite de {m} ({e}).|{c} supera su límite en {m} ({e}).|{c} passou do limite em {m} ({e}).|{c} تجاوزت حدها بمقدار {m} ({e}).
+{event} Committee|Kamati ya {event}|Comité de {event}|Comité de {event}|Comitê de {event}|لجنة {event}
+{e} is tomorrow.|{e} ni kesho.|{e}, c'est demain.|{e} es mañana.|{e} é amanhã.|{e} غدًا.
+{e} is {m} over budget.|{e} imezidi bajeti kwa {m}.|{e} dépasse le budget de {m}.|{e} supera el presupuesto en {m}.|{e} passou do orçamento em {m}.|{e} تجاوزت الميزانية بمقدار {m}.
+{m} still to pay suppliers for {e}.|{m} bado kulipa wasambazaji wa {e}.|Il reste {m} à payer aux fournisseurs pour {e}.|Faltan {m} por pagar a proveedores de {e}.|Faltam {m} a pagar aos fornecedores de {e}.|متبقٍ {m} للمورّدين في {e}.
+{n} already has this phone number. Open their record to add a payment.|{n} tayari ana namba hii ya simu. Fungua taarifa zake kuongeza malipo.|{n} a déjà ce numéro. Ouvrez sa fiche pour ajouter un paiement.|{n} ya tiene este número. Abre su ficha para añadir un pago.|{n} já tem este número. Abra o registro para adicionar um pagamento.|{n} لديه هذا الرقم بالفعل. افتح سجله لإضافة دفعة.
+{n} contributors added|Wachangiaji {n} wameongezwa|{n} contributeurs ajoutés|{n} contribuyentes añadidos|{n} contribuintes adicionados|تمت إضافة {n} مساهمين
+{n} days to {e}.|Siku {n} kufikia {e}.|J-{n} avant {e}.|Faltan {n} días para {e}.|Faltam {n} dias para {e}.|{n} يومًا على {e}.
+{n} expenses are waiting for your approval in {e}.|Gharama {n} zinasubiri idhini yako kwenye {e}.|{n} dépenses attendent votre validation dans {e}.|{n} gastos esperan tu aprobación en {e}.|{n} despesas aguardam sua aprovação em {e}.|{n} مصروفات بانتظار موافقتك في {e}.
+{n} guests haven't received the invitation for {e}.|Wageni {n} hawajapokea mwaliko wa {e}.|{n} invités n'ont pas reçu l'invitation pour {e}.|{n} invitados no han recibido la invitación de {e}.|{n} convidados não receberam o convite de {e}.|{n} ضيوف لم يستلموا دعوة {e}.
+{n} guests haven't replied for {e}.|Wageni {n} hawajajibu kwa {e}.|{n} invités n'ont pas répondu pour {e}.|{n} invitados no han respondido para {e}.|{n} convidados não responderam para {e}.|{n} ضيوف لم يردوا على {e}.
+{n} payment reminders are ready to send for {e}.|Vikumbusho {n} vya malipo viko tayari kutumwa kwa {e}.|{n} rappels de paiement sont prêts pour {e}.|{n} recordatorios de pago listos para {e}.|{n} lembretes de pagamento prontos para {e}.|{n} تذكيرات دفع جاهزة للإرسال لـ {e}.
+{n} payments are waiting for the treasurer to confirm.|Malipo {n} yanasubiri mweka hazina athibitishe.|{n} paiements attendent la confirmation du trésorier.|{n} pagos esperan la confirmación del tesorero.|{n} pagamentos aguardam a confirmação do tesoureiro.|{n} دفعات بانتظار تأكيد أمين الصندوق.
+{n} supplier payments due within a week for {e} (e.g. {s}).|Malipo {n} ya wasambazaji ndani ya wiki kwa {e} (mf. {s}).|{n} paiements fournisseurs dus sous une semaine pour {e} (ex. {s}).|{n} pagos a proveedores vencen en una semana para {e} (p. ej. {s}).|{n} pagamentos a fornecedores vencem em uma semana para {e} (ex. {s}).|{n} مدفوعات للمورّدين خلال أسبوع لـ {e} (مثل {s}).
+{n} task reminders are ready to send for {e}.|Vikumbusho {n} vya kazi viko tayari kutumwa kwa {e}.|{n} rappels de tâches sont prêts pour {e}.|{n} recordatorios de tareas listos para {e}.|{n} lembretes de tarefas prontos para {e}.|{n} تذكيرات مهام جاهزة للإرسال لـ {e}.
+{n} tasks overdue for {e}: {t}|Kazi {n} zimechelewa kwa {e}: {t}|{n} tâches en retard pour {e} : {t}|{n} tareas atrasadas para {e}: {t}|{n} tarefas atrasadas para {e}: {t}|{n} مهام متأخرة لـ {e}: {t}
+{p} completed: {t}|{p} amekamilisha: {t}|{p} a terminé : {t}|{p} completó: {t}|{p} concluiu: {t}|{p} أنجز: {t}
+{p} plan|Kifurushi {p}|Formule {p}|Plan {p}|Plano {p}|خطة {p}
+{p} plan is on ✨|Kifurushi {p} kimewashwa ✨|La formule {p} est active ✨|El plan {p} está activo ✨|O plano {p} está ativo ✨|خطة {p} مفعّلة ✨
+{p} plan until {d}|Kifurushi {p} hadi {d}|Formule {p} jusqu'au {d}|Plan {p} hasta el {d}|Plano {p} até {d}|خطة {p} حتى {d}
+{p}% of invitations sent|{p}% ya mialiko imetumwa|{p} % des invitations envoyées|{p}% de invitaciones enviadas|{p}% dos convites enviados|تم إرسال {p}% من الدعوات
+{p}% of pledged contributions collected|{p}% ya michango iliyoahidiwa imekusanywa|{p} % des contributions promises collectées|{p}% de las contribuciones prometidas recaudadas|{p}% das contribuições prometidas arrecadadas|تم تحصيل {p}% من المساهمات الموعودة
+“{e}” and its guests, contributions, budget and tasks will be removed for everyone in the committee. This can't be undone.|“{e}” pamoja na wageni, michango, bajeti na kazi zake zitaondolewa kwa kila mjumbe wa kamati. Hili haliwezi kurudishwa.|« {e} » et ses invités, contributions, budget et tâches seront supprimés pour tout le comité. Action irréversible.|“{e}” y sus invitados, contribuciones, presupuesto y tareas se eliminarán para todo el comité. No se puede deshacer.|“{e}” e seus convidados, contribuições, orçamento e tarefas serão removidos para todo o comitê. Não pode ser desfeito.|ستُحذف “{e}” مع ضيوفها ومساهماتها وميزانيتها ومهامها لكل أعضاء اللجنة. لا يمكن التراجع.
+✅ Yes, I will attend|✅ Ndiyo, nitahudhuria|✅ Oui, je serai là|✅ Sí, asistiré|✅ Sim, vou comparecer|✅ نعم، سأحضر
+❌ Sorry, I can't attend|❌ Samahani, sitaweza kuhudhuria|❌ Désolé, je ne pourrai pas venir|❌ Lo siento, no podré asistir|❌ Desculpe, não poderei ir|❌ آسف، لن أتمكن من الحضور
+🎉 I'm planning|🎉 Ninapanga|🎉 J'organise|🎉 Estoy organizando|🎉 Estou planejando|🎉 أخطط
+💼 I offer services|💼 Natoa huduma|💼 Je propose des services|💼 Ofrezco servicios|💼 Ofereço serviços|💼 أقدّم خدمات
+🤔 Maybe, I will confirm later|🤔 Labda, nitathibitisha baadaye|🤔 Peut-être, je confirmerai plus tard|🤔 Quizás, confirmaré después|🤔 Talvez, confirmo depois|🤔 ربما، سأؤكد لاحقًا
+Up to 50 guests and 50 contributors per event|Hadi wageni 50 na wachangiaji 50 kwa kila sherehe|Jusqu'à 50 invités et 50 contributeurs par événement|Hasta 50 invitados y 50 contribuyentes por evento|Até 50 convidados e 50 contribuintes por evento|حتى 50 ضيفًا و50 مساهمًا لكل مناسبة
+Budget, checklist and reminders|Bajeti, orodha ya kazi na vikumbusho|Budget, liste de tâches et rappels|Presupuesto, lista de tareas y recordatorios|Orçamento, lista de tarefas e lembretes|الميزانية وقائمة المهام والتذكيرات
+Standard|Standard|Standard|Estándar|Padrão|القياسية
+Up to 400 guests and 400 contributors|Hadi wageni 400 na wachangiaji 400|Jusqu'à 400 invités et 400 contributeurs|Hasta 400 invitados y 400 contribuyentes|Até 400 convidados e 400 contribuintes|حتى 400 ضيف و400 مساهم
+All invitation designs, no Celebrate mark|Miundo yote ya mialiko, bila alama ya Celebrate|Tous les modèles d'invitation, sans marque Celebrate|Todos los diseños, sin marca de Celebrate|Todos os modelos de convite, sem marca do Celebrate|كل تصاميم الدعوات بلا علامة Celebrate
+Contribution receipts and reports|Risiti za michango na ripoti|Reçus de contributions et rapports|Recibos de contribuciones e informes|Recibos de contribuições e relatórios|إيصالات المساهمات والتقارير
+Unlimited events, guests and contributors|Sherehe, wageni na wachangiaji bila kikomo|Événements, invités et contributeurs illimités|Eventos, invitados y contribuyentes ilimitados|Eventos, convidados e contribuintes ilimitados|مناسبات وضيوف ومساهمون بلا حدود
+Unlimited committee members|Wajumbe wa kamati bila kikomo|Membres du comité illimités|Miembros del comité ilimitados|Membros do comitê ilimitados|أعضاء لجنة بلا حدود
+Weekly and monthly reports for the committee|Ripoti za kila wiki na mwezi kwa kamati|Rapports hebdomadaires et mensuels pour le comité|Informes semanales y mensuales para el comité|Relatórios semanais e mensais para o comitê|تقارير أسبوعية وشهرية للجنة
+Animated video invitations (coming)|Mialiko ya video (inakuja)|Invitations vidéo animées (bientôt)|Invitaciones en video animadas (próximamente)|Convites em vídeo animados (em breve)|دعوات فيديو متحركة (قريبًا)
+Priority support|Msaada wa kipaumbele|Assistance prioritaire|Soporte prioritario|Suporte prioritário|دعم ذو أولوية
+Business|Business|Business|Business|Business|الأعمال
+Everything in Premium|Kila kitu cha Premium|Tout ce qu'offre Premium|Todo lo de Premium|Tudo do Premium|كل ما في Premium
+Business profile and portfolio|Wasifu wa biashara na kazi|Profil professionnel et portfolio|Perfil de negocio y portafolio|Perfil de negócio e portfólio|الملف التجاري ومعرض الأعمال
+Listed in the marketplace (coming)|Kuorodheshwa sokoni (inakuja)|Présent sur la place de marché (bientôt)|En el mercado (próximamente)|Listado no marketplace (em breve)|الظهور في السوق (قريبًا)
+For planners: manage your clients' events|Kwa wapangaji: simamia sherehe za wateja wako|Pour les organisateurs : gérez les événements de vos clients|Para organizadores: gestiona los eventos de tus clientes|Para cerimonialistas: gerencie os eventos dos clientes|لمنظمي الحفلات: أدِر مناسبات عملائك
+Storage is full. Use smaller photos or delete old events.|Hifadhi imejaa. Tumia picha ndogo au futa sherehe za zamani.|Stockage plein. Utilisez des photos plus petites ou supprimez d'anciens événements.|Almacenamiento lleno. Usa fotos más pequeñas o borra eventos antiguos.|Armazenamento cheio. Use fotos menores ou exclua eventos antigos.|التخزين ممتلئ. استخدم صورًا أصغر أو احذف مناسبات قديمة.
+Type a valid phone number or email address.|Andika namba ya simu au barua pepe sahihi.|Saisissez un numéro ou un e-mail valide.|Escribe un teléfono o correo válido.|Digite um telefone ou e-mail válido.|اكتب رقم هاتف أو بريدًا صحيحًا.
+An account with this phone or email already exists. Log in instead.|Akaunti yenye simu au barua pepe hii ipo tayari. Ingia badala yake.|Un compte existe déjà avec ce numéro ou cet e-mail. Connectez-vous.|Ya existe una cuenta con este teléfono o correo. Inicia sesión.|Já existe uma conta com este telefone ou e-mail. Entre nela.|يوجد حساب بهذا الهاتف أو البريد. سجّل الدخول بدلًا من ذلك.
+Wrong phone/email or password.|Simu/barua pepe au nenosiri si sahihi.|Téléphone/e-mail ou mot de passe incorrect.|Teléfono/correo o contraseña incorrectos.|Telefone/e-mail ou senha incorretos.|الهاتف/البريد أو كلمة المرور غير صحيحة.
+Wrong password. Try again.|Nenosiri si sahihi. Jaribu tena.|Mot de passe incorrect. Réessayez.|Contraseña incorrecta. Inténtalo de nuevo.|Senha incorreta. Tente de novo.|كلمة المرور خاطئة. حاول مجددًا.
+No account found with this phone or email. Create an account first.|Hakuna akaunti yenye simu au barua pepe hii. Fungua akaunti kwanza.|Aucun compte avec ce numéro ou cet e-mail. Créez d'abord un compte.|No hay cuenta con este teléfono o correo. Crea una cuenta primero.|Nenhuma conta com este telefone ou e-mail. Crie uma conta primeiro.|لا يوجد حساب بهذا الهاتف أو البريد. أنشئ حسابًا أولًا.
+Too many tries. Wait a few minutes and try again.|Majaribio mengi mno. Subiri dakika chache kisha jaribu tena.|Trop d'essais. Attendez quelques minutes et réessayez.|Demasiados intentos. Espera unos minutos e inténtalo de nuevo.|Muitas tentativas. Espere alguns minutos e tente de novo.|محاولات كثيرة. انتظر بضع دقائق وحاول مجددًا.
+No internet. Connect and try again.|Hakuna intaneti. Unganisha kisha jaribu tena.|Pas d'internet. Connectez-vous et réessayez.|Sin internet. Conéctate e inténtalo de nuevo.|Sem internet. Conecte-se e tente de novo.|لا يوجد إنترنت. اتصل وحاول مجددًا.
+The password must have at least 6 characters.|Nenosiri linapaswa kuwa na herufi angalau 6.|Le mot de passe doit avoir au moins 6 caractères.|La contraseña debe tener al menos 6 caracteres.|A senha deve ter pelo menos 6 caracteres.|يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.
+Sign-in is not switched on yet. Ask the app owner to enable Email/Password in Firebase.|Kuingia bado hakujawashwa. Muombe mmiliki wa programu awashe Email/Password kwenye Firebase.|La connexion n'est pas encore activée. Demandez au propriétaire d'activer Email/Password dans Firebase.|El inicio de sesión no está activado. Pide al dueño de la app que active Email/Password en Firebase.|O login ainda não está ativado. Peça ao dono do app para ativar Email/Password no Firebase.|تسجيل الدخول غير مفعّل بعد. اطلب من مالك التطبيق تفعيل Email/Password في Firebase.
+Something went wrong. Try again.|Kuna tatizo. Jaribu tena.|Un problème est survenu. Réessayez.|Algo salió mal. Inténtalo de nuevo.|Algo deu errado. Tente de novo.|حدث خطأ. حاول مجددًا.
+Please type your full name.|Tafadhali andika jina lako kamili.|Veuillez saisir votre nom complet.|Escribe tu nombre completo.|Digite seu nome completo.|يرجى كتابة اسمك الكامل.
+No account found with this phone or email on this device. Create an account first.|Hakuna akaunti yenye simu au barua pepe hii kwenye kifaa hiki. Fungua akaunti kwanza.|Aucun compte avec ce numéro ou cet e-mail sur cet appareil. Créez d'abord un compte.|No hay cuenta con este teléfono o correo en este dispositivo. Crea una cuenta primero.|Nenhuma conta com este telefone ou e-mail neste aparelho. Crie uma conta primeiro.|لا يوجد حساب بهذا الهاتف أو البريد على هذا الجهاز. أنشئ حسابًا أولًا.
+Password reset by email works when the app is online.|Kubadili nenosiri kwa barua pepe kunafanya kazi programu ikiwa mtandaoni.|La réinitialisation par e-mail fonctionne quand l'appli est en ligne.|El restablecimiento por correo funciona cuando la app está en línea.|A redefinição por e-mail funciona com o app online.|تعمل إعادة التعيين بالبريد عندما يكون التطبيق متصلًا.
+The new password must have at least 6 characters.|Nenosiri jipya linapaswa kuwa na herufi angalau 6.|Le nouveau mot de passe doit avoir au moins 6 caractères.|La nueva contraseña debe tener al menos 6 caracteres.|A nova senha deve ter pelo menos 6 caracteres.|يجب أن تتكون كلمة المرور الجديدة من 6 أحرف على الأقل.
+For safety, log out and log in again, then delete the account.|Kwa usalama, toka na uingie tena, kisha futa akaunti.|Par sécurité, déconnectez-vous puis reconnectez-vous avant de supprimer le compte.|Por seguridad, cierra sesión y vuelve a entrar, luego elimina la cuenta.|Por segurança, saia e entre de novo, depois exclua a conta.|للأمان، سجّل الخروج ثم الدخول مجددًا، ثم احذف الحساب.
+Joining a committee works when the app is online.|Kujiunga na kamati kunafanya kazi programu ikiwa mtandaoni.|Rejoindre un comité fonctionne quand l'appli est en ligne.|Unirse a un comité funciona con la app en línea.|Entrar em um comitê funciona com o app online.|يعمل الانضمام إلى لجنة عندما يكون التطبيق متصلًا.
+This code was not found. Check it and try again.|Msimbo huu haukupatikana. Uangalie kisha jaribu tena.|Code introuvable. Vérifiez-le et réessayez.|No se encontró este código. Revísalo e inténtalo de nuevo.|Código não encontrado. Confira e tente de novo.|لم يُعثر على هذا الرمز. تحقق منه وحاول مجددًا.
+Could not join. The code may have changed: ask the organiser for the new one.|Imeshindwa kujiunga. Huenda msimbo umebadilika: muombe mratibu msimbo mpya.|Impossible de rejoindre. Le code a peut-être changé : demandez le nouveau à l'organisateur.|No se pudo unir. El código puede haber cambiado: pide el nuevo al organizador.|Não foi possível entrar. O código pode ter mudado: peça o novo ao organizador.|تعذر الانضمام. ربما تغيّر الرمز: اطلب الرمز الجديد من المنظم.
+Codes work when the app is online.|Misimbo inafanya kazi programu ikiwa mtandaoni.|Les codes fonctionnent quand l'appli est en ligne.|Los códigos funcionan con la app en línea.|Os códigos funcionam com o app online.|تعمل الرموز عندما يكون التطبيق متصلًا.
+This code is not valid.|Msimbo huu si halali.|Ce code n'est pas valide.|Este código no es válido.|Este código não é válido.|هذا الرمز غير صالح.
+This code has already been used.|Msimbo huu umeshatumika.|Ce code a déjà été utilisé.|Este código ya se usó.|Este código já foi usado.|تم استخدام هذا الرمز من قبل.
+Payments work when the app is online.|Malipo yanafanya kazi programu ikiwa mtandaoni.|Les paiements fonctionnent quand l'appli est en ligne.|Los pagos funcionan con la app en línea.|Os pagamentos funcionam com o app online.|تعمل المدفوعات عندما يكون التطبيق متصلًا.
+Online accounts upgrade by payment or code.|Akaunti za mtandaoni zinapanda daraja kwa malipo au msimbo.|Les comptes en ligne évoluent par paiement ou par code.|Las cuentas en línea mejoran con pago o código.|Contas online fazem upgrade por pagamento ou código.|تُرقّى الحسابات المتصلة بالدفع أو برمز.
+Messages to support work when the app is online.|Ujumbe kwa msaada unafanya kazi programu ikiwa mtandaoni.|Les messages à l'assistance fonctionnent quand l'appli est en ligne.|Los mensajes a soporte funcionan con la app en línea.|Mensagens ao suporte funcionam com o app online.|تعمل رسائل الدعم عندما يكون التطبيق متصلًا.
+This is not a Celebrate backup file.|Hili si faili la nakala ya Celebrate.|Ce n'est pas un fichier de sauvegarde Celebrate.|Este no es un archivo de copia de Celebrate.|Este não é um arquivo de backup do Celebrate.|هذا ليس ملف نسخة احتياطية من Celebrate.
+Set the date and book the venue|Panga tarehe na kodi ukumbi|Fixer la date et réserver la salle|Fijar la fecha y reservar el lugar|Definir a data e reservar o local|تحديد الموعد وحجز القاعة
+Form the committee and agree on roles|Unda kamati na kubaliana nafasi|Former le comité et répartir les rôles|Formar el comité y repartir los roles|Formar o comitê e definir as funções|تشكيل اللجنة وتوزيع الأدوار
+Set the budget|Weka bajeti|Fixer le budget|Fijar el presupuesto|Definir o orçamento|تحديد الميزانية
+Make the contributors list (michango)|Andaa orodha ya wachangiaji (michango)|Faire la liste des contributeurs|Hacer la lista de contribuyentes|Fazer a lista de contribuintes|إعداد قائمة المساهمين
+Make the guest list|Andaa orodha ya wageni|Faire la liste des invités|Hacer la lista de invitados|Fazer a lista de convidados|إعداد قائمة الضيوف
+Design and send the invitations|Tengeneza na tuma mialiko|Créer et envoyer les invitations|Diseñar y enviar las invitaciones|Criar e enviar os convites|تصميم الدعوات وإرسالها
+Book catering (food and drinks)|Kodi huduma ya chakula na vinywaji|Réserver le traiteur (repas et boissons)|Contratar el catering (comida y bebida)|Contratar o bufê (comida e bebida)|حجز متعهد الطعام والشراب
+Book decoration|Kodi mapambo|Réserver la décoration|Contratar la decoración|Contratar a decoração|حجز الزينة
+Book photographer / videographer|Kodi mpiga picha / video|Réserver photographe / vidéaste|Contratar fotógrafo / videógrafo|Contratar fotógrafo / cinegrafista|حجز المصور / مصور الفيديو
+Choose outfits|Chagua mavazi|Choisir les tenues|Elegir la ropa|Escolher as roupas|اختيار الملابس
+Arrange transport|Panga usafiri|Organiser le transport|Organizar el transporte|Organizar o transporte|ترتيب النقل
+Plan the programme (order of events)|Panga ratiba (mpangilio wa matukio)|Préparer le programme (déroulé)|Planear el programa (orden del evento)|Planejar o programa (ordem do evento)|إعداد البرنامج (ترتيب الفقرات)
+Collect outstanding pledges|Kusanya ahadi zilizobaki|Collecter les promesses restantes|Cobrar las promesas pendientes|Cobrar as promessas pendentes|تحصيل الوعود المتبقية
+Confirm RSVPs and final numbers|Thibitisha majibu na idadi ya mwisho|Confirmer les réponses et le nombre final|Confirmar respuestas y número final|Confirmar respostas e número final|تأكيد الردود والعدد النهائي
+Pay all suppliers|Lipa wasambazaji wote|Payer tous les fournisseurs|Pagar a todos los proveedores|Pagar todos os fornecedores|الدفع لجميع المورّدين
+Send thank-you messages and final report|Tuma ujumbe wa shukrani na ripoti ya mwisho|Envoyer les remerciements et le rapport final|Enviar agradecimientos e informe final|Enviar agradecimentos e relatório final|إرسال رسائل الشكر والتقرير النهائي
+Buy the ring and gifts|Nunua pete na zawadi|Acheter la bague et les cadeaux|Comprar el anillo y los regalos|Comprar o anel e os presentes|شراء الخاتم والهدايا
+Agree on the dowry / family visit plans|Kubaliana mahari / mipango ya kutembeleana familia|S'accorder sur la dot / les visites familiales|Acordar la dote / visitas familiares|Combinar o dote / visitas das famílias|الاتفاق على المهر / زيارات العائلة
+Book church / officiant|Panga kanisa / mfungishaji ndoa|Réserver l'église / l'officiant|Reservar la iglesia / el oficiante|Reservar a igreja / o celebrante|حجز الكنيسة / المأذون
+Buy wedding rings|Nunua pete za ndoa|Acheter les alliances|Comprar los anillos de boda|Comprar as alianças|شراء خواتم الزفاف
+Book MC and DJ|Kodi MC na DJ|Réserver animateur et DJ|Contratar presentador y DJ|Contratar mestre de cerimônias e DJ|حجز مقدم الحفل ودي جي
+Hold the send-off / kitchen party|Fanya send-off / kitchen party|Organiser l'enterrement de vie de jeune fille|Hacer la despedida de soltera|Fazer o chá de panela / despedida|إقامة حفل توديع العروس
+Order the cake|Agiza keki|Commander le gâteau|Encargar el pastel|Encomendar o bolo|طلب الكعكة
+Plan games and entertainment|Panga michezo na burudani|Prévoir jeux et animation|Planear juegos y entretenimiento|Planejar jogos e entretenimento|التخطيط للألعاب والترفيه
+Collect gown and plan photos|Chukua joho na panga picha|Récupérer la toge et prévoir les photos|Recoger la toga y planear fotos|Retirar a beca e planejar as fotos|استلام ثوب التخرج والتخطيط للصور
+Plan games and gift table|Panga michezo na meza ya zawadi|Prévoir jeux et table des cadeaux|Planear juegos y mesa de regalos|Planejar jogos e mesa de presentes|التخطيط للألعاب وطاولة الهدايا
+Plan the surprise and gifts|Panga mshangao na zawadi|Préparer la surprise et les cadeaux|Planear la sorpresa y los regalos|Planejar a surpresa e os presentes|التخطيط للمفاجأة والهدايا
+Plan games and gifts for the bride|Panga michezo na zawadi kwa bibi harusi|Prévoir jeux et cadeaux pour la mariée|Planear juegos y regalos para la novia|Planejar jogos e presentes para a noiva|التخطيط للألعاب وهدايا العروس
+2 active events|Sherehe 2 hai|2 événements actifs|2 eventos activos|2 eventos ativos|مناسبتان نشطتان
+3 committee members|Wajumbe 3 wa kamati|3 membres du comité|3 miembros del comité|3 membros do comitê|3 أعضاء في اللجنة
+4 free invitation designs|Miundo 4 ya mialiko ya bure|4 modèles d'invitation gratuits|4 diseños de invitación gratis|4 modelos de convite grátis|4 تصاميم دعوات مجانية
+10 active events|Sherehe 10 hai|10 événements actifs|10 eventos activos|10 eventos ativos|10 مناسبات نشطة
+15 committee members|Wajumbe 15 wa kamati|15 membres du comité|15 miembros del comité|15 membros do comitê|15 عضوًا في اللجنة

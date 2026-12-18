@@ -54,6 +54,7 @@
     out: '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>',
     list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
     phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17h.01"/>',
     gift: '<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8C10 4 7 4 7 6s3 2 5 2c2 0 5 0 5-2s-3-2-5 2"/>'
   };
   function ic(n, extra) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"' + (extra || "") + ">" + (I[n] || "") + "</svg>"; }
@@ -63,20 +64,21 @@
   function money(n) { n = Math.round(+n || 0); return cur() + " " + n.toLocaleString("en-US"); }
   function num(v) { var n = parseFloat(String(v || "").replace(/[^\d.]/g, "")); return isNaN(n) ? 0 : n; }
   function daysLeft(ev) { var t = Store.eventTime(ev), now = new Date(); var a = new Date(now.getFullYear(), now.getMonth(), now.getDate()), b = new Date(t); b = new Date(b.getFullYear(), b.getMonth(), b.getDate()); return Math.round((b - a) / 864e5); }
-  function niceDate(d) { if (!d) return "No date yet"; return new Date(d + "T12:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }); }
-  function niceTime(t) { return t ? Invite.fmtTime(t, "en") : ""; }
+  function loc() { var l = I18N.lang; return l === "en" ? "en-GB" : l === "ar" ? "ar-u-nu-latn" : l; }
+  function niceDate(d) { if (!d) return "No date yet"; return new Date(d + "T12:00").toLocaleDateString(loc(), { weekday: "short", day: "numeric", month: "short", year: "numeric" }); }
+  function niceTime(t) { return t ? Invite.fmtTime(t, I18N.lang === "sw" ? "sw" : "en") : ""; }
   function initials(n) { return String(n || "?").trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase(); }
-  function greet() { var h = new Date().getHours(); return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; }
+  function greet() { var h = new Date().getHours(); return I18N.t(h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"); }
   function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
 
   /* ---------- toast & sheets ---------- */
   var toastTimer;
-  function toast(msg) { var t = $(".toast"); if (t) t.remove(); t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.remove(); }, 2600); }
+  function toast(msg) { var t = $(".toast"); if (t) t.remove(); t = document.createElement("div"); t.className = "toast"; t.textContent = window.t ? window.t(msg) : msg; document.body.appendChild(t); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.remove(); }, 2600); }
   function sheet(html, onMount) {
     closeSheet();
     var o = document.createElement("div"); o.className = "overlay"; o.innerHTML = '<div class="sheet" role="dialog">' + html + "</div>";
     o.addEventListener("click", function (e) { if (e.target === o || e.target.closest("[data-close]")) closeSheet(); });
-    document.body.appendChild(o); if (onMount) onMount(o.firstChild);
+    document.body.appendChild(o); I18N.apply(o); if (onMount) onMount(o.firstChild);
     var f = o.querySelector("input:not([type=hidden]):not([type=file]),textarea"); if (f && window.innerWidth > 700) f.focus();
     return o.firstChild;
   }
@@ -155,7 +157,7 @@
   }
   function rsvpUrl(ev, guest) {
     var u = Store.user, inv = ev.invite || {};
-    var p = { n: ev.name, t: ev.type, x: inv.names || ev.host, d: ev.date, tm: ev.time, l: ev.location, p: u.phone || "", h: u.name };
+    var p = { n: ev.name, t: ev.type, x: inv.names || ev.host, d: ev.date, tm: ev.time, l: ev.location, p: u.phone || "", h: u.name, e: Store.online ? ev.id : "" };
     if (guest) { p.g = guest.name; p.i = guest.id.slice(-6); p.c = 1 + (+guest.plusOnes || 0); }
     return siteBase() + "#rsvp/" + b64url(JSON.stringify(p));
   }
@@ -184,7 +186,7 @@
   function navItems() {
     var u = Store.user, items = [["home", "Home", "home"], ["events", "My Events", "cal"], ["invites", "Invitations", "mail"], ["guests", "Guests", "users"], ["budget", "Budget", "wallet"], ["memories", "Memories", "heart"]];
     if (u && u.role === "provider") items.push(["business", "My Business", "store"]);
-    items.push(["profile", "Profile", "user"]);
+    items.push(["profile", "Profile", "user"], ["help", "Help", "help"]);
     return items;
   }
   function shell(title, body, opts) {
@@ -193,7 +195,7 @@
     var side = '<aside class="side"><a class="brand" href="#/home"><img src="logo.svg" alt=""><div>Celebrate<small>Events &amp; Memories</small></div></a>' +
       '<a class="btn gold block" href="#/new" style="margin-bottom:14px">' + ic("plus") + "Create event</a>" +
       navItems().map(function (x) { return '<a class="nav' + (r === x[0] || (x[0] === "events" && (r === "event" || r === "edit")) ? " on" : "") + '" href="#/' + x[0] + '">' + ic(x[2]) + x[1] + "</a>"; }).join("") +
-      '<div class="grow"></div><a class="nav' + (r === "plans" ? " on" : "") + '" href="#/plans">' + ic("star") + Store.plan().name + " plan</a></aside>";
+      '<div class="grow"></div><a class="nav' + (r === "plans" ? " on" : "") + '" href="#/plans">' + ic("star") + esc(t("{p} plan", { p: t(Store.plan().name) })) + "</a></aside>";
     var top = '<header class="top">' + (opts.back ? '<a class="icon-btn" href="' + opts.back + '" aria-label="Back">' + ic("back") + "</a>" : '<a class="menu-only" href="#/home"><img src="logo.svg" alt="" style="width:32px;height:32px;display:block"></a>') +
       '<div class="title">' + esc(title) + "</div>" + (opts.actions || "") +
       '<a class="icon-btn" href="#/notifications" aria-label="Reminders">' + ic("bell") + (n ? '<span class="dot">' + n + "</span>" : "") + "</a></header>";
@@ -209,49 +211,62 @@
   function render() {
     route = parse();
     if (route.name === "rsvp") return renderRsvp(route.args[0]);
+    if (route.name === "join" && route.args[0]) { try { sessionStorage.setItem("celebrate.join", route.args[0]); } catch (e) {} }
     if (!Store.user) return renderAuth();
-    var fn = { home: renderHome, events: renderEvents, new: renderEventForm, edit: renderEventForm, event: renderEvent, invites: renderPicker, guests: renderPicker, budget: renderPicker,
-      memories: renderMemories, profile: renderProfile, plans: renderPlans, notifications: renderNotifications, business: renderBusiness }[route.name] || renderHome;
+    var pj = null; try { pj = sessionStorage.getItem("celebrate.join"); } catch (e) {}
+    if (pj && C.joinFlow) { try { sessionStorage.removeItem("celebrate.join"); } catch (e) {} return C.joinFlow(pj); }
+    var fn = Object.assign({ home: renderHome, events: renderEvents, new: renderEventForm, edit: renderEventForm, event: renderEvent, invites: renderPicker, guests: renderPicker, budget: renderPicker,
+      memories: renderMemories, profile: renderProfile, notifications: renderNotifications, business: renderBusiness }, C.routes)[route.name] || renderHome;
     fn();
     tick(); notifyNew();
   }
-  function mount(html) { root.innerHTML = html; }
+  function mount(html) { root.innerHTML = html; I18N.apply(root); }
 
   /* =====================================================================
      AUTH
      ===================================================================== */
   var authMode = "login";
+  var CCS = [["255", "Tanzania +255"], ["254", "Kenya +254"], ["256", "Uganda +256"], ["250", "Rwanda +250"], ["257", "Burundi +257"], ["243", "DR Congo +243"], ["260", "Zambia +260"], ["265", "Malawi +265"], ["258", "Mozambique +258"],
+    ["27", "South Africa +27"], ["234", "Nigeria +234"], ["233", "Ghana +233"], ["251", "Ethiopia +251"], ["20", "Egypt +20"], ["212", "Morocco +212"], ["971", "UAE +971"], ["966", "Saudi Arabia +966"], ["91", "India +91"],
+    ["44", "UK +44"], ["1", "USA / Canada +1"], ["33", "France +33"], ["49", "Germany +49"], ["34", "Spain +34"], ["351", "Portugal +351"], ["55", "Brazil +55"], ["52", "Mexico +52"], ["61", "Australia +61"]];
+  var CUR_BY_CC = { "255": "TSh", "254": "KSh", "256": "USh", "250": "RWF", "27": "R", "234": "₦", "233": "GH₵", "44": "£", "1": "$", "33": "€", "49": "€", "34": "€", "351": "€", "971": "AED", "966": "SAR", "91": "₹", "55": "R$", "52": "MX$", "61": "A$", "243": "FC", "260": "ZK", "265": "MK", "258": "MT", "257": "FBu", "251": "Br", "20": "E£", "212": "MAD" };
+  function guessCc() { var p = Store.prefs.cc; if (p) return p; var l = (navigator.language || "").toUpperCase(); var m = { "TZ": "255", "KE": "254", "UG": "256", "RW": "250", "ZA": "27", "NG": "234", "GB": "44", "FR": "33", "ES": "34", "PT": "351", "BR": "55", "IN": "91" }; var c = l.split("-")[1]; return m[c] || "255"; }
+  function ccSelect(name, val) { return '<select class="input" name="' + name + '" aria-label="Country code" style="flex:0 0 118px;width:118px">' + CCS.map(function (c) { return '<option value="' + c[0] + '"' + (val === c[0] ? " selected" : "") + ">+" + c[0] + " " + c[1].replace(/ \+\d+$/, "") + "</option>"; }).join("") + "</select>"; }
+  function langSelect(id) { return '<select class="input" id="' + id + '" aria-label="Language" data-noi18n style="width:auto;padding:6px 10px;font-size:14px">' + I18N.LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (I18N.lang === l[0] ? " selected" : "") + ">" + l[1] + "</option>"; }).join("") + "</select>"; }
   function renderAuth() {
-    var reg = authMode === "register", forgot = authMode === "forgot";
+    var reg = authMode === "register", forgot = authMode === "forgot", cc = guessCc();
+    var loginRow = '<div class="field"><span>Phone number or email</span><div class="row" style="gap:8px">' + ccSelect("cc", cc) + '<input class="input" name="login" autocomplete="username" placeholder="0712 345 678 or name@email.com" required style="flex:1;min-width:0"></div></div>';
     var form = forgot ?
-      '<h2 style="margin-bottom:6px">Reset password</h2><p class="muted small" style="margin-top:0">Type the phone or email and the full name on your account.</p>' +
-      '<label class="field"><span>Phone or email</span><input class="input" name="login" autocomplete="username" required></label>' +
-      '<label class="field"><span>Full name</span><input class="input" name="name" required></label>' +
-      '<label class="field"><span>New password</span><input class="input" type="password" name="password" autocomplete="new-password" required></label>' +
-      '<div class="error" id="err"></div><button class="btn gold block">Save new password</button><p class="small" style="text-align:center"><a href="#" data-mode="login">Back to log in</a></p>'
+      '<h2 style="margin-bottom:6px">Reset password</h2><p class="muted small" style="margin-top:0">Type the email on your account and we will send you a link to choose a new password.</p>' + loginRow +
+      '<div class="error" id="err"></div><div class="small" id="okMsg" style="color:var(--ok);margin-bottom:8px"></div><button class="btn gold block">Send reset link</button><p class="small" style="text-align:center"><a href="#" data-mode="login">Back to log in</a></p>'
       :
       '<div class="seg"><button type="button" data-mode="login" class="' + (!reg ? "on" : "") + '">Log in</button><button type="button" data-mode="register" class="' + (reg ? "on" : "") + '">Create account</button></div>' +
       (reg ? '<div class="role"><label><input type="radio" name="role" value="customer" checked><b>🎉 I\'m planning</b>a celebration</label><label><input type="radio" name="role" value="provider"><b>💼 I offer services</b>decor, photos, food…</label></div>' +
-        '<label class="field"><span>Full name</span><input class="input" name="name" autocomplete="name" required></label>' : "") +
-      '<label class="field"><span>Phone number or email</span><input class="input" name="login" autocomplete="username" placeholder="0712 345 678 or name@email.com" required></label>' +
+        '<label class="field"><span>Full name</span><input class="input" name="name" autocomplete="name" required></label>' : "") + loginRow +
       '<label class="field"><span>Password</span><input class="input" type="password" name="password" autocomplete="' + (reg ? "new-password" : "current-password") + '" required></label>' +
       '<div class="error" id="err"></div><button class="btn gold block">' + (reg ? "Create my account" : "Log in") + "</button>" +
-      (!reg ? '<p class="small" style="text-align:center"><a href="#" data-mode="forgot">Forgot password?</a></p>' : '<p class="tiny muted" style="text-align:center">Start free. Upgrade any time for more designs and guests.</p>');
+      (!reg ? '<p class="small" style="text-align:center"><a href="#" data-mode="forgot">Forgot password?</a></p>' : '<p class="tiny muted" style="text-align:center">Start free. Upgrade any time for more designs and guests.</p>') +
+      (Store.online ? "" : '<p class="tiny muted" style="text-align:center">Preview mode: accounts and events stay on this device.</p>');
     mount('<div class="auth"><div class="art"><a class="brand"><img src="logo.svg" alt="" style="width:54px;height:54px"><div>Celebrate<small>Events &amp; Memories</small></div></a>' +
       "<h1>Plan every <em>celebration</em><br>in one beautiful place</h1>" +
       '<p class="muted" style="font-size:17px;max-width:460px">Engagements, weddings, birthdays, graduations, baby showers and anniversaries: from the first plan to the last thank-you.</p>' +
-      "<ul><li>Design invitations with your photos, QR code and RSVP link</li><li>Send by WhatsApp and SMS, and track who is coming</li><li>Countdown, checklist and reminders</li><li>Budget: estimated, paid and still to pay</li></ul>" +
+      "<ul><li>Collect contributions (michango) with pledges, receipts and reminders</li><li>Your committee works together: chair, secretary, treasurer and members</li><li>Budget, tasks and a readiness score that show where you stand</li><li>Invitations with QR code and RSVP, sent by WhatsApp and SMS</li></ul>" +
       '<p class="small muted" style="margin-top:26px">Works on your phone, your computer and the web.</p></div>' +
-      '<div class="form-side"><form class="box" id="authForm" novalidate><div class="mob-hero"><img src="logo.svg" alt=""><h1>Celebrate</h1><p>Events &amp; Memories</p></div>' + form + "</form></div></div>");
+      '<div class="form-side"><div style="display:flex;justify-content:flex-end;margin-bottom:8px">' + langSelect("authLang") + '</div><form class="box" id="authForm" novalidate><div class="mob-hero"><img src="logo.svg" alt=""><h1>Celebrate</h1><p>Events &amp; Memories</p></div>' + form + "</form></div></div>");
+    $("#authLang").onchange = function () { I18N.set(this.value); renderAuth(); };
     $$("[data-mode]").forEach(function (b) { b.onclick = function (e) { e.preventDefault(); authMode = b.dataset.mode; renderAuth(); }; });
     $("#authForm").onsubmit = async function (e) {
-      e.preventDefault(); var f = formData(this), err = $("#err");
+      e.preventDefault(); var f = formData(this), err = $("#err"), btn = this.querySelector("button.gold"); err.textContent = "";
+      Store.prefs.cc = f.cc; Store.savePrefs();
+      btn.disabled = true;
       try {
-        if (forgot) await Store.resetPassword(f.login, f.name, f.password);
-        else if (reg) { await Store.register(f); toast("Welcome to Celebrate, " + Store.user.name.split(" ")[0] + "!"); }
-        else await Store.login(f.login, f.password);
-        go("#/home");
-      } catch (x) { err.textContent = x.message; }
+        if (forgot) {
+          try { await Store.resetPassword(f.login, f.cc); $("#okMsg").textContent = t("Done. Check your email for the reset link."); }
+          catch (x) { if (x.message !== "PHONE") throw x; err.textContent = t("Accounts made with a phone number can't get a reset email. Ask the Celebrate team on WhatsApp, or ask a committee member to add you to the event again with a new account."); }
+        } else if (reg) { f.currency = CUR_BY_CC[f.cc] || "$"; await Store.register(f); toast(t("Welcome to Celebrate, {n}!", { n: Store.user.name.split(" ")[0] })); go("#/home"); }
+        else { await Store.login(f.login, f.password, f.cc); go("#/home"); }
+      } catch (x) { err.textContent = t(x.message); }
+      btn.disabled = false;
     };
   }
 
@@ -261,13 +276,19 @@
   function eventStats(ev) {
     var g = Store.list("guests", ev.id), x = Store.list("expenses", ev.id), t = Store.list("tasks", ev.id);
     var people = function (arr) { return arr.reduce(function (s, a) { return s + 1 + (+a.plusOnes || 0); }, 0); };
+    x = x.filter(function (a) { return a.status !== "rejected" && !a.deleted; });
+    var cs = Store.list("contributors", ev.id), pays = Store.list("payments", ev.id).filter(function (p) { return p.status !== "voided" && p.status !== "pending"; });
+    var collected = pays.reduce(function (s, p) { return s + num(p.amount); }, 0), pledged = cs.reduce(function (s, c) { return s + num(c.pledged); }, 0);
+    var paidBy = {}; pays.forEach(function (p) { if (p.contributorId) paidBy[p.contributorId] = (paidBy[p.contributorId] || 0) + num(p.amount); });
+    var unpaid = cs.reduce(function (s, c) { return s + Math.max(0, num(c.pledged) - (paidBy[c.id] || 0)); }, 0);
     var yes = g.filter(function (a) { return a.rsvp === "yes"; });
     var est = x.reduce(function (s, a) { return s + num(a.estimated); }, 0), act = x.reduce(function (s, a) { return s + num(a.actual || a.estimated); }, 0), paid = x.reduce(function (s, a) { return s + num(a.paid); }, 0);
-    var done = t.filter(function (a) { return a.done; }).length;
+    var done = t.filter(function (a) { return a.status === "done" || a.done; }).length;
     return { guests: g.length, people: people(g), yesPeople: yes.reduce(function (s, a) { return s + (+a.coming || 1 + (+a.plusOnes || 0)); }, 0), yes: yes.length,
       no: g.filter(function (a) { return a.rsvp === "no"; }).length, pending: g.filter(function (a) { return !a.rsvp || a.rsvp === "pending"; }).length,
       notSent: g.filter(function (a) { return !a.delivery || a.delivery === "not_sent"; }).length,
-      est: est, act: act, paid: paid, outstanding: Math.max(0, act - paid), budget: num(ev.budget), tasks: t.length, done: done, progress: t.length ? Math.round(done * 100 / t.length) : 0 };
+      est: est, act: act, paid: paid, outstanding: Math.max(0, act - paid), budget: num(ev.budget), tasks: t.length, done: done, progress: t.length ? Math.round(done * 100 / t.length) : 0,
+      contributors: cs.length, pledged: pledged, collected: collected, unpaidPledges: unpaid, paidBy: paidBy, collectPct: pledged ? Math.min(100, Math.round(collected * 100 / pledged)) : 0 };
   }
   function upcoming() { return Store.events().filter(function (e) { return daysLeft(e) >= 0; }); }
   function countdownHtml(ev, light) {
@@ -284,8 +305,9 @@
   function renderHome() {
     var u = Store.user, evs = upcoming(), next = evs[0], all = Store.events();
     var tot = all.reduce(function (s, e) { var st = eventStats(e); s.g += st.guests; s.y += st.yes; s.b += st.budget; s.a += st.act; return s; }, { g: 0, y: 0, b: 0, a: 0 });
-    var html = '<div class="row between wrap" style="margin-bottom:16px"><div><div class="muted small">' + new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + "</div><h1>" + greet() + ", " + esc(u.name.split(" ")[0]) + ' ✨</h1></div><a class="btn gold" href="#/new">' + ic("plus") + "Create new event</a></div>";
+    var html = '<div class="row between wrap" style="margin-bottom:16px"><div><div class="muted small">' + new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" }) + "</div><h1>" + greet() + ", " + esc(u.name.split(" ")[0]) + ' ✨</h1></div><a class="btn gold" href="#/new">' + ic("plus") + "Create new event</a></div>";
 
+    (Store.announcements || []).slice(0, 2).forEach(function (a) { html += '<a class="card" href="#/help" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin-bottom:14px;background:#FBF5EA"><span style="font-size:26px">📢</span><div style="flex:1;min-width:0"><b>' + esc(a.title || "") + '</b><div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(a.text || "") + "</div></div></a>"; });
     if (u.role === "provider" && !(u.business && u.business.name)) html += '<a class="card" href="#/business" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin-bottom:14px;background:#FBF5EA"><span style="font-size:28px">💼</span><div style="flex:1"><b>Set up your business profile</b><div class="small muted">Add your services, prices and photos so customers can find you when the marketplace opens.</div></div>' + ic("back", ' style="transform:rotate(180deg);width:20px"') + "</a>";
 
     if (!all.length) {
@@ -296,13 +318,16 @@
     html += '<div class="grid lg-g3"><div>';
     if (next) {
       var st = eventStats(next);
-      html += '<a href="#/event/' + next.id + '" style="text-decoration:none;display:block"><div class="hero-ev"' + coverStyle(next) + '><div class="row between"><span class="badge gold">' + typeOf(next.type).icon + " Next celebration</span><span class='small'>" + niceDate(next.date) + "</span></div>" +
+      html += '<a href="#/event/' + next.id + '" style="text-decoration:none;display:block"><div class="hero-ev"' + coverStyle(next) + '><div class="row between"><span class="badge gold">' + typeOf(next.type).icon + " <span>Next celebration</span></span><span class='small'>" + niceDate(next.date) + "</span></div>" +
         '<h2 style="margin-top:12px">' + esc(next.name) + '</h2><div class="small" style="opacity:.9">' + esc(next.location || "") + "</div>" + countdownHtml(next) + "</div></a>";
-      html += '<div class="grid g4" style="margin-top:14px"><div class="stat gold"><b>' + evs.length + '</b><span>Upcoming events</span></div><div class="stat"><b>' + tot.g + '</b><span>Guests invited</span></div><div class="stat"><b>' + tot.y + '</b><span>Confirmed</span></div><div class="stat"><b>' + (tot.b ? Math.round(tot.a * 100 / tot.b) : 0) + '%</b><span>Budget used</span></div></div>';
-      var tasks = Store.list("tasks", next.id).filter(function (t) { return !t.done; }).slice(0, 3);
+      html += '<div class="grid g4" style="margin-top:14px"><div class="stat gold"><b>' + evs.length + '</b><span>Upcoming events</span></div><div class="stat"><b>' + tot.g + '</b><span>Guests invited</span></div><div class="stat"><b>' + tot.y + '</b><span>Confirmed</span></div><div class="stat"><b>' + C.readiness(next).score + '%</b><span>Ready</span></div></div>';
+      if (st.contributors) html += '<a class="card" href="#/event/' + next.id + '/contrib" style="display:block;text-decoration:none;color:inherit;margin-top:14px"><div class="card-head"><h3>Michango (contributions)</h3><b style="color:var(--gold-dark)">' + st.collectPct + '%</b></div><div class="bar"><i style="width:' + st.collectPct + '%"></i></div>' +
+        '<div class="grid g3 small" style="gap:6px;margin-top:8px"><div><span class="muted">Pledged</span><br><b>' + money(st.pledged) + '</b></div><div><span class="muted">Collected</span><br><b style="color:var(--ok)">' + money(st.collected) + '</b></div><div><span class="muted">Balance</span><br><b style="color:var(--warn)">' + money(st.unpaidPledges) + "</b></div></div></a>";
+      else if (C.can(next, "money")) html += '<a class="card" href="#/event/' + next.id + '/contrib" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin-top:14px;background:#FBF5EA"><span style="font-size:28px">🤝</span><div style="flex:1"><b>Collect contributions (michango)</b><div class="small muted">Add the people who promised to contribute. Celebrate tracks pledges, payments and reminders.</div></div></a>';
+      var tasks = Store.list("tasks", next.id).filter(function (t) { return t.status !== "done" && !t.done; }).slice(0, 3);
       html += '<div class="grid md-g2" style="margin-top:14px"><div class="card"><div class="card-head"><h3>Planning progress</h3><b style="color:var(--gold-dark)">' + st.progress + '%</b></div><div class="bar"><i style="width:' + st.progress + '%"></i></div><p class="small muted">' + st.done + " of " + st.tasks + " tasks done for " + esc(next.name) + "</p>" +
         tasks.map(function (t) { return '<div class="list-item" style="padding:8px 0"><span class="check" data-task="' + t.id + '"></span><div class="grow small">' + esc(t.title) + "</div></div>"; }).join("") +
-        '<a class="btn sm" href="#/event/' + next.id + '/tasks" style="margin-top:8px">See checklist</a></div>' +
+        '<a class="btn sm" href="#/event/' + next.id + '/tasks" style="margin-top:8px">See progress</a></div>' +
         '<div class="card"><div class="card-head"><h3>Budget overview</h3><a class="small" href="#/event/' + next.id + '/budget">Open</a></div>' + budgetMini(st) + "</div></div>";
     } else html += '<div class="card empty"><div class="art">📅</div>No upcoming celebrations. <a href="#/new">Create one</a>.</div>';
 
@@ -331,7 +356,7 @@
     $$("[data-task]").forEach(function (el) {
       el.onclick = function () {
         var t = Store.list("tasks").find(function (x) { return x.id === el.dataset.task; }); if (!t) return;
-        Store.put("tasks", { id: t.id, done: !t.done }); if (!t.done) toast("Nice! Task done ✓"); (after || render)();
+        if (C.toggleTask) C.toggleTask(t); (after || render)();
       };
     });
   }
@@ -356,8 +381,9 @@
   function renderEventForm() {
     var editing = route.name === "edit", ev = editing ? Store.event(route.args[0]) : null;
     if (editing && !ev) return go("#/events");
+    if (editing && !C.can(ev, "settings")) return go("#/event/" + ev.id);
     if (!editing) {
-      var active = upcoming().length, lim = Store.plan().events;
+      var active = upcoming().filter(function (e) { return Store.role(e) === "owner"; }).length, lim = Store.plan().events;
       if (active >= lim) {
         return mount(shell("Create event", '<div class="card empty"><div class="art">🔒</div><h2>Your ' + Store.plan().name + " plan allows " + plural(lim, "active event") + '</h2><p class="muted">Upgrade to plan more celebrations at the same time, or delete a finished event.</p><a class="btn gold" href="#/plans">See plans</a></div>', { back: "#/events" }));
       }
@@ -403,13 +429,14 @@
   function renderEvent() {
     var ev = Store.event(route.args[0]); if (!ev) return go("#/events");
     var tab = route.args[1] || "overview";
-    var tabs = [["overview", "Overview"], ["invite", "Invitation"], ["guests", "Guests & RSVP"], ["budget", "Budget"], ["tasks", "Checklist"]];
+    var tabs = [["overview", "Overview"], ["contrib", "Michango"], ["budget", "Budget"], ["tasks", "Progress"], ["team", "Committee"], ["guests", "Guests & RSVP"], ["invite", "Invitation"], ["reports", "Reminders & reports"]];
     var body = '<div class="tabs">' + tabs.map(function (t) { return '<a href="#/event/' + ev.id + "/" + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '">' + t[1] + "</a>"; }).join("") + "</div>";
-    var view = { overview: overviewTab, invite: inviteTab, guests: guestsTab, budget: budgetTab, tasks: tasksTab }[tab] || overviewTab;
-    var res = view(ev);
-    mount(shell(ev.name, body + '<div id="tab">' + res.html + "</div>", { back: "#/events" }));
+    var view = Object.assign({ overview: overviewTab, invite: inviteTab, guests: guestsTab }, C.tabs)[tab] || overviewTab;
+    var res = view(ev), ro = (tab === "guests" || tab === "invite") && !C.can(ev, "guests");
+    mount(shell(ev.name, body + (ro ? '<div class="card small" style="background:#FBF5EA;margin-bottom:12px">' + esc(t("You can look at this page. Only the organiser, chair and secretary can change guests and the invitation.")) + "</div>" : "") + '<div id="tab">' + res.html + "</div>", { back: "#/events" }));
     var on = $(".tabs a.on"); if (on) on.parentNode.scrollLeft = on.offsetLeft - 20;
     if (res.mount) res.mount();
+    if (ro) $$("#tab input, #tab select, #tab textarea, #tab button").forEach(function (x) { if (!/^(dlPng|dlPdf|shareImg)$/.test(x.id)) { x.disabled = true; x.style.pointerEvents = "none"; } });
   }
 
   /* ----- overview ----- */
@@ -419,25 +446,26 @@
       '<h2 style="margin-top:10px">' + esc(ev.name) + '</h2><div class="small" style="opacity:.92">' + niceDate(ev.date) + (ev.time ? " · " + niceTime(ev.time) : "") + "</div>" +
       (d >= 0 ? countdownHtml(ev) : '<p style="margin:14px 0 0">This celebration has passed. We hope it was wonderful! 💛</p>') + "</div>" +
       '<div class="grid g4" style="margin-top:14px"><div class="stat gold"><b>' + st.guests + '</b><span>Guests invited</span></div><div class="stat"><b>' + st.yesPeople + '</b><span>People confirmed</span></div><div class="stat"><b>' + st.pending + '</b><span>Waiting reply</span></div><div class="stat"><b>' + st.progress + '%</b><span>Planning done</span></div></div>' +
-      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>Event details</h3><a class="btn sm" href="#/edit/' + ev.id + '">' + ic("edit") + "Edit</a></div>" +
+      '<div class="card" style="margin-top:14px"><div class="card-head"><h3>Event details</h3>' + (C.can(ev, "settings") ? '<a class="btn sm" href="#/edit/' + ev.id + '">' + ic("edit") + "Edit</a>" : '<span class="badge">' + esc(I18N.t(C.roleName ? C.roleName(Store.role(ev)) : Store.role(ev))) + "</span>") + "</div>" +
       detail("Host", ev.host) + detail("Date", niceDate(ev.date)) + detail("Starting time", niceTime(ev.time)) + detail("Location", ev.location) + detail("Theme", ev.theme) +
       detail("Expected guests", ev.expected ? ev.expected : "") + detail("Budget", ev.budget ? money(ev.budget) : "") + detail("Description", ev.description) + "</div></div>" +
       '<div><div class="card"><h3>Quick actions</h3><div class="stack">' +
       '<a class="btn gold block" href="#/event/' + ev.id + '/invite">' + ic("mail") + (ev.invite ? "Edit invitation" : "Design invitation") + "</a>" +
       '<a class="btn block" href="#/event/' + ev.id + '/guests">' + ic("users") + "Manage guests</a>" +
       '<button class="btn block" id="shareEv">' + ic("wa") + "Share on WhatsApp</button>" +
-      '<button class="btn block danger" id="delEv">' + ic("trash") + "Delete event</button></div></div>" +
+      (C.can(ev, "delete") ? '<button class="btn block danger" id="delEv">' + ic("trash") + "Delete event</button>" : '<button class="btn block" id="leaveEv">' + ic("out") + "Leave this event</button>") + "</div></div>" +
       '<div class="card"><h3>Budget</h3>' + budgetMini(st) + "</div></div></div>";
     return { html: html, mount: function () {
       $("#shareEv").onclick = function () { openUrl(waLink("", inviteText(ev))); };
-      $("#delEv").onclick = function () { confirmSheet("Delete this event?", "“" + ev.name + "” and its guests, budget and checklist will be removed from this device. This can't be undone.", "Delete", function () { Store.deleteEvent(ev.id); scheduleLocal(); toast("Event deleted"); go("#/events"); }, true); };
+      var de = $("#delEv"); if (de) de.onclick = function () { confirmSheet("Delete this event?", I18N.t("“{e}” and its guests, contributions, budget and tasks will be removed for everyone in the committee. This can't be undone.", { e: ev.name }), "Delete", function () { Store.deleteEvent(ev.id); scheduleLocal(); toast("Event deleted"); go("#/events"); }, true); };
+      var le = $("#leaveEv"); if (le) le.onclick = function () { confirmSheet("Leave this event?", "You will stop seeing this event. The organiser can add you again.", "Leave", function () { Store.leaveEvent(ev); toast("You left the event"); go("#/events"); }, true); };
     } };
   }
   function detail(k, v) { return v ? '<div class="list-item" style="padding:9px 0"><div class="muted small" style="width:120px;flex:0 0 120px">' + k + '</div><div class="grow" style="white-space:pre-wrap">' + esc(v) + "</div></div>" : ""; }
 
   /* ----- invitation designer ----- */
   function inviteTab(ev) {
-    var inv = Object.assign(Invite.defaults(ev), ev.invite || {}), plan = Store.plan();
+    var inv = Object.assign(Invite.defaults(ev), ev.invite || {}), plan = planFor(ev);
     var html = '<div class="designer"><div class="preview"><canvas id="invCanvas"></canvas>' +
       '<div class="grid g2" style="margin-top:12px;gap:8px"><button class="btn gold" id="dlPng">' + ic("download") + "Image</button><button class=\"btn\" id=\"dlPdf\">" + ic("download") + "PDF</button>" +
       '<button class="btn" id="shWa">' + ic("wa") + "WhatsApp</button><button class=\"btn\" id=\"shSms\">" + ic("sms") + "SMS</button></div>" +
@@ -460,7 +488,7 @@
       "</div></div>";
     return { html: html, mount: function () {
       var canvas = $("#invCanvas"), timer;
-      function opts() { return { rsvpUrl: rsvpUrl(ev), watermark: Store.plan().watermark }; }
+      function opts() { return { rsvpUrl: rsvpUrl(ev), watermark: planFor(ev).watermark }; }
       function persist() { ev.invite = Object.assign({}, inv, { updated: Date.now() }); Store.saveEvent({ id: ev.id, invite: ev.invite }); }
       function redraw(save) { clearTimeout(timer); timer = setTimeout(function () { Invite.render(canvas, ev, inv, opts()); if (save !== false) persist(); }, 120); }
       Invite.render(canvas, ev, inv, opts());
@@ -509,7 +537,7 @@
       function (s) {
         $("#toAny", s).onclick = function () { closeSheet(); openUrl(via === "wa" ? waLink("", inviteText(ev)) : smsLink("", inviteText(ev))); };
         $("#toGuests", s).onclick = function () { sendQueue(ev, via); };
-        var wp = $("#withPic", s); if (wp) wp.onclick = async function () { closeSheet(); var c = document.createElement("canvas"); await Invite.render(c, ev, Object.assign(Invite.defaults(ev), ev.invite), { rsvpUrl: rsvpUrl(ev), watermark: Store.plan().watermark }); c.toBlob(function (b) { shareFile(b, "invitation.png", inviteText(ev)); }, "image/png"); };
+        var wp = $("#withPic", s); if (wp) wp.onclick = async function () { closeSheet(); var c = document.createElement("canvas"); await Invite.render(c, ev, Object.assign(Invite.defaults(ev), ev.invite), { rsvpUrl: rsvpUrl(ev), watermark: planFor(ev).watermark }); c.toBlob(function (b) { shareFile(b, "invitation.png", inviteText(ev)); }, "image/png"); };
       });
   }
   function sendQueue(ev, via, onlyNew) {
@@ -550,7 +578,7 @@
       (list.length ? list.map(function (g) {
         return '<div class="list-item" data-g="' + g.id + '" style="cursor:pointer"><div class="avatar">' + initials(g.name) + '</div><div class="grow"><b>' + esc(g.name) + (+g.plusOnes ? ' <span class="muted small">+' + g.plusOnes + "</span>" : "") + '</b><div class="tiny muted">' + esc((CATS.find(function (c) { return c[0] === g.category; }) || CATS[4])[1]) + (g.phone ? " · " + esc(g.phone) : "") + '</div></div><div style="text-align:right;display:flex;flex-direction:column;gap:4px;align-items:flex-end">' + rsvpBadge(g) + deliveryBadge(g) + "</div></div>";
       }).join("") : '<div class="empty"><div class="art">👥</div>' + (all.length ? "No guests match." : "No guests yet. Add them one by one or import your contacts.") + "</div>") + "</div>" +
-      '<p class="tiny muted">Plan limit: ' + (Store.plan().guests > 1e6 ? "unlimited" : Store.plan().guests) + " guests per event.</p>";
+      '<p class="tiny muted">Plan limit: ' + (planFor(ev).guests > 1e6 ? "unlimited" : planFor(ev).guests) + " guests per event.</p>";
     return { html: html, mount: function () {
       $("#gq").oninput = function () { gFilter.q = this.value; var p = this.selectionStart; render(); var n = $("#gq"); n.focus(); n.setSelectionRange(p, p); };
       $$("[data-cat]").forEach(function (b) { b.onclick = function () { gFilter.cat = b.dataset.cat; render(); }; });
@@ -564,8 +592,8 @@
     } };
   }
   function guestLimitOk(ev, adding) {
-    var lim = Store.plan().guests, n = Store.list("guests", ev.id).length;
-    if (n + (adding || 1) > lim) { upgradeSheet("Guest limit reached", "Your " + Store.plan().name + " plan allows " + lim + " guests per event."); return false; }
+    var pl = planFor(ev), lim = pl.guests, n = Store.list("guests", ev.id).length;
+    if (n + (adding || 1) > lim) { upgradeSheet("Guest limit reached", I18N.t("The {p} plan allows {n} guests per event.", { p: I18N.t(pl.name), n: lim })); return false; }
     return true;
   }
   function guestSheet(ev, g) {
@@ -681,6 +709,13 @@
         $("#prt", s).onclick = function () { printReport(ev, rows, st); };
       });
   }
+  /* a printable page (reports, statements): print or save as PDF from the print window */
+  function printHtml(title, body) {
+    var html = '<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font-family:Montserrat,Arial,sans-serif;color:#3A3128;padding:24px;max-width:900px;margin:auto}h1,h2{font-family:Georgia,serif;margin:0 0 6px}h2{margin-top:22px;font-size:18px}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}th,td{border-bottom:1px solid #E6DAC5;padding:6px;text-align:left}th{background:#F4ECDF}.k{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.k div{background:#F4ECDF;border-radius:10px;padding:8px 12px}.k b{display:block;font-size:16px}.r{text-align:right}.muted{color:#9A8D7C;font-size:11px}</style></head><body>' + body +
+      '<p class="muted" style="margin-top:24px">' + esc(t("Made with Celebrate – Events & Memories")) + " · " + new Date().toLocaleString() + "</p><script>setTimeout(function(){print()},400)<\/script></body></html>";
+    var w = null; try { w = window.open("", "_blank"); } catch (e) {}
+    if (w && w.document) { w.document.write(html); w.document.close(); } else saveFile(new Blob([html], { type: "text/html" }), title.replace(/[^\w\- ]+/g, "").replace(/\s+/g, "-") + ".html");
+  }
   function printReport(ev, rows, st) {
     var html = '<!doctype html><html><head><meta charset="utf-8"><title>' + esc(ev.name) + " – guests</title><style>body{font-family:Montserrat,Arial,sans-serif;color:#3A3128;padding:24px}h1{font-family:Georgia,serif;margin:0}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}th,td{border-bottom:1px solid #E6DAC5;padding:7px;text-align:left}th{background:#F4ECDF}.s{display:flex;gap:24px;margin-top:10px}</style></head><body>" +
       "<h1>" + esc(ev.name) + "</h1><div>" + niceDate(ev.date) + (ev.location ? " · " + esc(ev.location) : "") + '</div><div class="s"><div>Invited: <b>' + st.guests + " (" + st.people + " people)</b></div><div>Attending: <b>" + st.yesPeople + "</b></div><div>Waiting: <b>" + st.pending + "</b></div></div>" +
@@ -688,78 +723,6 @@
       '<p style="color:#9A8D7C;font-size:11px;margin-top:20px">Made with Celebrate – Events &amp; Memories</p><script>setTimeout(function(){print()},300)<\/script></body></html>';
     var w = window.open("", "_blank");
     if (w) { w.document.write(html); w.document.close(); } else saveFile(new Blob([html], { type: "text/html" }), "guest-report.html");
-  }
-
-  /* ----- budget ----- */
-  function budgetTab(ev) {
-    var st = eventStats(ev), items = Store.list("expenses", ev.id);
-    var cats = EXP_CATS.map(function (c) {
-      var it = items.filter(function (x) { return x.category === c[0]; });
-      return { id: c[0], name: c[1], hint: c[2], items: it, est: it.reduce(function (s, x) { return s + num(x.estimated); }, 0), act: it.reduce(function (s, x) { return s + num(x.actual || x.estimated); }, 0), paid: it.reduce(function (s, x) { return s + num(x.paid); }, 0) };
-    });
-    var maxAct = Math.max.apply(null, cats.map(function (c) { return c.act; }).concat([1]));
-    var html = '<div class="grid lg-g3"><div>' +
-      '<div class="card"><div class="card-head"><h3>Budget summary</h3><button class="btn sm" id="setB">' + ic("edit") + "Set budget</button></div>" +
-      '<div class="grid g2 md-g3" style="gap:10px">' +
-      sumStat("Total budget", st.budget, "gold") + sumStat("Estimated costs", st.est) + sumStat("Actual spending", st.act) + sumStat("Already paid", st.paid) + sumStat("Still to pay", st.outstanding, "", "var(--warn)") + sumStat("Remaining budget", st.budget - st.act, "", st.budget - st.act < 0 ? "var(--bad)" : "var(--ok)") + "</div>" +
-      (st.budget && st.act > st.budget ? '<p class="small" style="color:var(--bad);font-weight:600;margin-bottom:0">⚠️ You are ' + money(st.act - st.budget) + " over budget.</p>" : "") + "</div>" +
-      '<div class="card"><div class="card-head"><h3>Expenses</h3><button class="btn gold sm" id="addX">' + ic("plus") + "Add expense</button></div>" +
-      (items.length ? cats.filter(function (c) { return c.items.length; }).map(function (c) {
-        return '<div style="margin-top:10px"><div class="row between"><b>' + c.name + '</b><span class="small muted">' + money(c.act) + "</span></div>" + c.items.map(function (x) {
-          var a = num(x.actual || x.estimated), p = num(x.paid), due = Math.max(0, a - p);
-          return '<div class="list-item" data-x="' + x.id + '" style="cursor:pointer"><div class="grow"><b>' + esc(x.item) + '</b><div class="tiny muted">' + (x.vendor ? esc(x.vendor) + " · " : "") + "Est. " + money(x.estimated) + (x.actual ? " · Actual " + money(x.actual) : "") + '</div></div><div style="text-align:right"><div class="small"><b>' + money(p) + '</b> paid</div>' + (due ? '<span class="badge warn">' + money(due) + " due</span>" : '<span class="badge ok">Paid</span>') + "</div></div>";
-        }).join("") + "</div>";
-      }).join("") : '<div class="empty"><div class="art">🧾</div>No expenses yet. Add the venue, food, decoration and more.</div>') + "</div></div>" +
-      '<div><div class="card"><h3>By category</h3>' + cats.map(function (c) {
-        return '<div style="margin:10px 0"><div class="row between small"><span>' + c.name + '</span><b>' + money(c.act) + '</b></div><div class="bar" style="margin-top:5px"><i style="width:' + Math.round(c.act * 100 / maxAct) + '%"></i></div></div>';
-      }).join("") + "</div></div></div>";
-    return { html: html, mount: function () {
-      $("#setB").onclick = function () {
-        sheet('<h2>Total budget</h2><form id="bf">' + field("Budget (" + cur() + ")", "budget", ev.budget || "", 'type="number" min="0" inputmode="numeric"') + '<div class="actions"><button type="button" class="btn" data-close>Cancel</button><button class="btn gold">Save</button></div></form>',
-          function (s) { $("#bf", s).onsubmit = function (e) { e.preventDefault(); Store.saveEvent({ id: ev.id, budget: num(formData(this).budget) }); closeSheet(); render(); }; });
-      };
-      $("#addX").onclick = function () { expenseSheet(ev); };
-      $$("[data-x]").forEach(function (r) { r.onclick = function () { expenseSheet(ev, items.find(function (x) { return x.id === r.dataset.x; })); }; });
-    } };
-  }
-  function sumStat(label, v, cls, color) { return '<div class="stat ' + (cls || "") + '"><b style="font-size:17px;white-space:nowrap' + (color ? ";color:" + color : "") + '">' + money(v) + "</b><span>" + label + "</span></div>"; }
-  function expenseSheet(ev, x) {
-    x = x || { category: "venue" };
-    sheet("<h2>" + (x.id ? "Edit expense" : "Add expense") + '</h2><form id="xf"><label class="field"><span>Category</span><select class="input" name="category">' + EXP_CATS.map(function (c) { return '<option value="' + c[0] + '"' + (x.category === c[0] ? " selected" : "") + ">" + c[1] + " – " + c[2] + "</option>"; }).join("") + "</select></label>" +
-      field("What is it?", "item", x.item, 'required placeholder="e.g. Garden hire, 200 plates of food"') + field("Supplier / vendor (optional)", "vendor", x.vendor, "") +
-      '<div class="grid md-g3" style="gap:0 12px">' + field("Estimated (" + cur() + ")", "estimated", x.estimated || "", 'type="number" min="0" inputmode="numeric"') + field("Actual cost", "actual", x.actual || "", 'type="number" min="0" inputmode="numeric" placeholder="If known"') + field("Paid so far", "paid", x.paid || "", 'type="number" min="0" inputmode="numeric"') + "</div>" +
-      '<div class="error" id="err"></div><div class="actions">' + (x.id ? '<button type="button" class="btn danger" id="xDel">Delete</button>' : "") + '<button type="button" class="btn" data-close>Cancel</button><button class="btn gold">Save</button></div></form>',
-      function (s) {
-        $("#xf", s).onsubmit = function (e) {
-          e.preventDefault(); var f = formData(this); if (!f.item.trim()) { $("#err", s).textContent = "Say what the expense is."; return; }
-          f.estimated = num(f.estimated); f.actual = num(f.actual); f.paid = num(f.paid);
-          Store.put("expenses", Object.assign({ eventId: ev.id }, x.id ? { id: x.id } : {}, f)); closeSheet(); toast("Saved"); render();
-        };
-        var d = $("#xDel", s); if (d) d.onclick = function () { Store.remove("expenses", x.id); closeSheet(); render(); };
-      });
-  }
-
-  /* ----- checklist ----- */
-  function taskDue(ev, t) {
-    if (t.due) return t.due; if (!ev.date || t.weeksBefore == null) return "";
-    var d = new Date(ev.date + "T12:00"); d.setDate(d.getDate() - t.weeksBefore * 7);
-    var start = new Date(t.created || ev.created || Date.now()); start.setDate(start.getDate() + 7);
-    if (d < start && t.weeksBefore > 0) return ""; // too late for the usual timing: no date, shown as "as soon as possible"
-    return d.toISOString().slice(0, 10);
-  }
-  function tasksTab(ev) {
-    var tasks = Store.list("tasks", ev.id).sort(function (a, b) { function k(t) { return taskDue(ev, t) || (t.weeksBefore > 0 ? "0" : "9"); } return k(a).localeCompare(k(b)); }), st = eventStats(ev), today = new Date().toISOString().slice(0, 10);
-    var html = '<div class="card"><div class="card-head"><h3>Planning checklist</h3><b style="color:var(--gold-dark)">' + st.progress + '%</b></div><div class="bar"><i style="width:' + st.progress + '%"></i></div>' +
-      '<form id="tf" class="row wrap" style="margin:14px 0"><input class="input" name="title" placeholder="Add your own task" style="flex:1 1 220px"><input class="input" type="date" name="due" title="Due date (optional)" style="flex:1 1 140px;max-width:180px"><button class="btn gold">' + ic("plus") + "</button></form>" +
-      tasks.map(function (t) {
-        var due = taskDue(ev, t), late = !t.done && due && due < today;
-        return '<div class="list-item"><span class="check' + (t.done ? " on" : "") + '" data-task="' + t.id + '">' + ic("check") + '</span><div class="grow"><span class="' + (t.done ? "task-done" : "") + '">' + esc(t.title) + '</span><div class="tiny" style="color:' + (late ? "var(--bad)" : "var(--ink-3)") + '">' + (due ? (late ? "Overdue · " : "By ") + niceDate(due) : (!t.done && t.weeksBefore > 0 ? "As soon as possible" : "")) + '</div></div><button class="icon-btn" data-deltask="' + t.id + '" aria-label="Delete">' + ic("trash", ' style="width:18px"') + "</button></div>";
-      }).join("") + "</div>";
-    return { html: html, mount: function () {
-      bindTaskChecks();
-      $("#tf").onsubmit = function (e) { e.preventDefault(); var f = formData(this); if (!f.title.trim()) return; Store.put("tasks", { eventId: ev.id, title: f.title.trim(), due: f.due, done: false }); render(); };
-      $$("[data-deltask]").forEach(function (b) { b.onclick = function () { Store.remove("tasks", b.dataset.deltask); render(); }; });
-    } };
   }
 
   /* =====================================================================
@@ -793,17 +756,21 @@
      ===================================================================== */
   function renderProfile() {
     var u = Store.user, d = Store.data, s = d.settings;
-    var html = '<div class="card" style="display:flex;gap:14px;align-items:center"><div class="avatar" style="width:64px;height:64px;flex-basis:64px;font-size:22px">' + initials(u.name) + '</div><div class="grow" style="flex:1;min-width:0"><h2>' + esc(u.name) + '</h2><div class="small muted">' + esc(u.login) + ' · ' + (u.role === "provider" ? "Service provider" : "Planning celebrations") + '</div></div><a class="badge gold" href="#/plans" style="text-decoration:none">' + Store.plan().name + "</a></div>" +
+    var html = '<div class="card" style="display:flex;gap:14px;align-items:center"><div class="avatar" style="width:64px;height:64px;flex-basis:64px;font-size:22px">' + initials(u.name) + '</div><div class="grow" style="flex:1;min-width:0"><h2>' + esc(u.name) + '</h2><div class="small muted">' + esc(u.login) + ' · ' + (u.role === "provider" ? "Service provider" : "Planning celebrations") + '</div></div><a class="badge gold" href="#/plans" style="text-decoration:none">' + esc(t(Store.plan().name)) + "</a></div>" +
       '<div class="grid md-g2" style="margin-top:14px;align-items:start"><form class="card" id="pf" style="margin:0"><h3>Account</h3>' + field("Full name", "name", u.name, "required") + field("Phone (shown to guests for RSVP replies)", "phone", u.phone, 'type="tel"') + field("Email", "email", u.email, 'type="email"') +
       '<div class="error" id="err"></div><button class="btn gold">Save</button></form>' +
-      '<div class="card" style="margin:0"><h3>Settings</h3><label class="field"><span>Currency</span><select class="input" id="curSel">' + ["TSh", "KSh", "USh", "RWF", "$", "€", "£"].map(function (c) { return "<option" + (s.currency === c ? " selected" : "") + ">" + c + "</option>"; }).join("") + "</select></label>" +
-      '<label class="field"><span>Country code for WhatsApp numbers</span><select class="input" id="ccSel">' + [["255", "Tanzania +255"], ["254", "Kenya +254"], ["256", "Uganda +256"], ["250", "Rwanda +250"], ["257", "Burundi +257"], ["260", "Zambia +260"], ["265", "Malawi +265"], ["27", "South Africa +27"], ["1", "USA/Canada +1"], ["44", "UK +44"]].map(function (c) { return '<option value="' + c[0] + '"' + ((s.country || "255") === c[0] ? " selected" : "") + ">" + c[1] + "</option>"; }).join("") + "</select></label>" +
+      '<div class="card" style="margin:0"><h3>Settings</h3><label class="field"><span>Language</span>' + langSelect("langSel").replace('style="width:auto;padding:6px 10px;font-size:14px"', "") + "</label>" +
+      '<label class="field"><span>Currency</span><select class="input" id="curSel">' + ["TSh", "KSh", "USh", "RWF", "FC", "ZK", "MK", "MT", "R", "₦", "GH₵", "Br", "E£", "MAD", "AED", "SAR", "₹", "$", "€", "£", "R$", "MX$", "A$"].map(function (c) { return "<option" + (s.currency === c ? " selected" : "") + ">" + c + "</option>"; }).join("") + "</select></label>" +
+      '<label class="field"><span>Country code for WhatsApp numbers</span><select class="input" id="ccSel">' + CCS.map(function (c) { return '<option value="' + c[0] + '"' + ((s.country || "255") === c[0] ? " selected" : "") + ">" + c[1] + "</option>"; }).join("") + "</select></label>" +
       '<label class="row" style="cursor:pointer;margin:6px 0 14px"><input type="checkbox" id="notif"' + (s.notify ? " checked" : "") + ' style="width:20px;height:20px;accent-color:var(--gold)"><div><b>Reminder alerts</b><div class="small muted">Countdown, unanswered guests, payments and tasks</div></div></label>' +
-      '<div class="sep"></div><h3>Your data</h3><p class="small muted" style="margin-top:0">Your events are saved on this device. Keep a backup file to move them to another phone or computer.</p><div class="row wrap"><button class="btn sm" id="bk">' + ic("download") + 'Backup</button><button class="btn sm" id="rs">' + ic("upload") + "Restore</button></div></div></div>" +
+      '<div class="sep"></div><h3>Your data</h3><p class="small muted" style="margin-top:0">' + (Store.online ? "Your events are saved online and on this device, so they show on every phone and computer where you log in. You can also keep a backup file." : "Your events are saved on this device. Keep a backup file to move them to another phone or computer.") + "</p>" + '<div class="row wrap"><button class="btn sm" id="bk">' + ic("download") + 'Backup</button><button class="btn sm" id="rs">' + ic("upload") + "Restore</button></div></div></div>" +
       (u.role === "provider" ? '<a class="card" href="#/business" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin-top:14px">' + ic("store", ' style="width:26px"') + '<div style="flex:1"><b>My business profile</b><div class="small muted">Services, prices and portfolio</div></div></a>' : "") +
-      '<div class="row wrap" style="margin-top:16px"><button class="btn" id="lo">' + ic("out") + 'Log out</button><button class="btn danger ghost" id="delAcc">Delete my account</button></div>';
+      '<form class="card" id="pwF" style="margin-top:14px;max-width:520px"><h3>Change password</h3>' + field("Current password", "old", "", 'type="password" autocomplete="current-password" required') + field("New password", "nw", "", 'type="password" autocomplete="new-password" required') + '<div class="error" id="pwErr"></div><button class="btn">Change password</button></form>' +
+      '<div class="row wrap" style="margin-top:16px"><a class="btn" href="#/help">' + ic("help") + 'Help and support</a><button class="btn" id="lo">' + ic("out") + 'Log out</button><button class="btn danger ghost" id="delAcc">Delete my account</button></div>';
     mount(shell("Profile", html));
     $("#pf").onsubmit = function (e) { e.preventDefault(); var f = formData(this); if (!f.name.trim()) return; Store.updateUser({ name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim() }); toast("Saved"); render(); };
+    $("#langSel").onchange = function () { I18N.set(this.value); Store.updateUser({ lang: this.value }); render(); };
+    $("#pwF").onsubmit = async function (e) { e.preventDefault(); var f = formData(this); try { await Store.changePassword(f.old, f.nw); this.reset(); toast("Password changed"); } catch (x) { $("#pwErr").textContent = t(x.message); } };
     $("#curSel").onchange = function () { s.currency = this.value; Store.save(); toast("Currency: " + this.value); };
     $("#ccSel").onchange = function () { s.country = this.value; Store.save(); };
     $("#notif").onchange = async function () {
@@ -814,25 +781,13 @@
     $("#bk").onclick = function () { saveFile(new Blob([Store.exportAll()], { type: "application/json" }), "celebrate-backup-" + new Date().toISOString().slice(0, 10) + ".json"); };
     $("#rs").onclick = function () { pickFile(".json,application/json", function (f) { var r = new FileReader(); r.onload = function () { confirmSheet("Restore this backup?", "It replaces the events on this account on this device.", "Restore", function () { try { Store.importAll(String(r.result)); toast("Backup restored"); go("#/home"); } catch (x) { toast(x.message); } }); }; r.readAsText(f); }); };
     $("#lo").onclick = function () { Store.logout(); authMode = "login"; go("#/"); };
-    $("#delAcc").onclick = function () { confirmSheet("Delete your account?", "Your account and all its events will be removed from this device. This can't be undone.", "Delete account", function () { Store.deleteAccount(); go("#/"); }, true); };
+    $("#delAcc").onclick = function () { confirmSheet("Delete your account?", "Your account will be removed. Events you share with a committee stay with the other members. This can't be undone.", "Delete account", function () { Store.deleteAccount().then(function () { go("#/"); }).catch(function (x) { toast(x.message); }); }, true); };
   }
-  function renderPlans() {
-    var cur = Store.user.plan || "free";
-    var html = '<div style="text-align:center;margin-bottom:18px"><h1>Choose your plan</h1><p class="muted">Start free. Upgrade when your celebration grows.</p></div><div class="grid md-g2 lg-4" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' +
-      Object.keys(Store.PLANS).map(function (k) {
-        var p = Store.PLANS[k];
-        return '<div class="card plan' + (cur === k ? " cur" : "") + '" style="margin:0">' + (k === "premium" ? '<span class="badge gold" style="position:absolute;top:14px;right:14px">Most loved</span>' : "") + "<h3 style=\"margin:0\">" + p.name + '</h3><div class="price">' + p.price + "</div><ul>" + p.perks.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" +
-          (cur === k ? '<button class="btn block" disabled>Your plan</button>' : '<button class="btn ' + (k === "free" ? "" : "gold") + ' block" data-plan="' + k + '">' + (k === "free" ? "Switch to Free" : "Choose " + p.name) + "</button>") + "</div>";
-      }).join("") + "</div>";
-    mount(shell("Plans", html, { back: "#/profile" }));
-    $$("[data-plan]").forEach(function (b) {
-      b.onclick = function () {
-        var k = b.dataset.plan, p = Store.PLANS[k];
-        if (k === "free") { Store.updateUser({ plan: "free" }); toast("You are on the Free plan"); render(); return; }
-        sheet("<h2>" + p.name + ' plan</h2><p class="muted">' + p.price + '</p><p>Mobile money (M-Pesa, Tigo Pesa, Airtel Money) and card payments are being set up. While Celebrate is in testing you can use every ' + p.name + ' feature free.</p><div class="actions"><button class="btn" data-close>Not now</button><button class="btn gold" id="tryP">Try ' + p.name + " free</button></div>",
-          function (s) { $("#tryP", s).onclick = function () { Store.updateUser({ plan: k }); closeSheet(); toast(p.name + " plan is on ✨"); render(); }; });
-      };
-    });
+  /* limits inside an event follow the organiser's plan, so committee members on Free can still help */
+  function planFor(ev) {
+    if (!ev) return Store.plan();
+    if (Store.role(ev) === "owner") { var k = Store.planKey(); if (ev.ownerPlan !== k && Store.online) Store.saveEvent({ id: ev.id, ownerPlan: k }); return Store.plan(); }
+    return Store.PLANS[ev.ownerPlan] || Store.plan();
   }
   function upgradeSheet(title, text) {
     sheet("<h2>" + esc(title) + '</h2><p class="muted">' + esc(text) + '</p><div class="actions"><button class="btn" data-close>Not now</button><a class="btn gold" href="#/plans">See plans</a></div>');
@@ -863,18 +818,20 @@
     if (!Store.user) return [];
     var out = [], today = new Date().toISOString().slice(0, 10), dis = Store.data.dismissed;
     upcoming().forEach(function (ev) {
-      var d = daysLeft(ev), st = eventStats(ev), link = "#/event/" + ev.id;
-      if (d === 0) out.push({ key: ev.id + ":today", icon: "🎉", text: "Today is " + ev.name + "! Enjoy every moment.", link: link, pri: 0 });
-      else if (d === 1) out.push({ key: ev.id + ":d1", icon: "⏰", text: ev.name + " is tomorrow.", link: link, pri: 1 });
-      else if (d <= 7) out.push({ key: ev.id + ":d7", icon: "📅", text: d + " days to " + ev.name + ".", link: link, pri: 2 });
-      else if (d <= 30) out.push({ key: ev.id + ":d30", icon: "📅", text: d + " days to " + ev.name + ".", link: link, pri: 5 });
-      if (d <= 30 && st.notSent && st.guests) out.push({ key: ev.id + ":ns:" + st.notSent, icon: "✉️", text: plural(st.notSent, "guest") + " haven't received the invitation for " + ev.name + ".", link: link + "/guests", pri: 3 });
-      if (d <= 14 && st.pending && st.guests) out.push({ key: ev.id + ":pend:" + st.pending, icon: "🙋", text: plural(st.pending, "guest") + " haven't replied for " + ev.name + ".", link: link + "/guests", pri: 3 });
-      if (d <= 14 && st.outstanding > 0) out.push({ key: ev.id + ":pay:" + st.outstanding, icon: "💳", text: money(st.outstanding) + " still to pay for " + ev.name + ".", link: link + "/budget", pri: 4 });
-      var late = Store.list("tasks", ev.id).filter(function (t) { var due = taskDue(ev, t); return !t.done && due && due < today; });
-      if (late.length) out.push({ key: ev.id + ":late:" + late.length, icon: "📝", text: plural(late.length, "task") + " overdue for " + ev.name + ": " + late[0].title + (late.length > 1 ? "…" : ""), link: link + "/tasks", pri: 3 });
-      if (!ev.invite && d <= 60) out.push({ key: ev.id + ":noinv", icon: "💌", text: "Design the invitation for " + ev.name + ".", link: link + "/invite", pri: 4 });
+      var d = daysLeft(ev), st = eventStats(ev), link = "#/event/" + ev.id, n = ev.name;
+      if (d === 0) out.push({ key: ev.id + ":today", icon: "🎉", text: t("Today is {e}! Enjoy every moment.", { e: n }), link: link, pri: 0 });
+      else if (d === 1) out.push({ key: ev.id + ":d1", icon: "⏰", text: t("{e} is tomorrow.", { e: n }), link: link, pri: 1 });
+      else if (d <= 7) out.push({ key: ev.id + ":d7", icon: "📅", text: t("{n} days to {e}.", { n: d, e: n }), link: link, pri: 2 });
+      else if (d <= 30) out.push({ key: ev.id + ":d30", icon: "📅", text: t("{n} days to {e}.", { n: d, e: n }), link: link, pri: 5 });
+      if (d <= 30 && st.notSent && st.guests) out.push({ key: ev.id + ":ns:" + st.notSent, icon: "✉️", text: t("{n} guests haven't received the invitation for {e}.", { n: st.notSent, e: n }), link: link + "/guests", pri: 3 });
+      if (d <= 14 && st.pending && st.guests) out.push({ key: ev.id + ":pend:" + st.pending, icon: "🙋", text: t("{n} guests haven't replied for {e}.", { n: st.pending, e: n }), link: link + "/guests", pri: 3 });
+      if (d <= 14 && st.outstanding > 0) out.push({ key: ev.id + ":pay:" + st.outstanding, icon: "💳", text: t("{m} still to pay suppliers for {e}.", { m: money(st.outstanding), e: n }), link: link + "/budget", pri: 4 });
+      var late = Store.list("tasks", ev.id).filter(function (x) { var due = C.taskDue(ev, x); return x.status !== "done" && !x.done && due && due < today; });
+      if (late.length) out.push({ key: ev.id + ":late:" + late.length, icon: "📝", text: t("{n} tasks overdue for {e}: {t}", { n: late.length, e: n, t: late[0].title + (late.length > 1 ? "…" : "") }), link: link + "/tasks", pri: 3 });
+      if (!ev.invite && d <= 60) out.push({ key: ev.id + ":noinv", icon: "💌", text: t("Design the invitation for {e}.", { e: n }), link: link + "/invite", pri: 4 });
+      (C.reminderHooks || []).forEach(function (h) { try { h(ev, d, st).forEach(function (r) { out.push(r); }); } catch (e) { console.error(e); } });
     });
+    (Store.announcements || []).forEach(function (a) { out.push({ key: "ann:" + a.id, icon: "📢", text: a.title + (a.text ? ": " + a.text : ""), link: "#/help", pri: 1 }); });
     return out.filter(function (r) { return !dis[r.key]; }).sort(function (a, b) { return a.pri - b.pri; });
   }
   function remItem(r) { return '<a class="list-item" href="' + r.link + '" style="text-decoration:none;color:inherit"><span style="font-size:22px">' + r.icon + '</span><div class="grow small">' + esc(r.text) + "</div></a>"; }
@@ -945,16 +902,24 @@
         '<div id="cnt" class="hidden"><label class="field" style="text-align:left"><span>How many people are coming (including you)?</span><input class="input" type="number" min="1" max="20" id="cntIn" value="' + count + '"></label></div>' +
         (p.g ? "" : '<label class="field" style="text-align:left"><span>Your name · Jina lako</span><input class="input" id="nm"></label>') +
         '<label class="field" style="text-align:left"><span>Message to the host (optional)</span><textarea class="input" id="msg" rows="2"></textarea></label>' +
-        '<button class="btn gold block" id="sendR" disabled>' + ic("wa") + "Send my reply</button>" + (p.p ? '<button class="btn block ghost" id="sendS" disabled style="margin-top:6px">' + ic("sms") + "Reply by SMS</button>" : "")) +
+        (p.e && Store.online ? '<button class="btn gold block" id="sendL" disabled>' + ic("check") + "Send my reply</button>" + '<button class="btn block" id="sendR" disabled style="margin-top:6px">' + ic("wa") + "Also tell the host on WhatsApp</button>" : '<button class="btn gold block" id="sendR" disabled>' + ic("wa") + "Send my reply</button>") + (p.p ? '<button class="btn block ghost" id="sendS" disabled style="margin-top:6px">' + ic("sms") + "Reply by SMS</button>" : "")) +
       '<p class="tiny muted" style="margin-top:18px">Made with Celebrate – Events &amp; Memories</p></div></div>');
     tick();
-    $$("[data-a]").forEach(function (b) { b.onclick = function () { ans = b.dataset.a; $$("[data-a]").forEach(function (x) { x.classList.toggle("on", x === b); }); $("#cnt").classList.toggle("hidden", ans !== "Y"); $("#sendR").disabled = false; var s = $("#sendS"); if (s) s.disabled = false; }; });
+    $$("[data-a]").forEach(function (b) { b.onclick = function () { ans = b.dataset.a; $$("[data-a]").forEach(function (x) { x.classList.toggle("on", x === b); }); $("#cnt").classList.toggle("hidden", ans !== "Y"); $$("#sendR,#sendS,#sendL").forEach(function (x) { x.disabled = false; }); }; });
     function reply() {
       var name = p.g || ($("#nm") && $("#nm").value.trim()) || "A guest", n = Math.max(1, +($("#cntIn").value) || 1), m = $("#msg").value.trim();
       var word = { Y: "✅ Yes, I will attend" + (n > 1 ? " (" + n + " people)" : ""), M: "🤔 Maybe, I will confirm later", N: "❌ Sorry, I can't attend" }[ans];
       return "RSVP for " + (p.n || "your celebration") + "\n" + word + "\n— " + name + (m ? "\n\n" + m : "") + (p.i ? "\n\nRSVP-" + p.i + "-" + ans + (ans === "Y" ? n : "") : "");
     }
-    var sr = $("#sendR"); if (sr) sr.onclick = function () { openUrl(waLink(p.p || "", reply())); thank(); };
+    function live() {
+      if (!p.e) return;
+      var n = Math.max(1, +($("#cntIn").value) || 1);
+      Store.sendRsvp(p.e, { g: p.i || "", name: p.g || ($("#nm") && $("#nm").value.trim()) || "", answer: { Y: "yes", M: "maybe", N: "no" }[ans], count: ans === "Y" ? n : 0, msg: $("#msg").value.trim() }).then(function (ok) {
+        if (ok) { var c = $(".rsvp .card"); if (c && !$("#liveOk")) c.insertAdjacentHTML("beforeend", '<p id="liveOk" style="color:var(--ok);font-weight:600">' + esc(I18N.t("Your reply has been received. Thank you! 💛")) + "</p>"); }
+      });
+    }
+    var sl = $("#sendL"); if (sl) sl.onclick = function () { live(); sl.disabled = true; };
+    var sr = $("#sendR"); if (sr) sr.onclick = function () { live(); openUrl(waLink(p.p || "", reply())); thank(); };
     var ss = $("#sendS"); if (ss) ss.onclick = function () { openUrl(smsLink(p.p, reply())); thank(); };
     function thank() { setTimeout(function () { var c = $(".rsvp .card"); if (c) c.insertAdjacentHTML("beforeend", '<p style="color:var(--ok);font-weight:600">Thank you! Press send in WhatsApp/SMS so ' + esc(p.h ? p.h.split(" ")[0] : "the host") + " gets your reply. 💛</p>"); }, 600); }
   }
@@ -971,6 +936,35 @@
 
   window.App = { toast: toast, render: render };
   if (Cap && Cap.App) Cap.App.addListener("backButton", function () { if ($(".overlay")) closeSheet(); else if (location.hash && location.hash !== "#/home" && location.hash !== "#/") history.back(); else Cap.App.exitApp(); });
-  render();
-  scheduleLocal();
+
+  /* everything other files need */
+  var C = window.C = window.C || {};
+  Object.assign(C, { $: $, $$: $$, esc: esc, ic: ic, I: I, toast: toast, sheet: sheet, closeSheet: closeSheet, confirmSheet: confirmSheet, formData: formData, field: field,
+    money: money, num: num, cur: cur, niceDate: niceDate, niceTime: niceTime, initials: initials, plural: plural, daysLeft: daysLeft, typeOf: typeOf, TYPES: TYPES, CATS: CATS, EXP_CATS: EXP_CATS,
+    readImage: readImage, pickFile: pickFile, saveFile: saveFile, shareFile: shareFile, openUrl: openUrl, waLink: waLink, smsLink: smsLink, phoneDigits: phoneDigits, parseContacts: parseContacts,
+    eventStats: eventStats, upcoming: upcoming, planFor: planFor, render: render, mount: mount, shell: shell, go: go, upgradeSheet: upgradeSheet, bindTaskChecks: bindTaskChecks, budgetMini: budgetMini,
+    get route() { return route; }, reminders: reminders, Cap: Cap, printHtml: printHtml, scheduleLocal: scheduleLocal, askNotify: askNotify });
+  C.tabs = C.tabs || {}; C.routes = C.routes || {}; C.reminderHooks = C.reminderHooks || [];
+
+  /* draw again when data changes (another committee member's update), but never while someone is typing */
+  var pending = false;
+  function softRender() {
+    var a = document.activeElement;
+    if (a && root.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.nodeName)) { pending = true; return; }
+    if ($(".overlay")) { pending = true; return; }
+    var y = window.scrollY; render(); window.scrollTo(0, y);
+  }
+  root.addEventListener("focusout", function () { if (pending) setTimeout(function () { if (pending) { pending = false; softRender(); } }, 300); });
+  new MutationObserver(function () { if (pending && !$(".overlay")) { pending = false; setTimeout(softRender, 50); } }).observe(document.body, { childList: true });
+  var lastUser = null;
+  Store.onChange(function () { var u = Store.user ? Store.user.id : null; if (u !== lastUser) { lastUser = u; render(); scheduleLocal(); return; } softRender(); });
+  Store.on("taskDone", function (tk) { toast(t("{p} completed: {t}", { p: (tk.doneBy && tk.doneBy.name) || "", t: tk.title })); });
+  Store.on("rsvp", function (r) { toast(t("New RSVP: {n}", { n: r.name || "" })); });
+  Store.on("error", function (e) { if (e && /permission/i.test(e.code || e.message || "")) toast("The online database refused this change. Ask the app owner to publish the latest rules."); });
+
+  function boot() {
+    root.innerHTML = '<div style="min-height:100vh;display:grid;place-items:center"><img src="logo.svg" alt="" style="width:72px;height:72px;opacity:.85"></div>';
+    Store.ready.then(function () { lastUser = Store.user ? Store.user.id : null; render(); scheduleLocal(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else setTimeout(boot, 0);
 })();

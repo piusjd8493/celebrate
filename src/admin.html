@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Celebrate Admin</title>
+<meta name="theme-color" content="#FFFDF7">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<style>
+  .adm-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px; background: var(--beige); border-radius: 14px; margin-bottom: 14px; }
+  .adm-tabs button { border: 0; background: transparent; padding: 9px 14px; border-radius: 10px; font-weight: 600; color: var(--ink-2); cursor: pointer; white-space: nowrap; font: inherit; font-size: 14px; }
+  .adm-tabs button.on { background: #fff; color: var(--ink); box-shadow: var(--shadow); }
+  .adm-tabs .n { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 9px; background: var(--bad); color: #fff; font-size: 11px; }
+  .adm-wrap { max-width: 1180px; margin: 0 auto; padding: 16px; }
+  .adm-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .adm-head img { width: 40px; height: 40px; }
+  .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 1px; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.t th, table.t td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.t th { color: var(--ink-2); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .tw { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

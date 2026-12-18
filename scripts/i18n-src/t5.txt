@@ -1,0 +1,38 @@
+Create account|Fungua akaunti|Créer un compte|Crear cuenta|Criar conta|إنشاء حساب
+0712 345 678 or name@email.com|0712 345 678 au jina@barua.com|0712 345 678 ou nom@email.com|0712 345 678 o nombre@correo.com|0712 345 678 ou nome@email.com|0712 345 678 أو name@email.com
+Person organising the event|Mtu anayeandaa sherehe|Personne qui organise|Persona que organiza el evento|Pessoa que organiza o evento|الشخص المنظم للمناسبة
+Hall, garden, church or address|Ukumbi, bustani, kanisa au anwani|Salle, jardin, église ou adresse|Salón, jardín, iglesia o dirección|Salão, jardim, igreja ou endereço|قاعة أو حديقة أو كنيسة أو عنوان
+Estimated total spending|Makadirio ya jumla ya matumizi|Dépenses totales estimées|Gasto total estimado|Gasto total estimado|إجمالي الإنفاق التقديري
+Dress code, programme notes, anything else|Mavazi, ratiba, mengineyo|Tenue, programme, autres infos|Vestimenta, programa, otras notas|Traje, programa, outras notas|اللباس، البرنامج، أي ملاحظات
+Search contributors|Tafuta wachangiaji|Rechercher des contributeurs|Buscar contribuyentes|Buscar contribuintes|ابحث في المساهمين
+Search guests|Tafuta wageni|Rechercher des invités|Buscar invitados|Buscar convidados|ابحث في الضيوف
+Search name, phone or email|Tafuta jina, simu au barua pepe|Rechercher nom, téléphone ou e-mail|Buscar nombre, teléfono o correo|Buscar nome, telefone ou e-mail|ابحث بالاسم أو الهاتف أو البريد
+e.g. Will pay in two parts|mf. Atalipa kwa awamu mbili|ex. Paiera en deux fois|p. ej. Pagará en dos partes|ex. Vai pagar em duas vezes|مثال: سيدفع على دفعتين
+e.g. Garden hire, 200 plates of food|mf. Kukodi bustani, sahani 200 za chakula|ex. Location du jardin, 200 couverts|p. ej. Alquiler del jardín, 200 platos|ex. Aluguel do jardim, 200 pratos|مثال: استئجار حديقة، 200 طبق
+If known|Ikijulikana|Si connu|Si se sabe|Se souber|إن كان معروفًا
+e.g. Meeting on Saturday at 4 PM|mf. Kikao Jumamosi saa 10 jioni|ex. Réunion samedi à 16 h|p. ej. Reunión el sábado a las 4 PM|ex. Reunião no sábado às 16h|مثال: اجتماع السبت الساعة 4 مساءً
+e.g. 1 February|mf. 1 Februari|ex. 1er février|p. ej. 1 de febrero|ex. 1º de fevereiro|مثال: 1 فبراير
+e.g. 100000|mf. 100000|ex. 100000|p. ej. 100000|ex. 100000|مثال: 100000
+e.g. 150|mf. 150|ex. 150|p. ej. 150|ex. 150|مثال: 150
+e.g. Arusha, Sakina|mf. Arusha, Sakina|ex. Arusha, Sakina|p. ej. Arusha, Sakina|ex. Arusha, Sakina|مثال: أروشا، ساكينا
+e.g. From TSh 500,000 per event|mf. Kuanzia TSh 500,000 kwa sherehe|ex. À partir de 500 000 TSh par événement|p. ej. Desde TSh 500,000 por evento|ex. A partir de TSh 500.000 por evento|مثال: ابتداءً من 500,000 شلن للمناسبة
+e.g. M-Pesa 0712 345 678 (Asha Mushi)|mf. M-Pesa 0712 345 678 (Asha Mushi)|ex. M-Pesa 0712 345 678 (Asha Mushi)|p. ej. M-Pesa 0712 345 678 (Asha Mushi)|ex. M-Pesa 0712 345 678 (Asha Mushi)|مثال: M-Pesa 0712 345 678 (Asha Mushi)
+e.g. Recorded twice|mf. Imerekodiwa mara mbili|ex. Enregistré deux fois|p. ej. Registrado dos veces|ex. Registrado duas vezes|مثال: سُجّل مرتين
+e.g. Table 3, vegetarian|mf. Meza 3, mboga tu|ex. Table 3, végétarien|p. ej. Mesa 3, vegetariano|ex. Mesa 3, vegetariano|مثال: طاولة 3، نباتي
+Paste the replies here|Bandika majibu hapa|Collez les réponses ici|Pega aquí las respuestas|Cole as respostas aqui|الصق الردود هنا
+Thank you!|Asante!|Merci !|¡Gracias!|Obrigado!|شكرًا!
+Type your message|Andika ujumbe wako|Écrivez votre message|Escribe tu mensaje|Digite sua mensagem|اكتب رسالتك
+Each message opens in WhatsApp (or SMS) ready to send. Fully automatic sending needs a WhatsApp Business account; see Reminders & reports.|Kila ujumbe unafunguka kwenye WhatsApp (au SMS) tayari kutumwa. Kutuma kwa moja kwa moja kabisa kunahitaji akaunti ya WhatsApp Business; angalia Vikumbusho na ripoti.|Chaque message s'ouvre dans WhatsApp (ou SMS) prêt à envoyer. L'envoi entièrement automatique demande un compte WhatsApp Business ; voir Rappels et rapports.|Cada mensaje se abre en WhatsApp (o SMS) listo para enviar. El envío totalmente automático necesita una cuenta de WhatsApp Business; ver Recordatorios e informes.|Cada mensagem abre no WhatsApp (ou SMS) pronta para enviar. O envio totalmente automático exige uma conta WhatsApp Business; veja Lembretes e relatórios.|تفتح كل رسالة في واتساب (أو الرسائل) جاهزة للإرسال. الإرسال التلقائي بالكامل يحتاج إلى حساب واتساب للأعمال؛ انظر التذكيرات والتقارير.
+Everyone helping with the celebration. Members with the app see the event live; others get reminders by WhatsApp or SMS.|Wote wanaosaidia sherehe. Wajumbe wenye programu wanaona sherehe moja kwa moja; wengine wanapata vikumbusho kwa WhatsApp au SMS.|Tous ceux qui aident pour la fête. Les membres avec l'appli voient l'événement en direct ; les autres reçoivent des rappels par WhatsApp ou SMS.|Todos los que ayudan con la celebración. Los miembros con la app ven el evento en vivo; los demás reciben recordatorios por WhatsApp o SMS.|Todos que ajudam na celebração. Membros com o app veem o evento ao vivo; os outros recebem lembretes por WhatsApp ou SMS.|كل من يساعد في المناسبة. يرى الأعضاء الذين لديهم التطبيق المناسبة مباشرة، ويتلقى الآخرون تذكيرات عبر واتساب أو الرسائل.
+1. Choose a design|1. Chagua muundo|1. Choisir un modèle|1. Elige un diseño|1. Escolha um modelo|1. اختر تصميمًا
+2. Photo|2. Picha|2. Photo|2. Foto|2. Foto|2. الصورة
+3. Words|3. Maneno|3. Textes|3. Textos|3. Textos|3. النصوص
+4. Font for the names|4. Mwandiko wa majina|4. Police des noms|4. Letra de los nombres|4. Fonte dos nomes|4. خط الأسماء
+5. Colour|5. Rangi|5. Couleur|5. Color|5. Cor|5. اللون
+Date, time and place come from the event.|Tarehe, muda na mahali vinatoka kwenye sherehe.|La date, l'heure et le lieu viennent de l'événement.|La fecha, la hora y el lugar vienen del evento.|Data, hora e local vêm do evento.|التاريخ والوقت والمكان مأخوذة من المناسبة.
+Change them|Zibadili|Les modifier|Cambiarlos|Alterá-los|تغييرها
+See progress|Angalia maendeleo|Voir l'avancement|Ver progreso|Ver progresso|عرض التقدم
+Design one|Tengeneza mmoja|En créer une|Diseñar una|Criar um|صمّم واحدة
+Next celebration|Sherehe ijayo|Prochaine fête|Próxima celebración|Próxima celebração|المناسبة القادمة
+days|siku|jours|días|dias|أيام
+day|siku|jour|día|dia|يوم

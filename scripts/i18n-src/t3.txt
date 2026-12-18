@@ -1,0 +1,240 @@
+Question|Swali|Question|Pregunta|Pergunta|سؤال
+Questions people ask|Maswali yanayoulizwa|Questions fréquentes|Preguntas frecuentes|Perguntas frequentes|أسئلة شائعة
+Quick actions|Vitendo vya haraka|Actions rapides|Acciones rápidas|Ações rápidas|إجراءات سريعة
+Quiet hours ({a}–{b}). Messages wait until morning unless you send them yourself.|Muda wa utulivu ({a}–{b}). Ujumbe unasubiri hadi asubuhi isipokuwa ukiutuma mwenyewe.|Heures calmes ({a}–{b}). Les messages attendent le matin, sauf si vous les envoyez vous-même.|Horario de descanso ({a}–{b}). Los mensajes esperan a la mañana salvo que los envíes tú.|Horário de silêncio ({a}–{b}). As mensagens esperam até de manhã, a menos que você envie.|ساعات الهدوء ({a}–{b}). تنتظر الرسائل حتى الصباح ما لم ترسلها بنفسك.
+Quiet hours from|Muda wa utulivu kuanzia|Heures calmes de|Horario de descanso desde|Silêncio a partir de|ساعات الهدوء من
+RSVP for|Jibu kwa|Réponse pour|Respuesta para|Resposta para|الرد على
+Readiness|Utayari|Préparation|Preparación|Preparação|الجاهزية
+Readiness score|Alama ya utayari|Score de préparation|Puntuación de preparación|Nota de preparação|مؤشر الجاهزية
+Ready|Tayari|Prêt|Listo|Pronto|جاهز
+Ready to send now|Tayari kutumwa sasa|Prêt à envoyer|Listo para enviar|Pronto para enviar|جاهز للإرسال الآن
+Reason|Sababu|Motif|Motivo|Motivo|السبب
+Receipt|Risiti|Reçu|Recibo|Recibo|الإيصال
+Receipt, contract or picture of the work|Risiti, mkataba au picha ya kazi|Reçu, contrat ou photo du travail|Recibo, contrato o foto del trabajo|Recibo, contrato ou foto do trabalho|إيصال أو عقد أو صورة للعمل
+Recent invitations|Mialiko ya karibuni|Invitations récentes|Invitaciones recientes|Convites recentes|الدعوات الأخيرة
+Recent messages|Ujumbe wa karibuni|Messages récents|Mensajes recientes|Mensagens recentes|الرسائل الأخيرة
+Record payment|Rekodi malipo|Enregistrer un paiement|Registrar pago|Registrar pagamento|تسجيل دفعة
+Record replies|Rekodi majibu|Enregistrer les réponses|Registrar respuestas|Registrar respostas|تسجيل الردود
+Reference|Kumbukumbu|Référence|Referencia|Referência|المرجع
+Reject|Kataa|Refuser|Rechazar|Rejeitar|رفض
+Rejected|Imekataliwa|Refusé|Rechazado|Rejeitado|مرفوض
+Rejected expense:|Gharama imekataliwa:|Dépense refusée :|Gasto rechazado:|Despesa rejeitada:|مصروف مرفوض:
+Remaining|Kilichobaki|Restant|Restante|Restante|المتبقي
+Remaining budget|Bajeti iliyobaki|Budget restant|Presupuesto restante|Orçamento restante|الميزانية المتبقية
+Remind|Kumbusha|Relancer|Recordar|Lembrar|تذكير
+Remind everyone with a balance ({n})|Kumbusha wote wenye deni ({n})|Relancer tous ceux qui ont un solde ({n})|Recordar a todos con saldo ({n})|Lembrar todos com saldo ({n})|تذكير كل من عليه رصيد ({n})
+Reminder alerts|Arifa za vikumbusho|Alertes de rappel|Alertas de recordatorio|Alertas de lembrete|تنبيهات التذكير
+Reminder alerts off|Arifa za vikumbusho zimezimwa|Alertes de rappel désactivées|Alertas desactivadas|Alertas desligados|تم إيقاف التنبيهات
+Reminder alerts on|Arifa za vikumbusho zimewashwa|Alertes de rappel activées|Alertas activadas|Alertas ligados|تم تشغيل التنبيهات
+Reminder settings|Mipangilio ya vikumbusho|Réglages des rappels|Configuración de recordatorios|Configurações de lembretes|إعدادات التذكير
+Reminder settings and message wording|Mipangilio ya vikumbusho na maneno ya ujumbe|Réglages des rappels et texte des messages|Configuración de recordatorios y texto de mensajes|Configurações de lembretes e texto das mensagens|إعدادات التذكير وصياغة الرسائل
+Reminders|Vikumbusho|Rappels|Recordatorios|Lembretes|التذكيرات
+Reminders & reports|Vikumbusho na ripoti|Rappels et rapports|Recordatorios e informes|Lembretes e relatórios|التذكيرات والتقارير
+Remove|Ondoa|Retirer|Quitar|Remover|إزالة
+Remove it|Iondoe|La retirer|Quitarla|Remover|أزلها
+Remove {n}?|Ondoa {n}?|Retirer {n} ?|¿Quitar a {n}?|Remover {n}?|إزالة {n}؟
+Removed|Imeondolewa|Retiré|Quitado|Removido|تمت الإزالة
+Removed contributor|Mchangiaji ameondolewa|Contributeur retiré|Contribuyente quitado|Contribuinte removido|تمت إزالة المساهم
+Rental equipment|Vifaa vya kukodi|Matériel de location|Equipo de alquiler|Equipamento alugado|معدات مستأجرة
+Reopened:|Imefunguliwa tena:|Rouvert :|Reabierta:|Reaberta:|أعيد فتحها:
+Repeat every (days)|Rudia kila (siku)|Répéter tous les (jours)|Repetir cada (días)|Repetir a cada (dias)|التكرار كل (أيام)
+Reply|Jibu|Répondre|Responder|Responder|رد
+Reply (RSVP)|Jibu (RSVP)|Répondre (RSVP)|Responder (RSVP)|Responder (RSVP)|الرد (RSVP)
+Reply by (optional)|Jibu kabla ya (si lazima)|Répondre avant (facultatif)|Responder antes de (opcional)|Responder até (opcional)|الرد قبل (اختياري)
+Reply by SMS|Jibu kwa SMS|Répondre par SMS|Responder por SMS|Responder por SMS|الرد برسالة
+Report|Ripoti|Rapport|Informe|Relatório|التقرير
+Reports|Ripoti|Rapports|Informes|Relatórios|التقارير
+Reset password|Badili nenosiri|Réinitialiser le mot de passe|Restablecer contraseña|Redefinir senha|إعادة تعيين كلمة المرور
+Responsible|Mhusika|Responsable|Responsable|Responsável|المسؤول
+Responsible person|Mtu anayehusika|Personne responsable|Persona responsable|Pessoa responsável|الشخص المسؤول
+Restore|Rejesha|Restaurer|Restaurar|Restaurar|استعادة
+Restore this backup?|Rejesha nakala hii?|Restaurer cette sauvegarde ?|¿Restaurar esta copia?|Restaurar este backup?|استعادة هذه النسخة؟
+Right now each message opens in WhatsApp or SMS ready to send, with one tap. Sending with no tap at all needs the official WhatsApp Business Platform: a Meta business account, a business phone number and approved message templates. When you have them, Celebrate can send these same reminders and receipts by itself.|Kwa sasa kila ujumbe unafunguka kwenye WhatsApp au SMS tayari kutumwa, kwa kubonyeza mara moja. Kutuma bila kubonyeza kabisa kunahitaji WhatsApp Business Platform rasmi: akaunti ya biashara ya Meta, namba ya simu ya biashara na violezo vya ujumbe vilivyoidhinishwa. Ukivipata, Celebrate inaweza kutuma vikumbusho na risiti hizi yenyewe.|Pour l'instant, chaque message s'ouvre dans WhatsApp ou SMS prêt à envoyer, en un geste. Envoyer sans aucun geste nécessite la plateforme officielle WhatsApp Business : un compte Meta Business, un numéro professionnel et des modèles de messages approuvés. Une fois obtenus, Celebrate pourra envoyer ces rappels et reçus tout seul.|Ahora cada mensaje se abre en WhatsApp o SMS listo para enviar con un toque. Enviar sin tocar nada requiere la plataforma oficial WhatsApp Business: una cuenta de Meta Business, un número de empresa y plantillas aprobadas. Cuando los tengas, Celebrate podrá enviar estos recordatorios y recibos por sí solo.|Por enquanto, cada mensagem abre no WhatsApp ou SMS pronta para enviar, com um toque. Enviar sem nenhum toque exige a plataforma oficial WhatsApp Business: uma conta Meta Business, um número comercial e modelos de mensagem aprovados. Quando você tiver, o Celebrate poderá enviar esses lembretes e recibos sozinho.|حاليًا تفتح كل رسالة في واتساب أو الرسائل جاهزة للإرسال بلمسة واحدة. الإرسال دون أي لمسة يحتاج إلى منصة واتساب للأعمال الرسمية: حساب Meta للأعمال ورقم هاتف تجاري وقوالب رسائل معتمدة. عند توفرها يمكن لـ Celebrate إرسال هذه التذكيرات والإيصالات تلقائيًا.
+Role|Nafasi|Rôle|Rol|Função|الدور
+Role updated|Nafasi imesasishwa|Rôle mis à jour|Rol actualizado|Função atualizada|تم تحديث الدور
+Save|Hifadhi|Enregistrer|Guardar|Salvar|حفظ
+Save changes|Hifadhi mabadiliko|Enregistrer les modifications|Guardar cambios|Salvar alterações|حفظ التغييرات
+Save or share|Hifadhi au shiriki|Enregistrer ou partager|Guardar o compartir|Salvar ou compartilhar|حفظ أو مشاركة
+Save payment|Hifadhi malipo|Enregistrer le paiement|Guardar pago|Salvar pagamento|حفظ الدفعة
+Save profile|Hifadhi wasifu|Enregistrer le profil|Guardar perfil|Salvar perfil|حفظ الملف
+Save settings|Hifadhi mipangilio|Enregistrer les réglages|Guardar configuración|Salvar configurações|حفظ الإعدادات
+Save the speeches, the first dance and the cake cutting.|Hifadhi hotuba, densi ya kwanza na ukataji wa keki.|Gardez les discours, la première danse et la découpe du gâteau.|Guarda los discursos, el primer baile y el corte del pastel.|Guarde os discursos, a primeira dança e o corte do bolo.|احفظ الكلمات والرقصة الأولى وتقطيع الكعكة.
+Saved|Imehifadhiwa|Enregistré|Guardado|Salvo|تم الحفظ
+Saved. Attach the picture in WhatsApp or SMS.|Imehifadhiwa. Ambatisha picha kwenye WhatsApp au SMS.|Enregistré. Joignez l'image dans WhatsApp ou SMS.|Guardado. Adjunta la imagen en WhatsApp o SMS.|Salvo. Anexe a imagem no WhatsApp ou SMS.|تم الحفظ. أرفق الصورة في واتساب أو الرسائل.
+Saved. Waiting for the treasurer.|Imehifadhiwa. Inasubiri mweka hazina.|Enregistré. En attente du trésorier.|Guardado. Esperando al tesorero.|Salvo. Aguardando o tesoureiro.|تم الحفظ. بانتظار أمين الصندوق.
+Saved:|Imehifadhiwa:|Enregistré :|Guardado:|Salvo:|تم الحفظ:
+Say what the expense is.|Eleza gharama ni ya nini.|Indiquez la dépense.|Indica qué es el gasto.|Diga qual é a despesa.|اذكر ما هو المصروف.
+Sec|Sek|Sec|Seg|Seg|ثانية
+Secretary|Katibu|Secrétaire|Secretario/a|Secretário(a)|السكرتير
+See plans|Angalia vifurushi|Voir les formules|Ver planes|Ver planos|عرض الخطط
+Send|Tuma|Envoyer|Enviar|Enviar|إرسال
+Send a beautiful thank-you to everyone who came.|Tuma shukrani nzuri kwa wote waliokuja.|Envoyez un beau merci à tous ceux qui sont venus.|Envía un bonito agradecimiento a todos los que vinieron.|Envie um lindo agradecimento a todos que vieram.|أرسل شكرًا جميلًا لكل من حضر.
+Send a thank-you receipt after saving|Tuma risiti ya shukrani baada ya kuhifadhi|Envoyer un reçu de remerciement après l'enregistrement|Enviar un recibo de agradecimiento al guardar|Enviar um recibo de agradecimento após salvar|إرسال إيصال شكر بعد الحفظ
+Send by|Tuma kwa|Envoyer par|Enviar por|Enviar por|إرسال عبر
+Send for approval|Tuma kwa idhini|Envoyer pour validation|Enviar para aprobación|Enviar para aprovação|إرسال للموافقة
+Send invitations|Tuma mialiko|Envoyer les invitations|Enviar invitaciones|Enviar convites|إرسال الدعوات
+Send message|Tuma ujumbe|Envoyer le message|Enviar mensaje|Enviar mensagem|إرسال الرسالة
+Send messages|Tuma ujumbe|Envoyer les messages|Enviar mensajes|Enviar mensagens|إرسال الرسائل
+Send my reply|Tuma jibu langu|Envoyer ma réponse|Enviar mi respuesta|Enviar minha resposta|إرسال ردي
+Send reminder|Tuma ukumbusho|Envoyer un rappel|Enviar recordatorio|Enviar lembrete|إرسال تذكير
+Send report to WhatsApp|Tuma ripoti WhatsApp|Envoyer le rapport sur WhatsApp|Enviar informe por WhatsApp|Enviar relatório no WhatsApp|إرسال التقرير إلى واتساب
+Send reset link|Tuma kiungo cha kubadili|Envoyer le lien|Enviar enlace|Enviar link|إرسال رابط إعادة التعيين
+Send statement|Tuma taarifa|Envoyer le relevé|Enviar estado|Enviar extrato|إرسال الكشف
+Send the invite on WhatsApp|Tuma mwaliko kwa WhatsApp|Envoyer l'invitation sur WhatsApp|Enviar la invitación por WhatsApp|Enviar o convite no WhatsApp|إرسال الدعوة عبر واتساب
+Send the picture too|Tuma na picha pia|Envoyer aussi l'image|Enviar también la imagen|Enviar a imagem também|أرسل الصورة أيضًا
+Send the {n} due reminders|Tuma vikumbusho {n} vilivyofika|Envoyer les {n} rappels dus|Enviar los {n} recordatorios pendientes|Enviar os {n} lembretes devidos|إرسال التذكيرات المستحقة ({n})
+Send to|Tuma kwa|Envoyer à|Enviar a|Enviar para|إرسال إلى
+Send to contributors without a pledge ({n})|Tuma kwa wachangiaji wasio na ahadi ({n})|Envoyer aux contributeurs sans promesse ({n})|Enviar a contribuyentes sin promesa ({n})|Enviar a contribuintes sem promessa ({n})|إرسال للمساهمين دون وعد ({n})
+Send to guests ({n})|Tuma kwa wageni ({n})|Envoyer aux invités ({n})|Enviar a invitados ({n})|Enviar aos convidados ({n})|إرسال للضيوف ({n})
+Send to my guests one by one (|Tuma kwa wageni wangu mmoja mmoja (|Envoyer à mes invités un par un (|Enviar a mis invitados uno a uno (|Enviar aos meus convidados um a um (|إرسال لضيوفي واحدًا تلو الآخر (
+Send to {n}|Tuma kwa {n}|Envoyer à {n}|Enviar a {n}|Enviar para {n}|إرسال إلى {n}
+Send-off|Send-off|Send-off|Despedida|Despedida|حفل توديع
+Sent|Imetumwa|Envoyé|Enviado|Enviado|تم الإرسال
+Sent for approval|Imetumwa kwa idhini|Envoyé pour validation|Enviado para aprobación|Enviado para aprovação|أُرسل للموافقة
+Sent the committee report|Ripoti ya kamati imetumwa|Rapport du comité envoyé|Informe del comité enviado|Relatório do comitê enviado|تم إرسال تقرير اللجنة
+Sent. The team will answer here.|Imetumwa. Timu itajibu hapa.|Envoyé. L'équipe répondra ici.|Enviado. El equipo responderá aquí.|Enviado. A equipe responderá aqui.|تم الإرسال. سيرد الفريق هنا.
+Sent. Your plan opens as soon as the team confirms the payment.|Imetumwa. Kifurushi chako kitafunguka mara timu itakapothibitisha malipo.|Envoyé. Votre formule s'active dès que l'équipe confirme le paiement.|Enviado. Tu plan se activa en cuanto el equipo confirme el pago.|Enviado. Seu plano abre assim que a equipe confirmar o pagamento.|تم الإرسال. تُفعّل خطتك فور تأكيد الفريق للدفع.
+Service|Huduma|Service|Servicio|Serviço|الخدمة
+Service provider|Mtoa huduma|Prestataire|Proveedor de servicios|Prestador de serviços|مقدم خدمة
+Services, prices and portfolio|Huduma, bei na kazi|Services, tarifs et portfolio|Servicios, precios y portafolio|Serviços, preços e portfólio|الخدمات والأسعار والأعمال
+Set a spending limit for any category. Celebrate warns you when spending goes over it.|Weka kikomo cha matumizi kwa kundi lolote. Celebrate inakuonya matumizi yakizidi.|Fixez une limite de dépenses par catégorie. Celebrate vous prévient en cas de dépassement.|Pon un límite de gasto a cualquier categoría. Celebrate te avisa si se supera.|Defina um limite de gastos por categoria. O Celebrate avisa quando ultrapassar.|حدد سقف إنفاق لأي فئة. ينبهك Celebrate عند تجاوزه.
+Set budget|Weka bajeti|Définir le budget|Fijar presupuesto|Definir orçamento|تحديد الميزانية
+Set up your business profile|Andaa wasifu wa biashara yako|Créez votre profil professionnel|Configura tu perfil de negocio|Configure seu perfil de negócio|أعد ملفك التجاري
+Settings|Mipangilio|Réglages|Configuración|Configurações|الإعدادات
+Share on WhatsApp|Shiriki kwa WhatsApp|Partager sur WhatsApp|Compartir por WhatsApp|Compartilhar no WhatsApp|مشاركة عبر واتساب
+Share the picture to other apps|Shiriki picha kwa programu nyingine|Partager l'image vers d'autres applis|Compartir la imagen en otras apps|Compartilhar a imagem em outros apps|مشاركة الصورة مع تطبيقات أخرى
+Share to a WhatsApp group|Shiriki kwenye kikundi cha WhatsApp|Partager dans un groupe WhatsApp|Compartir en un grupo de WhatsApp|Compartilhar num grupo do WhatsApp|مشاركة في مجموعة واتساب
+Shortfall: {m}|Upungufu: {m}|Manque : {m}|Déficit: {m}|Falta: {m}|العجز: {m}
+Simple|Rahisi|Simple|Sencillo|Simples|بسيط
+Skip|Ruka|Passer|Omitir|Pular|تخطي
+Solved|Imetatuliwa|Résolu|Resuelto|Resolvido|تم الحل
+Spending|Matumizi|Dépenses|Gastos|Gastos|الإنفاق
+Spent / planned|Imetumika / iliyopangwa|Dépensé / prévu|Gastado / previsto|Gasto / previsto|المنفق / المخطط
+Start free. Upgrade any time for more designs and guests.|Anza bure. Panda daraja wakati wowote kwa miundo na wageni zaidi.|Commencez gratuitement. Passez à une formule supérieure quand vous voulez.|Empieza gratis. Mejora cuando quieras para más diseños e invitados.|Comece grátis. Faça upgrade quando quiser para mais modelos e convidados.|ابدأ مجانًا. رقِّ خطتك متى شئت لمزيد من التصاميم والضيوف.
+Start free. Upgrade when your celebration grows.|Anza bure. Panda daraja sherehe yako ikikua.|Commencez gratuitement. Évoluez quand votre fête grandit.|Empieza gratis. Mejora cuando tu celebración crezca.|Comece grátis. Faça upgrade quando a celebração crescer.|ابدأ مجانًا. رقِّ خطتك عندما تكبر مناسبتك.
+Start reminding this many days before a pledge deadline|Anza kukumbusha siku hizi kabla ya tarehe ya mwisho ya ahadi|Commencer à relancer ce nombre de jours avant l'échéance|Empezar a recordar estos días antes del plazo|Começar a lembrar estes dias antes do prazo|ابدأ التذكير قبل موعد الوعد بهذا العدد من الأيام
+Starting time|Muda wa kuanza|Heure de début|Hora de inicio|Horário de início|وقت البدء
+Statement|Taarifa|Relevé|Estado de cuenta|Extrato|الكشف
+Status|Hali|Statut|Estado|Status|الحالة
+Still to pay|Bado kulipwa|Reste à payer|Por pagar|A pagar|المتبقي للدفع
+Still to pay suppliers|Bado kulipa wasambazaji|Reste à payer aux fournisseurs|Por pagar a proveedores|A pagar aos fornecedores|المتبقي للمورّدين
+Stop|Simama|Arrêter|Parar|Parar|إيقاف
+Summary to WhatsApp|Muhtasari kwa WhatsApp|Résumé sur WhatsApp|Resumen por WhatsApp|Resumo no WhatsApp|ملخص إلى واتساب
+Supplier|Msambazaji|Fournisseur|Proveedor|Fornecedor|المورّد
+Supplier / vendor|Msambazaji / muuzaji|Fournisseur / prestataire|Proveedor|Fornecedor|المورّد / البائع
+Supplier payments due soon for {e}:|Malipo ya wasambazaji yanakaribia kwa {e}:|Paiements fournisseurs bientôt dus pour {e} :|Pagos a proveedores próximos para {e}:|Pagamentos a fornecedores próximos para {e}:|مدفوعات للمورّدين مستحقة قريبًا لـ {e}:
+Supplier payments due this week (tell the treasurer)|Malipo ya wasambazaji wiki hii (mjulishe mweka hazina)|Paiements fournisseurs de la semaine (prévenir le trésorier)|Pagos a proveedores de esta semana (avisar al tesorero)|Pagamentos a fornecedores desta semana (avisar o tesoureiro)|مدفوعات المورّدين هذا الأسبوع (أخبر أمين الصندوق)
+Supplier phone|Simu ya msambazaji|Téléphone du fournisseur|Teléfono del proveedor|Telefone do fornecedor|هاتف المورّد
+Suppliers paid|Wasambazaji waliolipwa|Fournisseurs payés|Proveedores pagados|Fornecedores pagos|المورّدون المدفوع لهم
+Task|Kazi|Tâche|Tarea|Tarefa|المهمة
+Task name|Jina la kazi|Nom de la tâche|Nombre de la tarea|Nome da tarefa|اسم المهمة
+Task reminder|Ukumbusho wa kazi|Rappel de tâche|Recordatorio de tarea|Lembrete de tarefa|تذكير بمهمة
+Task reminders to the people responsible|Vikumbusho vya kazi kwa wahusika|Rappels de tâches aux responsables|Recordatorios de tareas a los responsables|Lembretes de tarefas aos responsáveis|تذكيرات المهام للمسؤولين
+Tasks|Kazi|Tâches|Tareas|Tarefas|المهام
+Tasks completed|Kazi zilizokamilika|Tâches terminées|Tareas completadas|Tarefas concluídas|المهام المنجزة
+Thank you! Press send in WhatsApp/SMS so|Asante! Bonyeza tuma kwenye WhatsApp/SMS ili|Merci ! Appuyez sur Envoyer dans WhatsApp/SMS pour que|¡Gracias! Pulsa enviar en WhatsApp/SMS para que|Obrigado! Toque em enviar no WhatsApp/SMS para que|شكرًا! اضغط إرسال في واتساب/الرسائل ليصل
+Thank-you cards|Kadi za shukrani|Cartes de remerciement|Tarjetas de agradecimiento|Cartões de agradecimento|بطاقات الشكر
+The couple, the celebrant or a favourite picture|Maharusi, msherehekewa au picha unayoipenda|Le couple, la personne fêtée ou une photo préférée|La pareja, el homenajeado o una foto favorita|O casal, o homenageado ou uma foto favorita|العروسان أو المحتفى به أو صورة مفضلة
+The marketplace, where customers find, contact and book you, opens in Phase 2. Your profile will be listed automatically.|Soko, ambapo wateja watakupata, kuwasiliana na kukuajiri, litafunguliwa Awamu ya 2. Wasifu wako utaorodheshwa moja kwa moja.|La place de marché, où les clients vous trouvent, vous contactent et vous réservent, ouvre en phase 2. Votre profil y sera listé automatiquement.|El mercado, donde los clientes te encuentran, contactan y reservan, abre en la fase 2. Tu perfil aparecerá automáticamente.|O marketplace, onde clientes encontram, contatam e contratam você, abre na fase 2. Seu perfil será listado automaticamente.|يفتح السوق، حيث يجدك العملاء ويتواصلون معك ويحجزونك، في المرحلة الثانية. سيُدرج ملفك تلقائيًا.
+The old code stops working. People who already joined stay.|Msimbo wa zamani utaacha kufanya kazi. Waliokwisha jiunga wanabaki.|L'ancien code ne fonctionnera plus. Ceux qui ont rejoint restent.|El código anterior deja de funcionar. Quienes ya se unieron se quedan.|O código antigo deixa de funcionar. Quem já entrou continua.|يتوقف الرمز القديم عن العمل. يبقى من انضم بالفعل.
+The online database refused this change. Ask the app owner to publish the latest rules.|Hifadhidata ya mtandaoni imekataa badiliko hili. Muombe mmiliki wa programu achapishe sheria mpya.|La base de données en ligne a refusé ce changement. Demandez au propriétaire de l'appli de publier les dernières règles.|La base de datos en línea rechazó este cambio. Pide al dueño de la app que publique las reglas nuevas.|O banco de dados online recusou esta alteração. Peça ao dono do app para publicar as regras mais recentes.|رفضت قاعدة البيانات هذا التغيير. اطلب من مالك التطبيق نشر أحدث القواعد.
+The treasurer will confirm this payment before it counts.|Mweka hazina atathibitisha malipo haya kabla hayajahesabiwa.|Le trésorier confirmera ce paiement avant qu'il compte.|El tesorero confirmará este pago antes de que cuente.|O tesoureiro confirmará este pagamento antes de contar.|سيؤكد أمين الصندوق هذه الدفعة قبل احتسابها.
+The {p} plan allows {n} guests per event.|Kifurushi cha {p} kinaruhusu wageni {n} kwa kila sherehe.|La formule {p} permet {n} invités par événement.|El plan {p} permite {n} invitados por evento.|O plano {p} permite {n} convidados por evento.|تسمح خطة {p} بـ {n} ضيفًا لكل مناسبة.
+Theme|Mandhari|Thème|Tema|Tema|الطابع
+They will be removed from this guest list.|Wataondolewa kwenye orodha hii ya wageni.|Ils seront retirés de cette liste.|Se quitarán de esta lista de invitados.|Serão removidos desta lista de convidados.|ستتم إزالتهم من قائمة الضيوف.
+They will no longer see this event.|Hawataiona tena sherehe hii.|Ils ne verront plus cet événement.|Ya no verán este evento.|Não verão mais este evento.|لن يروا هذه المناسبة بعد الآن.
+This category has expenses. Move them first.|Kundi hili lina gharama. Zihamishe kwanza.|Cette catégorie contient des dépenses. Déplacez-les d'abord.|Esta categoría tiene gastos. Muévelos primero.|Esta categoria tem despesas. Mova-as primeiro.|هذه الفئة بها مصروفات. انقلها أولًا.
+This celebration has already taken place.|Sherehe hii imekwisha fanyika.|Cette fête a déjà eu lieu.|Esta celebración ya se realizó.|Esta celebração já aconteceu.|أقيمت هذه المناسبة بالفعل.
+This celebration has passed. We hope it was wonderful! 💛|Sherehe hii imepita. Tunatumaini ilikuwa nzuri sana! 💛|Cette fête est passée. Nous espérons qu'elle était merveilleuse ! 💛|Esta celebración ya pasó. ¡Esperamos que fuera maravillosa! 💛|Esta celebração passou. Esperamos que tenha sido maravilhosa! 💛|انتهت هذه المناسبة. نتمنى أنها كانت رائعة! 💛
+This contributor has no payments, so they can be removed.|Mchangiaji huyu hana malipo, hivyo anaweza kuondolewa.|Ce contributeur n'a aucun paiement, il peut être retiré.|Este contribuyente no tiene pagos, así que se puede quitar.|Este contribuinte não tem pagamentos, então pode ser removido.|لا توجد مدفوعات لهذا المساهم، لذا يمكن إزالته.
+This design is part of the Standard, Premium and Business plans.|Muundo huu ni sehemu ya vifurushi vya Standard, Premium na Business.|Ce modèle fait partie des formules Standard, Premium et Business.|Este diseño forma parte de los planes Standard, Premium y Business.|Este modelo faz parte dos planos Standard, Premium e Business.|هذا التصميم ضمن خطط Standard وPremium وBusiness.
+This is the preview on this device: you can try any plan free. In the real app you pay by mobile money and the plan opens after approval.|Hii ni toleo la majaribio kwenye kifaa hiki: unaweza kujaribu kifurushi chochote bure. Kwenye programu halisi unalipa kwa pesa ya simu na kifurushi kinafunguka baada ya idhini.|Ceci est l'aperçu sur cet appareil : vous pouvez essayer toutes les formules gratuitement. Dans l'appli réelle, vous payez par mobile money et la formule s'active après validation.|Esta es la vista previa en este dispositivo: puedes probar cualquier plan gratis. En la app real pagas con dinero móvil y el plan se activa tras la aprobación.|Esta é a prévia neste aparelho: você pode testar qualquer plano grátis. No app real você paga por carteira móvel e o plano abre após aprovação.|هذه معاينة على هذا الجهاز: يمكنك تجربة أي خطة مجانًا. في التطبيق الحقيقي تدفع عبر الهاتف وتُفعّل الخطة بعد الموافقة.
+This link is not complete|Kiungo hiki hakijakamilika|Ce lien est incomplet|Este enlace está incompleto|Este link está incompleto|هذا الرابط غير مكتمل
+This photo could not be opened.|Picha hii haikuweza kufunguliwa.|Impossible d'ouvrir cette photo.|No se pudo abrir esta foto.|Não foi possível abrir esta foto.|تعذر فتح هذه الصورة.
+This preview keeps everything on this device, so you can try every|Toleo hili la majaribio linahifadhi kila kitu kwenye kifaa hiki, hivyo unaweza kujaribu kila|Cet aperçu garde tout sur cet appareil, vous pouvez donc essayer chaque|Esta vista previa guarda todo en este dispositivo, así que puedes probar cada|Esta prévia guarda tudo neste aparelho, então você pode testar cada|تحفظ هذه المعاينة كل شيء على هذا الجهاز، لذا يمكنك تجربة كل
+This transaction code was already recorded.|Msimbo huu wa muamala ulisharekodiwa.|Ce code de transaction est déjà enregistré.|Este código de transacción ya fue registrado.|Este código de transação já foi registrado.|تم تسجيل رمز العملية هذا من قبل.
+Time to send the committee report for {e}.|Ni wakati wa kutuma ripoti ya kamati ya {e}.|C'est le moment d'envoyer le rapport du comité pour {e}.|Es hora de enviar el informe del comité de {e}.|Hora de enviar o relatório do comitê de {e}.|حان وقت إرسال تقرير اللجنة لـ {e}.
+Today|Leo|Aujourd'hui|Hoy|Hoje|اليوم
+Today is {e}! Enjoy every moment.|Leo ni {e}! Furahia kila dakika.|C'est aujourd'hui {e} ! Profitez de chaque instant.|¡Hoy es {e}! Disfruta cada momento.|Hoje é {e}! Aproveite cada momento.|اليوم {e}! استمتع بكل لحظة.
+Today:|Leo:|Aujourd'hui :|Hoy:|Hoje:|اليوم:
+Tomorrow:|Kesho:|Demain :|Mañana:|Amanhã:|غدًا:
+Top line|Mstari wa juu|Ligne du haut|Línea superior|Linha superior|السطر العلوي
+Total|Jumla|Total|Total|Total|الإجمالي
+Total budget|Jumla ya bajeti|Budget total|Presupuesto total|Orçamento total|الميزانية الإجمالية
+Total pledged|Jumla ya ahadi|Total promis|Total prometido|Total prometido|إجمالي الوعود
+Traditional|Ya asili|Traditionnel|Tradicional|Tradicional|تقليدي
+Transaction|Muamala|Transaction|Transacción|Transação|العملية
+Transaction code (from the SMS)|Msimbo wa muamala (kutoka SMS)|Code de transaction (dans le SMS)|Código de transacción (del SMS)|Código da transação (do SMS)|رمز العملية (من الرسالة)
+Transaction code from the payment message|Msimbo wa muamala kutoka ujumbe wa malipo|Code de transaction du message de paiement|Código de transacción del mensaje de pago|Código da transação da mensagem de pagamento|رمز العملية من رسالة الدفع
+Transport|Usafiri|Transport|Transporte|Transporte|النقل
+Transport committee|Kamati ya usafiri|Comité transport|Comité de transporte|Comitê de transporte|لجنة النقل
+Treasurer|Mweka hazina|Trésorier|Tesorero/a|Tesoureiro(a)|أمين الصندوق
+Try it free|Jaribu bure|Essayer gratuitement|Probar gratis|Testar grátis|جرّبها مجانًا
+Turn on|Washa|Activer|Activar|Ativar|تشغيل
+Type the amount.|Andika kiasi.|Saisissez le montant.|Escribe el importe.|Digite o valor.|اكتب المبلغ.
+Type the code the organiser sent you.|Andika msimbo ulioutumiwa na mratibu.|Saisissez le code envoyé par l'organisateur.|Escribe el código que te envió el organizador.|Digite o código que o organizador enviou.|اكتب الرمز الذي أرسله المنظم.
+Type the contributor's name.|Andika jina la mchangiaji.|Saisissez le nom du contributeur.|Escribe el nombre del contribuyente.|Digite o nome do contribuinte.|اكتب اسم المساهم.
+Type the email on your account and we will send you a link to choose a new password.|Andika barua pepe ya akaunti yako na tutakutumia kiungo cha kuchagua nenosiri jipya.|Saisissez l'e-mail de votre compte et nous vous enverrons un lien pour choisir un nouveau mot de passe.|Escribe el correo de tu cuenta y te enviaremos un enlace para elegir una nueva contraseña.|Digite o e-mail da sua conta e enviaremos um link para escolher uma nova senha.|اكتب بريد حسابك وسنرسل لك رابطًا لاختيار كلمة مرور جديدة.
+Type the guest's name.|Andika jina la mgeni.|Saisissez le nom de l'invité.|Escribe el nombre del invitado.|Digite o nome do convidado.|اكتب اسم الضيف.
+Type the member's name.|Andika jina la mjumbe.|Saisissez le nom du membre.|Escribe el nombre del miembro.|Digite o nome do membro.|اكتب اسم العضو.
+Type the name.|Andika jina.|Saisissez le nom.|Escribe el nombre.|Digite o nome.|اكتب الاسم.
+Type the reason.|Andika sababu.|Saisissez le motif.|Escribe el motivo.|Digite o motivo.|اكتب السبب.
+Type the task name.|Andika jina la kazi.|Saisissez le nom de la tâche.|Escribe el nombre de la tarea.|Digite o nome da tarefa.|اكتب اسم المهمة.
+Type the transaction code from the payment message.|Andika msimbo wa muamala kutoka ujumbe wa malipo.|Saisissez le code de transaction du message de paiement.|Escribe el código de la transacción del mensaje de pago.|Digite o código da transação da mensagem de pagamento.|اكتب رمز العملية من رسالة الدفع.
+Unpaid pledges|Ahadi ambazo hazijalipwa|Promesses non payées|Promesas sin pagar|Promessas não pagas|وعود غير مدفوعة
+Upcoming|Zijazo|À venir|Próximos|Próximos|القادمة
+Upcoming celebrations|Sherehe zijazo|Fêtes à venir|Celebraciones próximas|Celebrações próximas|المناسبات القادمة
+Upcoming events|Sherehe zijazo|Événements à venir|Eventos próximos|Eventos próximos|المناسبات القادمة
+Update guests|Sasisha wageni|Mettre à jour les invités|Actualizar invitados|Atualizar convidados|تحديث الضيوف
+Updated budget categories and limits|Makundi na viwango vya bajeti vimesasishwa|Catégories et limites du budget mises à jour|Categorías y límites actualizados|Categorias e limites atualizados|تم تحديث فئات الميزانية وحدودها
+Updated committee member|Mjumbe wa kamati amesasishwa|Membre du comité mis à jour|Miembro del comité actualizado|Membro do comitê atualizado|تم تحديث عضو اللجنة
+Updated task:|Kazi imesasishwa:|Tâche mise à jour :|Tarea actualizada:|Tarefa atualizada:|تم تحديث المهمة:
+Upgrade to plan more celebrations at the same time, or delete a finished event.|Panda daraja ili kupanga sherehe zaidi kwa wakati mmoja, au futa sherehe iliyokwisha.|Passez à une formule supérieure pour plus de fêtes en même temps, ou supprimez un événement terminé.|Mejora tu plan para organizar más celebraciones a la vez, o borra un evento terminado.|Faça upgrade para planejar mais celebrações ao mesmo tempo, ou exclua um evento encerrado.|رقِّ خطتك لتخطط لمزيد من المناسبات في وقت واحد، أو احذف مناسبة منتهية.
+Use code|Tumia msimbo|Utiliser le code|Usar código|Usar código|استخدام الرمز
+Uses the app|Anatumia programu|Utilise l'appli|Usa la app|Usa o app|يستخدم التطبيق
+Vehicles|Magari|Véhicules|Vehículos|Veículos|السيارات
+Venue|Ukumbi|Salle|Lugar|Local|القاعة
+Video memories|Kumbukumbu za video|Souvenirs vidéo|Recuerdos en video|Memórias em vídeo|ذكريات الفيديو
+Videographer|Mpiga video|Vidéaste|Videógrafo|Cinegrafista|مصور الفيديو
+Waiting|Inasubiri|En attente|Pendiente|Aguardando|بانتظار الرد
+Waiting for approval|Inasubiri idhini|En attente de validation|Esperando aprobación|Aguardando aprovação|بانتظار الموافقة
+Waiting for confirmation|Inasubiri uthibitisho|En attente de confirmation|Esperando confirmación|Aguardando confirmação|بانتظار التأكيد
+Waiting reply|Wanaosubiriwa kujibu|En attente de réponse|Esperando respuesta|Aguardando resposta|بانتظار الرد
+Waiting:|Wanasubiriwa:|En attente :|Pendientes:|Aguardando:|بانتظار الرد:
+Wedding|Harusi|Mariage|Boda|Casamento|زفاف
+Wedding planner|Mpangaji wa harusi|Organisateur de mariage|Organizador de bodas|Cerimonialista|منظم حفلات الزفاف
+Weekly|Kila wiki|Hebdomadaire|Semanal|Semanal|أسبوعيًا
+Weekly and monthly|Kila wiki na kila mwezi|Hebdomadaire et mensuel|Semanal y mensual|Semanal e mensal|أسبوعيًا وشهريًا
+Welcome to Celebrate, {n}!|Karibu Celebrate, {n}!|Bienvenue sur Celebrate, {n} !|¡Bienvenido a Celebrate, {n}!|Bem-vindo ao Celebrate, {n}!|مرحبًا بك في Celebrate يا {n}!
+Welcome to the committee!|Karibu kwenye kamati!|Bienvenue au comité !|¡Bienvenido al comité!|Bem-vindo ao comitê!|مرحبًا بك في اللجنة!
+What are you celebrating?|Unasherehekea nini?|Que célébrez-vous ?|¿Qué celebras?|O que você vai celebrar?|بماذا تحتفل؟
+What is it?|Ni nini?|De quoi s'agit-il ?|¿Qué es?|O que é?|ما هو؟
+WhatsApp group|Kikundi cha WhatsApp|Groupe WhatsApp|Grupo de WhatsApp|Grupo do WhatsApp|مجموعة واتساب
+WhatsApp the Celebrate team|Wasiliana na timu ya Celebrate kwa WhatsApp|Écrire à l'équipe Celebrate sur WhatsApp|Escribir al equipo de Celebrate por WhatsApp|Falar com a equipe Celebrate no WhatsApp|راسل فريق Celebrate عبر واتساب
+When guests reply from their RSVP link, their WhatsApp/SMS message has a code like|Wageni wakijibu kupitia kiungo chao, ujumbe wao wa WhatsApp/SMS una msimbo kama|Quand les invités répondent via leur lien, leur message WhatsApp/SMS contient un code comme|Cuando los invitados responden con su enlace, su mensaje de WhatsApp/SMS trae un código como|Quando os convidados respondem pelo link, a mensagem de WhatsApp/SMS traz um código como|عندما يرد الضيوف من رابطهم، تحتوي رسالتهم على رمز مثل
+Works on your phone, your computer and the web.|Inafanya kazi kwenye simu, kompyuta na mtandaoni.|Fonctionne sur votre téléphone, votre ordinateur et le web.|Funciona en tu móvil, tu ordenador y la web.|Funciona no celular, no computador e na web.|يعمل على هاتفك وحاسوبك والويب.
+Write an SMS|Andika SMS|Écrire un SMS|Escribir un SMS|Escrever um SMS|اكتب رسالة نصية
+Write the message first.|Andika ujumbe kwanza.|Écrivez d'abord le message.|Escribe primero el mensaje.|Escreva a mensagem primeiro.|اكتب الرسالة أولًا.
+Write to the Celebrate team|Andikia timu ya Celebrate|Écrire à l'équipe Celebrate|Escribir al equipo de Celebrate|Escrever para a equipe Celebrate|راسل فريق Celebrate
+Yes. Changes are saved on the phone and sent when the internet returns.|Ndiyo. Mabadiliko yanahifadhiwa kwenye simu na kutumwa intaneti ikirudi.|Oui. Les changements sont gardés sur le téléphone et envoyés au retour d'internet.|Sí. Los cambios se guardan en el móvil y se envían cuando vuelve internet.|Sim. As alterações ficam no celular e são enviadas quando a internet volta.|نعم. تُحفظ التغييرات على الهاتف وتُرسل عند عودة الإنترنت.
+You|Wewe|Vous|Tú|Você|أنت
+You are invited to|Umealikwa kwenye|Vous êtes invité à|Estás invitado a|Você está convidado para|أنت مدعو إلى
+You are {m} over budget.|Umezidi bajeti kwa {m}.|Vous dépassez le budget de {m}.|Te pasaste del presupuesto en {m}.|Você passou do orçamento em {m}.|تجاوزت الميزانية بمقدار {m}.
+You can look at this page. Only the organiser, chair and secretary can change guests and the invitation.|Unaweza kuangalia ukurasa huu. Mratibu, mwenyekiti na katibu pekee ndio wanaweza kubadili wageni na mwaliko.|Vous pouvez consulter cette page. Seuls l'organisateur, le président et le secrétaire peuvent modifier les invités et l'invitation.|Puedes ver esta página. Solo el organizador, el presidente y el secretario pueden cambiar los invitados y la invitación.|Você pode ver esta página. Só o organizador, o presidente e o secretário podem mudar convidados e convite.|يمكنك الاطلاع على هذه الصفحة. لا يغيّر الضيوف والدعوة إلا المنظم والرئيس والسكرتير.
+You can use: {name} {event} {pledged} {paid} {balance} {deadline} {amount} {ref} {payinfo} {committee} {task} {date}|Unaweza kutumia: {name} {event} {pledged} {paid} {balance} {deadline} {amount} {ref} {payinfo} {committee} {task} {date}|Vous pouvez utiliser : {name} {event} {pledged} {paid} {balance} {deadline} {amount} {ref} {payinfo} {committee} {task} {date}|Puedes usar: {name} {event} {pledged} {paid} {balance} {deadline} {amount} {ref} {payinfo} {committee} {task} {date}|Você pode usar: {name} {event} {pledged} {paid} {balance} {deadline} {amount} {ref} {payinfo} {committee} {task} {date}|يمكنك استخدام: {name} {event} {pledged} {paid} {balance} {deadline} {amount} {ref} {payinfo} {committee} {task} {date}
+You have no events yet.|Bado huna sherehe.|Vous n'avez pas encore d'événement.|Aún no tienes eventos.|Você ainda não tem eventos.|ليست لديك مناسبات بعد.
+You left the event|Umeondoka kwenye sherehe|Vous avez quitté l'événement|Saliste del evento|Você saiu do evento|غادرت المناسبة
+You will no longer see it. The organiser can invite you again.|Hutaiona tena. Mratibu anaweza kukualika tena.|Vous ne le verrez plus. L'organisateur peut vous réinviter.|Ya no lo verás. El organizador puede invitarte de nuevo.|Você não o verá mais. O organizador pode convidá-lo de novo.|لن تراها بعد الآن. يمكن للمنظم دعوتك مجددًا.
+You will stop seeing this event. The organiser can add you again.|Hutaiona tena sherehe hii. Mratibu anaweza kukuongeza tena.|Vous ne verrez plus cet événement. L'organisateur peut vous rajouter.|Dejarás de ver este evento. El organizador puede añadirte de nuevo.|Você deixará de ver este evento. O organizador pode adicioná-lo de novo.|لن ترى هذه المناسبة بعد الآن. يمكن للمنظم إضافتك مجددًا.
+You're all caught up. 🎉|Umekamilisha yote. 🎉|Vous êtes à jour. 🎉|Estás al día. 🎉|Tudo em dia. 🎉|لا شيء معلّق. 🎉
+Your|Yako|Votre|Tu|Seu|خطتك
+Your account will be removed. Events you share with a committee stay with the other members. This can't be undone.|Akaunti yako itaondolewa. Sherehe unazoshiriki na kamati zinabaki kwa wajumbe wengine. Hili haliwezi kurudishwa.|Votre compte sera supprimé. Les événements partagés avec un comité restent aux autres membres. Action irréversible.|Tu cuenta se eliminará. Los eventos compartidos con un comité se quedan con los demás miembros. No se puede deshacer.|Sua conta será removida. Eventos compartilhados com um comitê ficam com os outros membros. Não pode ser desfeito.|سيُحذف حسابك. تبقى المناسبات المشتركة مع لجنة لدى الأعضاء الآخرين. لا يمكن التراجع.
+Your business name|Jina la biashara yako|Nom de votre entreprise|Nombre de tu negocio|Nome do seu negócio|اسم نشاطك التجاري
+Your committee works together: chair, secretary, treasurer and members|Kamati yako inafanya kazi pamoja: mwenyekiti, katibu, mweka hazina na wajumbe|Votre comité travaille ensemble : président, secrétaire, trésorier et membres|Tu comité trabaja unido: presidente, secretario, tesorero y miembros|Seu comitê trabalha junto: presidente, secretário, tesoureiro e membros|تعمل لجنتك معًا: الرئيس والسكرتير وأمين الصندوق والأعضاء
+Your data|Data yako|Vos données|Tus datos|Seus dados|بياناتك
+Your events are saved on this device. Keep a backup file to move them to another phone or computer.|Sherehe zako zimehifadhiwa kwenye kifaa hiki. Weka nakala ili kuzihamisha kwenda simu au kompyuta nyingine.|Vos événements sont sur cet appareil. Gardez une sauvegarde pour les transférer sur un autre téléphone ou ordinateur.|Tus eventos se guardan en este dispositivo. Guarda una copia para pasarlos a otro móvil u ordenador.|Seus eventos ficam neste aparelho. Guarde um backup para levá-los a outro celular ou computador.|مناسباتك محفوظة على هذا الجهاز. احتفظ بنسخة احتياطية لنقلها إلى هاتف أو حاسوب آخر.
+Your events are saved online and on this device, so they show on every phone and computer where you log in. You can also keep a backup file.|Sherehe zako zimehifadhiwa mtandaoni na kwenye kifaa hiki, hivyo zinaonekana kwenye kila simu na kompyuta unayoingia. Unaweza pia kuweka nakala.|Vos événements sont enregistrés en ligne et sur cet appareil : ils apparaissent sur chaque téléphone et ordinateur où vous vous connectez. Vous pouvez aussi garder une sauvegarde.|Tus eventos se guardan en línea y en este dispositivo, y aparecen en cada móvil y ordenador donde entres. También puedes guardar una copia.|Seus eventos ficam online e neste aparelho, e aparecem em todo celular e computador onde você entrar. Você também pode guardar um backup.|مناسباتك محفوظة على الإنترنت وعلى هذا الجهاز، فتظهر على كل هاتف وحاسوب تسجّل الدخول منه. يمكنك أيضًا الاحتفاظ بنسخة احتياطية.
+Your plan|Kifurushi chako|Votre formule|Tu plan|Seu plano|خطتك
+Your reply has been received. Thank you! 💛|Jibu lako limepokelewa. Asante! 💛|Votre réponse a été reçue. Merci ! 💛|Tu respuesta fue recibida. ¡Gracias! 💛|Sua resposta foi recebida. Obrigado! 💛|تم استلام ردك. شكرًا! 💛
+Your {p} plan allows {n} committee members.|Kifurushi chako cha {p} kinaruhusu wajumbe {n} wa kamati.|Votre formule {p} permet {n} membres du comité.|Tu plan {p} permite {n} miembros del comité.|Seu plano {p} permite {n} membros no comitê.|تسمح خطتك {p} بـ {n} أعضاء في اللجنة.
+Your {p} plan allows {n} contributors per event.|Kifurushi chako cha {p} kinaruhusu wachangiaji {n} kwa kila sherehe.|Votre formule {p} permet {n} contributeurs par événement.|Tu plan {p} permite {n} contribuyentes por evento.|Seu plano {p} permite {n} contribuintes por evento.|تسمح خطتك {p} بـ {n} مساهمًا لكل مناسبة.

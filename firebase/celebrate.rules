@@ -1,0 +1,127 @@
+    // ======================= Celebrate (collections named cel_*) =======================
+    // Paste this block inside Tanza's rules, just above the last two closing braces.
+    // It uses signedIn() and isAdmin() from Tanza's rules (admins/<uid> = the app owner).
+    function celRole(e) { return e.members.get(request.auth.uid, {}).get('role', 'member'); }
+    function celEv(id) { return get(/databases/$(database)/documents/cel_events/$(id)).data; }
+    function celMember(id) {
+      return signedIn() && exists(/databases/$(database)/documents/cel_events/$(id))
+        && request.auth.uid in celEv(id).memberUids;
+    }
+    function celRoleIn(id, roles) { return celMember(id) && celRole(celEv(id)) in roles; }
+    function celNotAnon() { return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+
+    match /cel_users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow get, list: if isAdmin();
+    }
+
+    match /cel_events/{id} {
+      allow get: if isAdmin() || (signedIn() && request.auth.uid in resource.data.memberUids);
+      allow list: if isAdmin() || (signedIn() && request.auth.uid in resource.data.memberUids);
+      allow create: if celNotAnon() && request.resource.data.owner == request.auth.uid
+        && request.resource.data.memberUids == [request.auth.uid];
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+      // members: anything but the owner; only the organiser, chair and secretary change the committee
+      // (anyone may take themselves out)
+      allow update: if signedIn() && request.auth.uid in resource.data.memberUids
+        && request.resource.data.owner == resource.data.owner
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['members', 'memberUids'])
+            || celRole(resource.data) in ['owner', 'chair', 'secretary']
+            || (!(request.auth.uid in request.resource.data.memberUids)
+                && request.resource.data.memberUids.size() == resource.data.memberUids.size() - 1
+                && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([request.auth.uid])));
+      // joining with the committee code: adds only yourself, as a plain member
+      allow update: if celNotAnon() && !(request.auth.uid in resource.data.memberUids)
+        && request.resource.data.joinedWith == resource.data.joinCode
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids', 'members', 'joinedWith'])
+        && request.resource.data.memberUids.hasAll(resource.data.memberUids)
+        && request.resource.data.memberUids.size() == resource.data.memberUids.size() + 1
+        && request.auth.uid in request.resource.data.memberUids
+        && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([request.auth.uid])
+        && request.resource.data.members[request.auth.uid].role == 'member';
+
+      // guests, contributors, expenses, tasks, committee, messages
+      match /{kind}/{doc} {
+        allow read: if isAdmin() || celMember(id);
+        allow write: if celMember(id) && !(kind in ['payments', 'log', 'rsvps']);
+      }
+      // money received: never deleted. A wrong payment is cancelled (status "voided") with a reason.
+      match /payments/{doc} {
+        allow create: if celMember(id) && request.resource.data.amount is number && request.resource.data.amount > 0
+          && (request.resource.data.status == 'pending' || celRoleIn(id, ['owner', 'chair', 'treasurer']));
+        allow update: if celRoleIn(id, ['owner', 'chair', 'treasurer', 'finance'])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'confirmedBy', 'confirmedAt', 'voidReason', 'voidBy', 'voidAt', 'receiptSent'])
+          && resource.data.status != 'voided';
+        allow delete: if false;
+      }
+      // history: written once, never changed or deleted
+      match /log/{doc} {
+        allow create: if celMember(id) && request.resource.data.by.uid == request.auth.uid;
+        allow update, delete: if false;
+      }
+      // RSVP replies from the public invitation page (guests sign in anonymously)
+      match /rsvps/{doc} {
+        allow create: if signedIn() && exists(/databases/$(database)/documents/cel_events/$(id))
+          && request.resource.data.keys().hasOnly(['at', 'g', 'name', 'answer', 'count', 'msg', 'phone'])
+          && request.resource.data.answer in ['yes', 'maybe', 'no'];
+        allow update: if celMember(id) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['applied']);
+        allow delete: if false;
+      }
+    }
+
+    // committee codes -> event
+    match /cel_joins/{code} {
+      allow get: if signedIn();
+      allow create: if celNotAnon() && request.resource.data.by == request.auth.uid && celMember(request.resource.data.ev);
+      allow update, delete: if false;
+    }
+
+    // subscriptions
+    match /cel_licenses/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list, delete: if isAdmin();
+      // the owner sets anything; a user adds only the days of an unused code they redeem in the same write
+      allow create, update: if isAdmin() || (
+        signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['until', 'plan', 'code', 'at', 'name', 'login'])
+        && request.resource.data.code is string
+        && get(/databases/$(database)/documents/cel_codes/$(request.resource.data.code)).data.used == ''
+        && getAfter(/databases/$(database)/documents/cel_codes/$(request.resource.data.code)).data.used == uid
+        && request.resource.data.plan == get(/databases/$(database)/documents/cel_codes/$(request.resource.data.code)).data.plan
+        && request.resource.data.until is number
+        && request.resource.data.until <=
+             ((resource != null && resource.data.until > request.time.toMillis()) ? resource.data.until : request.time.toMillis())
+             + (get(/databases/$(database)/documents/cel_codes/$(request.resource.data.code)).data.days + 1) * 86400000
+      );
+    }
+    match /cel_codes/{code} {
+      allow get: if signedIn();
+      allow list, create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        signedIn() && resource.data.used == ''
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedAt', 'usedBy'])
+        && request.resource.data.used == request.auth.uid
+        && getAfter(/databases/$(database)/documents/cel_licenses/$(request.auth.uid)).data.code == code
+      );
+    }
+    match /cel_payreqs/{id} {
+      allow create: if celNotAnon() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'pending';
+      allow get, list: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+    match /cel_config/{doc} {
+      allow get: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /cel_announce/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /cel_support/{id} {
+      allow create: if celNotAnon() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'open';
+      allow get, list: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replies', 'status', 'seenAdmin']));
+      allow delete: if isAdmin();
+    }
+    // ===================== end of Celebrate =====================
