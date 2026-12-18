@@ -150,8 +150,7 @@
   function b64url(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function unb64url(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return decodeURIComponent(escape(atob(s))); }
   function siteBase() {
-    var l = location;
-    if (/^https?:$/.test(l.protocol) && !/^(localhost|127\.|10\.|192\.168\.)/.test(l.hostname)) return l.origin + l.pathname.replace(/[^/]*$/, "");
+    // RSVP links always point at the public website (set in config.js), whichever app made them
     return window.CELEBRATE_SITE || "https://piusjd8493.github.io/celebrate/";
   }
   function rsvpUrl(ev, guest) {

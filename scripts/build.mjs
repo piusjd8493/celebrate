@@ -27,6 +27,9 @@ html = html.replace(/<link rel="(manifest|apple-touch-icon)"[^>]*>\n?/g, "");
 html = html.replace('href="logo.svg"', `href="${logo}"`);
 html = html.replace(/<script>\s*if \("serviceWorker"[\s\S]*?<\/script>\n?/, "");
 // logo.svg is used by <img> inside the app: point those at the inlined copy
-html = html.replace("</body>", `<script>(function(){var L=${JSON.stringify(logo)};new MutationObserver(function(){document.querySelectorAll('img[src="logo.svg"]').forEach(function(i){i.src=L;});}).observe(document.getElementById("app"),{childList:true,subtree:true});document.querySelectorAll('img[src="logo.svg"]').forEach(function(i){i.src=L;});})();</script></body>`);
+const fix = `<script>(function(){var L=${JSON.stringify(logo)};new MutationObserver(function(){document.querySelectorAll('img[src="logo.svg"]').forEach(function(i){i.src=L;});}).observe(document.getElementById("app"),{childList:true,subtree:true});document.querySelectorAll('img[src="logo.svg"]').forEach(function(i){i.src=L;});})();</script>`;
+const end = html.lastIndexOf("</body>");
+html = html.slice(0, end) + fix + html.slice(end);
+html = html.replace("</title>", '</title>\n<meta name="claude:search" content="Celebrate is an event planning app for engagements, weddings, birthdays and other celebrations. Create events, design invitations with photos and QR codes, manage guests and RSVPs, track the budget and follow a live countdown. Champagne gold, ivory and beige design, like a wedding planner app.">');
 writeFileSync(join(out, "celebrate-single.html"), html);
 console.log("Built www/ (build " + build + ")");
