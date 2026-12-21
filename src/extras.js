@@ -489,6 +489,7 @@
     var tiles = [
       ["contrib", "💰", "Contributions", C.money(s.collected), "t-gold"], ["budget", "📊", "Budget", s.budget ? Math.round(s.act * 100 / s.budget) + "%" : "—", "t-mint"],
       ["tasks", "✅", "Progress", s.progress + "%", "t-sky"], ["team", "👥", "Committee", String(C.people(ev).length), "t-lilac"],
+      ["room", "💬", "Team room", (C.chatUnread && C.chatUnread(ev)) ? T("{n} new", { n: C.chatUnread(ev) }) : "", "t-mint"],
       ["guests", "💌", "Guests & RSVP", s.yesPeople + "/" + s.people, "t-rose"], ["invite", "🎨", "Invitation", ev.invite ? "✓" : "—", "t-peach"],
       ["programme", "🗓️", "Programme", String(C.prog(ev).length), "t-sky"], ["seating", "🪑", "Seating", String(tb.length), "t-mint"],
       ["vendors", "🧑‍🍳", "Suppliers", String(vs.filter(function (v) { return v.status === "booked"; }).length) + "/" + vs.length, "t-peach"], ["gifts", "🎁", "Gifts", String(gf.length), "t-rose"],

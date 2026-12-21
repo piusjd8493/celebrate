@@ -1,5 +1,5 @@
 // Celebrate for Windows (and Mac/Linux): opens the same app as the website, from files on the computer.
-const { app, BrowserWindow, shell, Menu, session } = require("electron");
+const { app, BrowserWindow, shell, Menu, session, desktopCapturer } = require("electron");
 const path = require("path");
 // the same program opens the Celebrate app or Celebrate Admin, depending on what the build put in package.json
 const pkg = require("../package.json");
@@ -32,6 +32,8 @@ function createWindow() {
 app.on("second-instance", () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(["notifications", "clipboard-sanitized-write", "media"].includes(perm)));
+  // "Share screen" in team calls: share the whole main screen
+  try { session.defaultSession.setDisplayMediaRequestHandler((req, cb) => { desktopCapturer.getSources({ types: ["screen"] }).then((src) => cb(src[0] ? { video: src[0] } : {})).catch(() => cb({})); }); } catch (e) {}
   createWindow();
   app.on("activate", () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
 });

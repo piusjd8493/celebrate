@@ -1,0 +1,146 @@
+A username has 3 to 24 letters or numbers, starts with a letter, and has no spaces.|Jina la mtumiaji lina herufi au namba 3 hadi 24, linaanza na herufi, na halina nafasi.|Un nom d'utilisateur a 3 à 24 lettres ou chiffres, commence par une lettre et n'a pas d'espace.|Un nombre de usuario tiene de 3 a 24 letras o números, empieza con una letra y no tiene espacios.|Um nome de utilizador tem 3 a 24 letras ou números, começa por uma letra e não tem espaços.|اسم المستخدم من 3 إلى 24 حرفًا أو رقمًا، يبدأ بحرف ولا يحتوي على مسافات.
+Accounts made with a phone number or username can't get a reset email. Ask the Celebrate team on WhatsApp, or ask a committee member to add you to the event again with a new account.|Akaunti zilizofunguliwa kwa namba ya simu au jina la mtumiaji haziwezi kupata barua pepe ya kubadilisha nenosiri. Uliza timu ya Celebrate kwa WhatsApp, au muombe mjumbe wa kamati akuongeze tena kwa akaunti mpya.|Les comptes créés avec un numéro de téléphone ou un nom d'utilisateur ne peuvent pas recevoir d'e-mail de réinitialisation. Demandez à l'équipe Celebrate sur WhatsApp, ou demandez à un membre du comité de vous ajouter de nouveau avec un nouveau compte.|Las cuentas creadas con un número de teléfono o un nombre de usuario no pueden recibir un correo para restablecer la contraseña. Pregunta al equipo de Celebrate por WhatsApp, o pide a un miembro del comité que te añada de nuevo con una cuenta nueva.|As contas criadas com um número de telefone ou nome de utilizador não podem receber um e-mail de redefinição. Pergunte à equipa Celebrate no WhatsApp, ou peça a um membro da comissão que o adicione de novo com uma conta nova.|لا يمكن للحسابات المنشأة برقم هاتف أو اسم مستخدم تلقي بريد لإعادة تعيين كلمة المرور. اسأل فريق Celebrate عبر واتساب، أو اطلب من أحد أعضاء اللجنة إضافتك مجددًا بحساب جديد.
+Add people|Ongeza watu|Ajouter des personnes|Añadir personas|Adicionar pessoas|إضافة أشخاص
+Add people to the call|Ongeza watu kwenye simu|Ajouter des personnes à l'appel|Añadir personas a la llamada|Adicionar pessoas à chamada|إضافة أشخاص إلى المكالمة
+Add to call|Ongeza kwenye simu|Ajouter à l'appel|Añadir a la llamada|Adicionar à chamada|إضافة إلى المكالمة
+Agenda|Ajenda|Ordre du jour|Orden del día|Ordem de trabalhos|جدول الأعمال
+Allow the microphone to make calls.|Ruhusu maikrofoni ili kupiga simu.|Autorisez le micro pour passer des appels.|Permite el micrófono para hacer llamadas.|Permita o microfone para fazer chamadas.|اسمح باستخدام الميكروفون لإجراء المكالمات.
+Answer|Pokea|Répondre|Contestar|Atender|رد
+Back to the call|Rudi kwenye simu|Retour à l'appel|Volver a la llamada|Voltar à chamada|العودة إلى المكالمة
+Call|Simu|Appel|Llamada|Chamada|مكالمة
+Call ended|Simu imeisha|Appel terminé|Llamada terminada|Chamada terminada|انتهت المكالمة
+Calling…|Inapiga…|Appel en cours…|Llamando…|A chamar…|جارٍ الاتصال…
+Calls and meetings|Simu na mikutano|Appels et réunions|Llamadas y reuniones|Chamadas e reuniões|المكالمات والاجتماعات
+Calls work when the app is online.|Simu zinafanya kazi programu ikiwa mtandaoni.|Les appels fonctionnent quand l'application est en ligne.|Las llamadas funcionan cuando la app está en línea.|As chamadas funcionam quando a aplicação está online.|تعمل المكالمات عندما يكون التطبيق متصلًا بالإنترنت.
+Colour|Rangi|Couleur|Color|Cor|اللون
+Committee meeting "{t}" at {h}.|Kikao cha kamati "{t}" {h}.|Réunion du comité « {t} » à {h}.|Reunión del comité "{t}" a las {h}.|Reunião da comissão "{t}" às {h}.|اجتماع اللجنة "{t}" الساعة {h}.
+Committee meetings|Vikao vya kamati|Réunions du comité|Reuniones del comité|Reuniões da comissão|اجتماعات اللجنة
+Connecting…|Inaunganisha…|Connexion…|Conectando…|A ligar…|جارٍ الاتصال…
+Could not start the call. Check the internet and try again.|Imeshindwa kuanza simu. Angalia intaneti ujaribu tena.|Impossible de lancer l'appel. Vérifiez internet et réessayez.|No se pudo iniciar la llamada. Revisa internet e inténtalo de nuevo.|Não foi possível iniciar a chamada. Verifique a internet e tente de novo.|تعذّر بدء المكالمة. تحقق من الإنترنت وحاول مجددًا.
+Create a login for a member|Mtengenezee mjumbe jina la kuingia|Créer un identifiant pour un membre|Crear un acceso para un miembro|Criar um acesso para um membro|إنشاء حساب دخول لعضو
+Create login|Tengeneza jina la kuingia|Créer l'identifiant|Crear acceso|Criar acesso|إنشاء الحساب
+Decline|Kataa|Refuser|Rechazar|Recusar|رفض
+Delete this meeting?|Futa kikao hiki?|Supprimer cette réunion ?|¿Eliminar esta reunión?|Eliminar esta reunião?|حذف هذا الاجتماع؟
+Download Celebrate:|Pakua Celebrate:|Téléchargez Celebrate :|Descarga Celebrate:|Descarregue o Celebrate:|حمّل تطبيق Celebrate:
+Emoji|Vikaragosi|Émoji|Emoji|Emoji|رموز تعبيرية
+Everyone|Wote|Tout le monde|Todos|Todos|الجميع
+Everyone in the committee|Kila mtu kwenye kamati|Tout le comité|Todo el comité|Toda a comissão|جميع أعضاء اللجنة
+Everyone with the app is already here. Add members in Committee.|Wote wenye programu wako hapa tayari. Ongeza wajumbe kwenye Kamati.|Tous ceux qui ont l'application sont déjà là. Ajoutez des membres dans Comité.|Todos los que tienen la app ya están aquí. Añade miembros en Comité.|Todos os que têm a aplicação já estão aqui. Adicione membros em Comissão.|كل من لديه التطبيق موجود هنا بالفعل. أضف أعضاء من قسم اللجنة.
+Give these details to {n}. They can change the password later in Profile.|Mpe {n} taarifa hizi. Anaweza kubadilisha nenosiri baadaye kwenye Wasifu.|Donnez ces informations à {n}. Le mot de passe peut être changé plus tard dans Profil.|Da estos datos a {n}. Podrá cambiar la contraseña más tarde en Perfil.|Dê estes dados a {n}. A palavra-passe pode ser alterada depois no Perfil.|أعطِ هذه البيانات إلى {n}. يمكن تغيير كلمة المرور لاحقًا من الملف الشخصي.
+Group voice call|Simu ya sauti ya kikundi|Appel audio de groupe|Llamada de voz grupal|Chamada de voz em grupo|مكالمة صوتية جماعية
+Hold to record a voice note|Bonyeza kurekodi ujumbe wa sauti|Appuyez pour enregistrer un message vocal|Pulsa para grabar una nota de voz|Toque para gravar uma mensagem de voz|اضغط لتسجيل رسالة صوتية
+How the app looks|Mwonekano wa programu|Apparence de l'application|Aspecto de la app|Aspeto da aplicação|مظهر التطبيق
+How you meet|Mnakutana vipi|Comment vous vous réunissez|Cómo se reúnen|Como se reúnem|طريقة الاجتماع
+I started a group voice call. Open the Team room and tap Join.|Nimeanzisha simu ya sauti ya kikundi. Fungua Chumba cha timu ubonyeze Jiunge.|J'ai lancé un appel audio de groupe. Ouvrez l'Espace équipe et touchez Rejoindre.|Inicié una llamada de voz grupal. Abre la Sala del equipo y toca Unirse.|Iniciei uma chamada de voz em grupo. Abra a Sala da equipa e toque em Entrar.|بدأت مكالمة صوتية جماعية. افتح غرفة الفريق واضغط انضمام.
+I started a video meeting. Open the Team room and tap Join.|Nimeanzisha mkutano wa video. Fungua Chumba cha timu ubonyeze Jiunge.|J'ai lancé une réunion vidéo. Ouvrez l'Espace équipe et touchez Rejoindre.|Inicié una reunión por video. Abre la Sala del equipo y toca Unirse.|Iniciei uma reunião por vídeo. Abra a Sala da equipa e toque em Entrar.|بدأت اجتماعًا بالفيديو. افتح غرفة الفريق واضغط انضمام.
+Log in, open the celebration and tap Team room to chat and join calls.|Ingia, fungua sherehe kisha gusa Chumba cha timu kuongea na kujiunga na simu.|Connectez-vous, ouvrez la célébration et touchez Espace équipe pour discuter et rejoindre les appels.|Inicia sesión, abre la celebración y toca Sala del equipo para chatear y unirte a llamadas.|Inicie sessão, abra a celebração e toque em Sala da equipa para conversar e entrar nas chamadas.|سجّل الدخول وافتح المناسبة ثم اضغط غرفة الفريق للدردشة والانضمام إلى المكالمات.
+Login ready|Jina la kuingia liko tayari|Identifiant prêt|Acceso listo|Acesso pronto|حساب الدخول جاهز
+Make a free Jitsi link|Tengeneza kiungo cha Jitsi bure|Créer un lien Jitsi gratuit|Crear un enlace gratis de Jitsi|Criar um link Jitsi gratuito|إنشاء رابط Jitsi مجاني
+Make a username and password for a member. They log in with it on any phone or computer and see this celebration, the team chat and the calls.|Mtengenezee mjumbe jina la mtumiaji na nenosiri. Ataingia nalo kwenye simu au kompyuta yoyote na kuona sherehe hii, gumzo la timu na simu.|Créez un nom d'utilisateur et un mot de passe pour un membre. Il se connecte sur n'importe quel téléphone ou ordinateur et voit cette célébration, la discussion de l'équipe et les appels.|Crea un nombre de usuario y una contraseña para un miembro. Inicia sesión en cualquier teléfono u ordenador y ve esta celebración, el chat del equipo y las llamadas.|Crie um nome de utilizador e uma palavra-passe para um membro. Ele entra em qualquer telemóvel ou computador e vê esta celebração, o chat da equipa e as chamadas.|أنشئ اسم مستخدم وكلمة مرور لعضو. يدخل بها من أي هاتف أو حاسوب ويرى هذه المناسبة ودردشة الفريق والمكالمات.
+Make small|Punguza|Réduire|Minimizar|Minimizar|تصغير
+Meeting link|Kiungo cha kikao|Lien de la réunion|Enlace de la reunión|Link da reunião|رابط الاجتماع
+Minutes long|Dakika|Durée (minutes)|Duración (minutos)|Duração (minutos)|المدة بالدقائق
+Minutes of the meeting|Kumbukumbu za kikao|Compte rendu de la réunion|Acta de la reunión|Ata da reunião|محضر الاجتماع
+Minutes: {t}|Kumbukumbu: {t}|Compte rendu : {t}|Acta: {t}|Ata: {t}|المحضر: {t}
+Missed call|Simu ambayo haikupokelewa|Appel manqué|Llamada perdida|Chamada perdida|مكالمة فائتة
+New meeting: {t}, {d} at {h}.|Kikao kipya: {t}, {d}, {h}.|Nouvelle réunion : {t}, le {d} à {h}.|Nueva reunión: {t}, el {d} a las {h}.|Nova reunião: {t}, {d} às {h}.|اجتماع جديد: {t}، {d} الساعة {h}.
+No answer|Hakuna aliyepokea|Pas de réponse|No contestan|Sem resposta|لا يوجد رد
+Open the link|Fungua kiungo|Ouvrir le lien|Abrir el enlace|Abrir o link|افتح الرابط
+Past meetings|Vikao vilivyopita|Réunions passées|Reuniones pasadas|Reuniões passadas|الاجتماعات السابقة
+Photo|Picha|Photo|Foto|Foto|صورة
+Pick at least one person.|Chagua angalau mtu mmoja.|Choisissez au moins une personne.|Elige al menos una persona.|Escolha pelo menos uma pessoa.|اختر شخصًا واحدًا على الأقل.
+Place|Mahali|Lieu|Lugar|Local|المكان
+Plan your committee meetings here. Everyone gets a reminder and a Join button when it starts.|Panga vikao vya kamati hapa. Kila mtu anapata ukumbusho na kitufe cha Jiunge kikao kikianza.|Planifiez ici les réunions du comité. Chacun reçoit un rappel et un bouton Rejoindre au début.|Planifica aquí las reuniones del comité. Todos reciben un recordatorio y un botón Unirse cuando empieza.|Planeie aqui as reuniões da comissão. Todos recebem um lembrete e um botão Entrar quando começa.|خطّط لاجتماعات اللجنة هنا. يحصل الجميع على تذكير وزر انضمام عند البدء.
+Private chat|Gumzo la faragha|Discussion privée|Chat privado|Chat privado|دردشة خاصة
+Schedule|Panga|Planifier|Programar|Agendar|جدولة
+Send a photo|Tuma picha|Envoyer une photo|Enviar una foto|Enviar uma foto|إرسال صورة
+Send on WhatsApp|Tuma kwa WhatsApp|Envoyer sur WhatsApp|Enviar por WhatsApp|Enviar pelo WhatsApp|أرسل عبر واتساب
+Send the minutes|Tuma kumbukumbu|Envoyer le compte rendu|Enviar el acta|Enviar a ata|إرسال المحضر
+Sent to the committee chat.|Imetumwa kwenye gumzo la kamati.|Envoyé dans la discussion du comité.|Enviado al chat del comité.|Enviado para o chat da comissão.|أُرسل إلى دردشة اللجنة.
+Share|Shiriki|Partager|Compartir|Partilhar|مشاركة
+Someone|Mtu|Quelqu'un|Alguien|Alguém|شخص ما
+Switch camera|Badilisha kamera|Changer de caméra|Cambiar cámara|Trocar câmara|تبديل الكاميرا
+Team logins|Majina ya kuingia ya timu|Identifiants de l'équipe|Accesos del equipo|Acessos da equipa|حسابات دخول الفريق
+Text size|Ukubwa wa maandishi|Taille du texte|Tamaño del texto|Tamanho do texto|حجم النص
+The camera could not start. Using voice only.|Kamera haikuweza kuwaka. Tunatumia sauti tu.|La caméra n'a pas pu démarrer. Audio seulement.|La cámara no pudo iniciarse. Solo voz.|A câmara não arrancou. Apenas voz.|تعذّر تشغيل الكاميرا. سيتم استخدام الصوت فقط.
+This call has ended.|Simu hii imeisha.|Cet appel est terminé.|Esta llamada terminó.|Esta chamada terminou.|انتهت هذه المكالمة.
+This device cannot make calls inside the app. Use a phone call.|Kifaa hiki hakiwezi kupiga simu ndani ya programu. Tumia simu ya kawaida.|Cet appareil ne peut pas passer d'appels dans l'application. Utilisez un appel téléphonique.|Este dispositivo no puede hacer llamadas en la app. Usa una llamada normal.|Este dispositivo não pode fazer chamadas na aplicação. Use uma chamada normal.|هذا الجهاز لا يستطيع إجراء مكالمات داخل التطبيق. استخدم مكالمة هاتفية.
+This device has only one camera.|Kifaa hiki kina kamera moja tu.|Cet appareil n'a qu'une caméra.|Este dispositivo solo tiene una cámara.|Este dispositivo só tem uma câmara.|هذا الجهاز لديه كاميرا واحدة فقط.
+This meeting is full (6 people).|Mkutano huu umejaa (watu 6).|Cette réunion est complète (6 personnes).|Esta reunión está llena (6 personas).|Esta reunião está cheia (6 pessoas).|هذا الاجتماع ممتلئ (6 أشخاص).
+Up to 6 people, free, right inside the app. To call one person, open their chat and tap the phone or camera. For bigger meetings, schedule one with a Zoom, Google Meet or free Jitsi link.|Hadi watu 6, bure, ndani ya programu. Kumpigia mtu mmoja, fungua gumzo lake kisha gusa simu au kamera. Kwa mikutano mikubwa, panga kikao chenye kiungo cha Zoom, Google Meet au Jitsi ya bure.|Jusqu'à 6 personnes, gratuit, dans l'application. Pour appeler une personne, ouvrez sa discussion et touchez le téléphone ou la caméra. Pour les grandes réunions, planifiez-en une avec un lien Zoom, Google Meet ou Jitsi gratuit.|Hasta 6 personas, gratis, dentro de la app. Para llamar a una persona, abre su chat y toca el teléfono o la cámara. Para reuniones más grandes, programa una con un enlace de Zoom, Google Meet o Jitsi gratis.|Até 6 pessoas, grátis, dentro da aplicação. Para ligar a uma pessoa, abra o chat dela e toque no telefone ou na câmara. Para reuniões maiores, agende uma com um link Zoom, Google Meet ou Jitsi gratuito.|حتى 6 أشخاص، مجانًا، داخل التطبيق. للاتصال بشخص واحد افتح دردشته واضغط الهاتف أو الكاميرا. للاجتماعات الأكبر، جدول اجتماعًا برابط Zoom أو Google Meet أو Jitsi المجاني.
+Username|Jina la mtumiaji|Nom d'utilisateur|Nombre de usuario|Nome de utilizador|اسم المستخدم
+Video meeting|Mkutano wa video|Réunion vidéo|Reunión por video|Reunião por vídeo|اجتماع بالفيديو
+Voice note|Ujumbe wa sauti|Message vocal|Nota de voz|Mensagem de voz|رسالة صوتية
+What was decided, and who does what|Kilichoamuliwa, na nani anafanya nini|Ce qui a été décidé, et qui fait quoi|Lo que se decidió y quién hace qué|O que foi decidido e quem faz o quê|ما تقرر ومن يفعل ماذا
+What you will talk about|Mtakachozungumza|Les sujets à discuter|De qué van a hablar|Os assuntos a tratar|ما ستتحدثون عنه
+Write a message…|Andika ujumbe…|Écrire un message…|Escribe un mensaje…|Escreva uma mensagem…|اكتب رسالة…
+You are already in a call.|Uko kwenye simu tayari.|Vous êtes déjà en appel.|Ya estás en una llamada.|Já está numa chamada.|أنت في مكالمة بالفعل.
+You are in a call|Uko kwenye simu|Vous êtes en appel|Estás en una llamada|Está numa chamada|أنت في مكالمة
+You are in it|Umo ndani|Vous y êtes|Estás dentro|Está dentro|أنت مشارك
+You are on the committee for {e} in the Celebrate app.|Wewe ni mjumbe wa kamati ya {e} kwenye programu ya Celebrate.|Vous faites partie du comité de {e} dans l'application Celebrate.|Formas parte del comité de {e} en la app Celebrate.|Faz parte da comissão de {e} na aplicação Celebrate.|أنت عضو في لجنة {e} في تطبيق Celebrate.
+could not connect|imeshindwa kuunganisha|connexion impossible|no se pudo conectar|não foi possível ligar|تعذّر الاتصال
+e.g. Weekly committee meeting|mf. Kikao cha kamati cha kila wiki|ex. Réunion hebdomadaire du comité|p. ej. Reunión semanal del comité|ex.: Reunião semanal da comissão|مثال: اجتماع اللجنة الأسبوعي
+{n} declined the call.|{n} amekataa simu.|{n} a refusé l'appel.|{n} rechazó la llamada.|{n} recusou a chamada.|رفض {n} المكالمة.
+{n} new|{n} mpya|{n} nouveaux|{n} nuevos|{n} novas|{n} جديدة
+{n} people with the app|watu {n} wenye programu|{n} personnes avec l'application|{n} personas con la app|{n} pessoas com a aplicação|{n} أشخاص لديهم التطبيق
+Dark|Giza|Sombre|Oscuro|Escuro|داكن
+Light|Mwanga|Clair|Claro|Claro|فاتح
+Automatic|Kiotomatiki|Automatique|Automático|Automático|تلقائي
+Rose|Waridi|Rose|Rosa|Rosa|وردي
+Teal|Samawati|Bleu canard|Verde azulado|Azul-petróleo|أزرق مخضر
+Kente|Kente|Kente|Kente|Kente|كنتي
+Charcoal|Kijivu cha mkaa|Anthracite|Carbón|Carvão|فحمي
+Sunset|Machweo|Coucher de soleil|Atardecer|Pôr do sol|غروب
+Royal purple|Zambarau ya kifalme|Violet royal|Púrpura real|Roxo real|بنفسجي ملكي
+Small|Ndogo|Petit|Pequeño|Pequeno|صغير
+Normal|Kawaida|Normal|Normal|Normal|عادي
+Large|Kubwa|Grand|Grande|Grande|كبير
+Extra large|Kubwa zaidi|Très grand|Muy grande|Muito grande|كبير جدًا
+is calling you…|anakupigia simu…|vous appelle…|te está llamando…|está a ligar-lhe…|يتصل بك…
+is video calling you…|anakupigia simu ya video…|vous appelle en vidéo…|te hace una videollamada…|está a fazer-lhe uma videochamada…|يتصل بك بالفيديو…
+{n} started a group voice call. Tap to join.|{n} ameanzisha simu ya sauti ya kikundi. Gusa ujiunge.|{n} a lancé un appel audio de groupe. Touchez pour rejoindre.|{n} inició una llamada de voz grupal. Toca para unirte.|{n} iniciou uma chamada de voz em grupo. Toque para entrar.|بدأ {n} مكالمة صوتية جماعية. اضغط للانضمام.
+{n} started a video meeting. Tap to join.|{n} ameanzisha mkutano wa video. Gusa ujiunge.|{n} a lancé une réunion vidéo. Touchez pour rejoindre.|{n} inició una reunión por video. Toca para unirte.|{n} iniciou uma reunião por vídeo. Toque para entrar.|بدأ {n} اجتماعًا بالفيديو. اضغط للانضمام.
+Phone, email or username|Simu, barua pepe au jina la mtumiaji|Téléphone, e-mail ou nom d'utilisateur|Teléfono, correo o nombre de usuario|Telefone, e-mail ou nome de utilizador|الهاتف أو البريد أو اسم المستخدم
+0712 345 678, name@email.com or username|0712 345 678, jina@barua.com au jina la mtumiaji|0712 345 678, nom@email.com ou nom d'utilisateur|0712 345 678, nombre@correo.com o usuario|0712 345 678, nome@email.com ou utilizador|0712 345 678 أو name@email.com أو اسم المستخدم
+This username is taken. Choose another one.|Jina hili la mtumiaji limeshachukuliwa. Chagua jingine.|Ce nom d'utilisateur est déjà pris. Choisissez-en un autre.|Este nombre de usuario ya existe. Elige otro.|Este nome de utilizador já existe. Escolha outro.|اسم المستخدم هذا مأخوذ. اختر اسمًا آخر.
+Please type the member's full name.|Tafadhali andika jina kamili la mjumbe.|Tapez le nom complet du membre.|Escribe el nombre completo del miembro.|Escreva o nome completo do membro.|اكتب الاسم الكامل للعضو.
+Team logins work when the app is online.|Majina ya kuingia ya timu yanafanya kazi programu ikiwa mtandaoni.|Les identifiants d'équipe fonctionnent quand l'application est en ligne.|Los accesos del equipo funcionan cuando la app está en línea.|Os acessos da equipa funcionam quando a aplicação está online.|تعمل حسابات الفريق عندما يكون التطبيق متصلًا.
+Type a valid phone number, email address or username.|Andika namba ya simu, barua pepe au jina la mtumiaji sahihi.|Tapez un numéro de téléphone, un e-mail ou un nom d'utilisateur valide.|Escribe un teléfono, correo o nombre de usuario válido.|Escreva um telefone, e-mail ou nome de utilizador válido.|اكتب رقم هاتف أو بريدًا أو اسم مستخدم صحيحًا.
+Team room|Chumba cha timu|Espace équipe|Sala del equipo|Sala da equipa|غرفة الفريق
+Video call|Simu ya video|Appel vidéo|Videollamada|Videochamada|مكالمة فيديو
+Voice call|Simu ya sauti|Appel audio|Llamada de voz|Chamada de voz|مكالمة صوتية
+Mute|Zima sauti|Couper le micro|Silenciar|Silenciar|كتم
+Unmute|Washa sauti|Réactiver le micro|Activar micrófono|Ativar som|إلغاء الكتم
+Camera on|Washa kamera|Activer la caméra|Encender cámara|Ligar câmara|تشغيل الكاميرا
+Camera off|Zima kamera|Couper la caméra|Apagar cámara|Desligar câmara|إيقاف الكاميرا
+Share screen|Onyesha skrini|Partager l'écran|Compartir pantalla|Partilhar ecrã|مشاركة الشاشة
+Stop sharing|Acha kuonyesha|Arrêter le partage|Dejar de compartir|Parar de partilhar|إيقاف المشاركة
+Meet in person|Kukutana ana kwa ana|En personne|En persona|Presencial|لقاء حضوري
+Committee meeting|Kikao cha kamati|Réunion du comité|Reunión del comité|Reunião da comissão|اجتماع اللجنة
+Schedule a meeting|Panga kikao|Planifier une réunion|Programar una reunión|Agendar uma reunião|جدولة اجتماع
+Video meeting in progress|Mkutano wa video unaendelea|Réunion vidéo en cours|Reunión por video en curso|Reunião por vídeo a decorrer|اجتماع فيديو جارٍ
+Group voice call in progress|Simu ya sauti ya kikundi inaendelea|Appel audio de groupe en cours|Llamada de voz grupal en curso|Chamada de voz em grupo a decorrer|مكالمة صوتية جماعية جارية
+Video meeting in the app|Mkutano wa video ndani ya programu|Réunion vidéo dans l'application|Reunión por video en la app|Reunião por vídeo na aplicação|اجتماع فيديو داخل التطبيق
+Voice call in the app|Simu ya sauti ndani ya programu|Appel audio dans l'application|Llamada de voz en la app|Chamada de voz na aplicação|مكالمة صوتية داخل التطبيق
+Zoom, Google Meet or another link|Zoom, Google Meet au kiungo kingine|Zoom, Google Meet ou un autre lien|Zoom, Google Meet u otro enlace|Zoom, Google Meet ou outro link|Zoom أو Google Meet أو رابط آخر
+Open the Celebrate app, go to the Team room and tap Join.|Fungua programu ya Celebrate, nenda Chumba cha timu kisha gusa Jiunge.|Ouvrez l'application Celebrate, allez dans l'Espace équipe et touchez Rejoindre.|Abre la app Celebrate, ve a la Sala del equipo y toca Unirse.|Abra a aplicação Celebrate, vá à Sala da equipa e toque em Entrar.|افتح تطبيق Celebrate، واذهب إلى غرفة الفريق واضغط انضمام.
+Say hello to the committee. Everyone in this celebration sees the messages here.|Wasalimie wajumbe wa kamati. Kila mtu kwenye sherehe hii anaona jumbe hapa.|Dites bonjour au comité. Toute l'équipe de cette célébration voit les messages ici.|Saluda al comité. Todos en esta celebración ven los mensajes aquí.|Diga olá à comissão. Todos nesta celebração veem as mensagens aqui.|قل مرحبًا للجنة. يرى الجميع في هذه المناسبة الرسائل هنا.
+Write the first message. Only the two of you see this chat.|Andika ujumbe wa kwanza. Ni ninyi wawili tu mnaoona gumzo hili.|Écrivez le premier message. Vous seuls voyez cette discussion.|Escribe el primer mensaje. Solo ustedes dos ven este chat.|Escreva a primeira mensagem. Só os dois veem este chat.|اكتب أول رسالة. أنتما فقط تريان هذه الدردشة.
+Hello {n}, a reminder from the {c}: you lead “{i}” at {t} during {e}. Thank you!|Habari {n}, ukumbusho kutoka {c}: unaongoza “{i}” saa {t} wakati wa {e}. Asante!|Bonjour {n}, un rappel de {c} : vous animez « {i} » à {t} pendant {e}. Merci !|Hola {n}, un recordatorio de {c}: diriges “{i}” a las {t} durante {e}. ¡Gracias!|Olá {n}, um lembrete de {c}: conduz “{i}” às {t} durante {e}. Obrigado!|مرحبًا {n}، تذكير من {c}: أنت مسؤول عن “{i}” الساعة {t} خلال {e}. شكرًا!
+Recent|Za karibuni|Récents|Recientes|Recentes|الأخيرة
+Smileys|Nyuso|Visages|Caras|Caras|الوجوه
+People|Watu|Personnes|Personas|Pessoas|الأشخاص
+Animals|Wanyama|Animaux|Animales|Animais|الحيوانات
+Food|Chakula|Nourriture|Comida|Comida|الطعام
+Activities|Shughuli|Activités|Actividades|Atividades|الأنشطة
+Travel|Safari|Voyages|Viajes|Viagens|السفر
+Objects|Vitu|Objets|Objetos|Objetos|الأشياء
+Symbols|Alama|Symboles|Símbolos|Símbolos|الرموز
+Flags|Bendera|Drapeaux|Banderas|Bandeiras|الأعلام
+Emojis you use show here.|Vikaragosi unavyotumia vinaonekana hapa.|Les émojis que vous utilisez apparaissent ici.|Los emojis que usas aparecen aquí.|Os emojis que usa aparecem aqui.|تظهر هنا الرموز التي تستخدمها.
+Allow the microphone to record voice notes.|Ruhusu maikrofoni ili kurekodi ujumbe wa sauti.|Autorisez le micro pour enregistrer des messages vocaux.|Permite el micrófono para grabar notas de voz.|Permita o microfone para gravar mensagens de voz.|اسمح بالميكروفون لتسجيل الرسائل الصوتية.
+Voice notes don't work on this device.|Ujumbe wa sauti haufanyi kazi kwenye kifaa hiki.|Les messages vocaux ne fonctionnent pas sur cet appareil.|Las notas de voz no funcionan en este dispositivo.|As mensagens de voz não funcionam neste dispositivo.|الرسائل الصوتية لا تعمل على هذا الجهاز.
+Recording|Inarekodi|Enregistrement|Grabando|A gravar|جارٍ التسجيل
+The voice note is too long. Keep it under 1 minute.|Ujumbe wa sauti ni mrefu sana. Usizidi dakika 1.|Le message vocal est trop long. Restez sous 1 minute.|La nota de voz es demasiado larga. Menos de 1 minuto.|A mensagem de voz é longa demais. Menos de 1 minuto.|الرسالة الصوتية طويلة جدًا. اجعلها أقل من دقيقة.
+The voice note was not sent. Try again.|Ujumbe wa sauti haukutumwa. Jaribu tena.|Le message vocal n'a pas été envoyé. Réessayez.|La nota de voz no se envió. Inténtalo de nuevo.|A mensagem de voz não foi enviada. Tente de novo.|لم تُرسل الرسالة الصوتية. حاول مجددًا.
+Play|Cheza|Lire|Reproducir|Reproduzir|تشغيل

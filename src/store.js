@@ -5,7 +5,7 @@
  * The screens only talk to `Store`; all data lives in memory in D and is drawn from there. */
 (function () {
   "use strict";
-  var KINDS = ["guests", "contributors", "payments", "expenses", "tasks", "committee", "msgs", "rsvps", "programme", "tables", "vendors", "gifts", "issues"];
+  var KINDS = ["guests", "contributors", "payments", "expenses", "tasks", "committee", "msgs", "rsvps", "programme", "tables", "vendors", "gifts", "issues", "chat", "meets", "meetings"];
   var LKEY = "celebrate.v1", PKEY = "celebrate.prefs";
   var listeners = [], changeTimer = null;
   function changed() { clearTimeout(changeTimer); changeTimer = setTimeout(function () { listeners.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); }, 60); }
@@ -54,13 +54,17 @@
   /* a brand-new event may not have reached the server yet: if the database refuses at first, try again a few times */
   function listenKind(id, k, tries) {
     if (!evSubs[id]) return;
-    var un = db.collection("cel_events").doc(id).collection(k).onSnapshot(function (snap) {
+    var q = db.collection("cel_events").doc(id).collection(k);
+    if (k === "chat") q = q.orderBy("at", "desc").limit(400);
+    var un = q.onSnapshot(function (snap) {
         snap.docChanges().forEach(function (c) {
           var rec = Object.assign({}, c.doc.data(), { id: c.doc.id, eventId: id });
           D[k] = D[k].filter(function (x) { return !(x.id === rec.id && x.eventId === id); });
           if (c.type !== "removed") D[k].push(rec);
           if (k === "tasks" && c.type === "modified" && rec.status === "done" && rec.doneBy && rec.doneBy.uid !== (me && me.id) && Date.now() - (rec.doneAt || 0) < 120000) Store.emit("taskDone", rec);
           if (k === "rsvps" && c.type === "added") applyRsvp(rec);
+          if (k === "chat" && c.type === "added" && !c.doc.metadata.hasPendingWrites) Store.emit("chat", rec);
+          if (k === "meets") Store.emit("meet", rec);
         });
         changed();
       }, function (err) {
@@ -134,8 +138,15 @@
     if (d.length <= 9) return (cc || D.settings.country || "255") + d;
     return d;
   }
+  /* a login is a phone number, an email address or a username (letters first: "mama.neema", "john_2") */
+  var USER_DOMAIN = "@user.celebrate-app.com";
+  function isUsername(v) { return /^[a-z][a-z0-9._]{2,23}$/.test(v); }
   function loginInfo(raw, cc) {
-    var v = String(raw || "").trim().toLowerCase();
+    var v = String(raw || "").trim().toLowerCase().replace(/^@/, "");
+    if (v.indexOf("@") < 0 && /[a-z]/.test(v)) {
+      if (!isUsername(v)) throw new Error("A username has 3 to 24 letters or numbers, starts with a letter, and has no spaces.");
+      return { login: v, email: v + USER_DOMAIN, phone: "", username: v };
+    }
     if (v.indexOf("@") > 0) { if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) throw new Error("Type a valid phone number or email address."); return { login: v, email: v, phone: "" }; }
     var p = normPhone(v, cc); if (!/^\d{9,15}$/.test(p)) throw new Error("Type a valid phone number or email address.");
     return { login: "+" + p, email: p + "@phone.celebrate-app.com", phone: "+" + p };
@@ -144,7 +155,7 @@
     var c = (e && e.code) || "";
     var m = { "auth/email-already-in-use": "An account with this phone or email already exists. Log in instead.", "auth/invalid-credential": "Wrong phone/email or password.", "auth/invalid-login-credentials": "Wrong phone/email or password.", "auth/wrong-password": "Wrong password. Try again.",
       "auth/user-not-found": "No account found with this phone or email. Create an account first.", "auth/too-many-requests": "Too many tries. Wait a few minutes and try again.", "auth/network-request-failed": "No internet. Connect and try again.",
-      "auth/weak-password": "The password must have at least 6 characters.", "auth/operation-not-allowed": "Sign-in is not switched on yet. Ask the app owner to enable Email/Password in Firebase." }[c];
+      "auth/weak-password": "The password must have at least 6 characters.", "auth/invalid-email": "Type a valid phone number, email address or username.", "auth/operation-not-allowed": "Sign-in is not switched on yet. Ask the app owner to enable Email/Password in Firebase." }[c];
     return new Error(m || (e && e.message) || "Something went wrong. Try again.");
   }
   function evRef(id) { return db.collection("cel_events").doc(id); }
@@ -173,11 +184,11 @@
       if (!f.name || f.name.trim().length < 2) throw new Error("Please type your full name.");
       var li = loginInfo(f.login, f.cc);
       if (!f.password || f.password.length < 6) throw new Error("The password must have at least 6 characters.");
-      var prof = { name: f.name.trim(), login: li.login, phone: li.phone, email: li.phone ? "" : li.email, role: f.role === "provider" ? "provider" : "customer", created: Date.now(), lang: prefs.lang || "en",
+      var prof = { name: f.name.trim(), login: li.login, phone: li.phone, email: li.phone || li.username ? "" : li.email, username: li.username || "", role: f.role === "provider" ? "provider" : "customer", created: Date.now(), lang: prefs.lang || "en",
         settings: { currency: f.currency || "TSh", country: f.cc || "255", notify: false } };
       if (prof.role === "provider") prof.business = { name: "", category: "Decorator", location: "", prices: "", phone: li.phone, about: "", photos: [] };
       if (online) {
-        var cr; try { cr = await auth.createUserWithEmailAndPassword(li.email, f.password); } catch (e) { throw authErr(e); }
+        var cr; try { cr = await auth.createUserWithEmailAndPassword(li.email, f.password); } catch (e) { if (li.username && e && e.code === "auth/email-already-in-use") throw new Error("This username is taken. Choose another one."); throw authErr(e); }
         me = Object.assign({ id: cr.user.uid }, prof); Object.assign(D.settings, prof.settings);
         try { await cr.user.updateProfile({ displayName: prof.name }); } catch (e) {}
         db.collection("cel_users").doc(cr.user.uid).set(prof).catch(function (e) { console.warn(e); });
@@ -199,7 +210,7 @@
     },
     resetPassword: async function (raw, cc) {
       var li = loginInfo(raw, cc);
-      if (li.phone) throw new Error("PHONE");
+      if (li.phone || li.username) throw new Error("PHONE");
       if (online) { try { await auth.sendPasswordResetEmail(li.email); } catch (e) { throw authErr(e); } return; }
       throw new Error("Password reset by email works when the app is online.");
     },
@@ -219,6 +230,41 @@
       if (online) { await db.collection("cel_users").doc(me.id).delete().catch(function () {}); try { await auth.currentUser.delete(); } catch (e) { throw new Error("For safety, log out and log in again, then delete the account."); } }
       else { delete L.data[me.id]; delete L.users[me.id]; L.session = null; lsave(); lstart(); }
       me = null; D = blank(); changed();
+    },
+
+    /* ---------- for chat, calls and team logins ---------- */
+    fire: function () { return online ? { db: db, ev: evRef, FV: firebase.firestore.FieldValue } : null; },
+    isUsername: isUsername,
+    /* The organiser makes a login for a committee member: a username and password of their own, already in this celebration.
+       A second Firebase connection is used, so the organiser stays signed in. */
+    createTeamLogin: async function (ev, f) {
+      if (!online) throw new Error("Team logins work when the app is online.");
+      var un = String(f.username || "").trim().toLowerCase().replace(/^@/, "");
+      if (!isUsername(un)) throw new Error("A username has 3 to 24 letters or numbers, starts with a letter, and has no spaces.");
+      if (!f.name || f.name.trim().length < 2) throw new Error("Please type the member's full name.");
+      if (!f.password || f.password.length < 6) throw new Error("The password must have at least 6 characters.");
+      if (!ev.joinCode) this.newJoinCode(ev);
+      var app2 = firebase.apps.find(function (a) { return a.name === "celebrate-team"; }) || firebase.initializeApp(cfg, "celebrate-team");
+      var a2 = app2.auth(), d2 = app2.firestore();
+      if (window.CELEBRATE_EMULATOR) { try { a2.useEmulator("http://127.0.0.1:9099"); d2.useEmulator("127.0.0.1", 8081); } catch (e) {} }
+      try { await a2.setPersistence(firebase.auth.Auth.Persistence.NONE); } catch (e) {}
+      var cr;
+      try { cr = await a2.createUserWithEmailAndPassword(un + USER_DOMAIN, f.password); }
+      catch (e) { if (e && e.code === "auth/email-already-in-use") throw new Error("This username is taken. Choose another one."); throw authErr(e); }
+      var nu = cr.user.uid, name = f.name.trim(), phone = String(f.phone || "").trim();
+      try {
+        try { await cr.user.updateProfile({ displayName: name }); } catch (e) {}
+        await d2.collection("cel_users").doc(nu).set({ name: name, login: un, username: un, phone: phone, email: "", role: "customer", created: Date.now(), lang: prefs.lang || "en", madeBy: me.id,
+          settings: { currency: D.settings.currency || "TSh", country: D.settings.country || "255", notify: false } });
+        var upd = { joinedWith: ev.joinCode, memberUids: firebase.firestore.FieldValue.arrayUnion(nu) };
+        upd["members." + nu] = { role: "member", name: name, phone: phone, joined: Date.now(), username: un };
+        await d2.collection("cel_events").doc(ev.id).update(upd);
+      } finally { try { await a2.signOut(); } catch (e) {} }
+      ev.members = ev.members || {}; ev.members[nu] = { role: "member", name: name, phone: phone, joined: Date.now(), username: un };
+      ev.memberUids = (ev.memberUids || []).concat([nu]);
+      if (f.role && f.role !== "member") this.setMember(ev, nu, { role: f.role });
+      changed();
+      return { uid: nu, username: un };
     },
 
     /* ---------- events ---------- */

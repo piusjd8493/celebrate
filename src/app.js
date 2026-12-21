@@ -246,7 +246,7 @@
   function langSelect(id) { return '<select class="input" id="' + id + '" aria-label="Language" data-noi18n style="width:auto;padding:6px 10px;font-size:14px">' + I18N.LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (I18N.lang === l[0] ? " selected" : "") + ">" + l[1] + "</option>"; }).join("") + "</select>"; }
   function renderAuth() {
     var reg = authMode === "register", forgot = authMode === "forgot", cc = guessCc();
-    var loginRow = '<div class="field"><span>Phone number or email</span><div class="row" style="gap:8px">' + ccSelect("cc", cc) + '<input class="input" name="login" autocomplete="username" placeholder="0712 345 678 or name@email.com" required style="flex:1;min-width:0"></div></div>';
+    var loginRow = '<div class="field"><span>' + esc(t(forgot ? "Phone number or email" : "Phone, email or username")) + '</span><div class="row" style="gap:8px">' + ccSelect("cc", cc) + '<input class="input" name="login" autocomplete="username" placeholder="' + esc(t(forgot ? "0712 345 678 or name@email.com" : "0712 345 678, name@email.com or username")) + '" required style="flex:1;min-width:0"></div></div>';
     var form = forgot ?
       '<h2 style="margin-bottom:6px">Reset password</h2><p class="muted small" style="margin-top:0">Type the email on your account and we will send you a link to choose a new password.</p>' + loginRow +
       '<div class="error" id="err"></div><div class="small" id="okMsg" style="color:var(--ok);margin-bottom:8px"></div><button class="btn gold block">Send reset link</button><p class="small" style="text-align:center"><a href="#" data-mode="login">Back to log in</a></p>'
@@ -273,7 +273,7 @@
       try {
         if (forgot) {
           try { await Store.resetPassword(f.login, f.cc); $("#okMsg").textContent = t("Done. Check your email for the reset link."); }
-          catch (x) { if (x.message !== "PHONE") throw x; err.textContent = t("Accounts made with a phone number can't get a reset email. Ask the Celebrate team on WhatsApp, or ask a committee member to add you to the event again with a new account."); }
+          catch (x) { if (x.message !== "PHONE") throw x; err.textContent = t("Accounts made with a phone number or username can't get a reset email. Ask the Celebrate team on WhatsApp, or ask a committee member to add you to the event again with a new account."); }
         } else if (reg) { f.currency = CUR_BY_CC[f.cc] || "$"; await Store.register(f); toast(t("Welcome to Celebrate, {n}!", { n: Store.user.name.split(" ")[0] })); go("#/home"); }
         else { await Store.login(f.login, f.password, f.cc); go("#/home"); }
       } catch (x) { err.textContent = t(x.message); }
@@ -444,7 +444,9 @@
     var tab = route.args[1] || "overview";
     var tabs = [["overview", "Overview"], ["contrib", "Contributions"], ["budget", "Budget"], ["tasks", "Progress"], ["team", "Committee"], ["guests", "Guests & RSVP"], ["invite", "Invitation"],
       ["programme", "Programme"], ["seating", "Seating"], ["vendors", "Suppliers"], ["gifts", "Gifts"], ["day", "Event day"], ["assistant", "Assistant"], ["reports", "Reminders & reports"]];
-    var body = '<div class="tabs">' + tabs.map(function (t) { return '<a href="#/event/' + ev.id + "/" + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '">' + t[1] + "</a>"; }).join("") + "</div>";
+    tabs.splice(5, 0, ["room", "Team room"]);
+    var unreadN = C.chatUnread ? C.chatUnread(ev) : 0;
+    var body = '<div class="tabs">' + tabs.map(function (t) { return '<a href="#/event/' + ev.id + "/" + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '">' + t[1] + (t[0] === "room" && unreadN && tab !== "room" ? '<span class="tab-n">' + unreadN + "</span>" : "") + "</a>"; }).join("") + "</div>";
     var view = Object.assign({ overview: overviewTab, invite: inviteTab, guests: guestsTab }, C.tabs)[tab] || overviewTab;
     var res = view(ev), ro = (tab === "guests" || tab === "invite") && !C.can(ev, "guests");
     mount(shell(ev.name, body + (ro ? '<div class="card small" style="background:#FBF5EA;margin-bottom:12px">' + esc(t("You can look at this page. Only the organiser, chair and secretary can change guests and the invitation.")) + "</div>" : "") + '<div id="tab">' + res.html + "</div>", { back: "#/events" }));
@@ -793,9 +795,11 @@
       '<label class="row" style="cursor:pointer;margin:6px 0 14px"><input type="checkbox" id="notif"' + (s.notify ? " checked" : "") + ' style="width:20px;height:20px;accent-color:var(--gold)"><div><b>Reminder alerts</b><div class="small muted">Countdown, unanswered guests, payments and tasks</div></div></label>' +
       '<div class="sep"></div><h3>Your data</h3><p class="small muted" style="margin-top:0">' + (Store.online ? "Your events are saved online and on this device, so they show on every phone and computer where you log in. You can also keep a backup file." : "Your events are saved on this device. Keep a backup file to move them to another phone or computer.") + "</p>" + '<div class="row wrap"><button class="btn sm" id="bk">' + ic("download") + 'Backup</button><button class="btn sm" id="rs">' + ic("upload") + "Restore</button></div></div></div>" +
       (u.role === "provider" ? '<a class="card" href="#/business" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin-top:14px">' + ic("store", ' style="width:26px"') + '<div style="flex:1"><b>My business profile</b><div class="small muted">Services, prices and portfolio</div></div></a>' : "") +
+      (C.lookCard ? C.lookCard() : "") +
       '<form class="card" id="pwF" style="margin-top:14px;max-width:520px"><h3>Change password</h3>' + field("Current password", "old", "", 'type="password" autocomplete="current-password" required') + field("New password", "nw", "", 'type="password" autocomplete="new-password" required') + '<div class="error" id="pwErr"></div><button class="btn">Change password</button></form>' +
       '<div class="row wrap" style="margin-top:16px"><a class="btn" href="#/help">' + ic("help") + 'Help and support</a><button class="btn" id="lo">' + ic("out") + 'Log out</button><button class="btn danger ghost" id="delAcc">Delete my account</button></div>';
     mount(shell("Profile", html));
+    if (C.lookMount) C.lookMount();
     $("#pf").onsubmit = function (e) { e.preventDefault(); var f = formData(this); if (!f.name.trim()) return; Store.updateUser({ name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim() }); toast("Saved"); render(); };
     $("#langSel").onchange = function () { I18N.set(this.value); Store.updateUser({ lang: this.value }); render(); };
     $("#pwF").onsubmit = async function (e) { e.preventDefault(); var f = formData(this); try { await Store.changePassword(f.old, f.nw); this.reset(); toast("Password changed"); } catch (x) { $("#pwErr").textContent = t(x.message); } };

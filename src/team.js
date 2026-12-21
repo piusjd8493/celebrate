@@ -39,8 +39,10 @@
       '<div><div class="card"><h3>Invite to the app</h3><p class="small muted" style="margin-top:0">Committee members install Celebrate, then join with this code. Their role is set here.</p>' +
       '<div style="text-align:center;padding:12px;border-radius:14px;background:var(--beige);font-family:var(--serif);font-size:32px;letter-spacing:6px;font-weight:700" data-noi18n>' + E(ev.joinCode || "—") + "</div>" +
       '<div class="stack" style="margin-top:12px"><button class="btn gold block" id="shareJ">' + C.ic("wa") + 'Send the invite on WhatsApp</button><button class="btn block" id="copyJ">Copy invite link</button>' + (canAll ? '<button class="btn block ghost" id="newJ">Make a new code</button>' : "") + "</div></div>" +
+      (canTeam ? '<div class="card"><h3>' + E(t("Team logins")) + '</h3><p class="small muted" style="margin-top:0">' + E(t("Make a username and password for a member. They log in with it on any phone or computer and see this celebration, the team chat and the calls.")) + '</p><button class="btn gold block" id="mkLogin">' + C.ic("plus") + E(t("Create a login for a member")) + "</button></div>" : "") +
       '<div class="card"><h3>Message the committee</h3><textarea class="input" id="gmsg" rows="3" placeholder="e.g. Meeting on Saturday at 4 PM"></textarea><div class="grid g2" style="gap:8px;margin-top:8px"><button class="btn" id="gWa">' + C.ic("wa") + 'WhatsApp group</button><button class="btn" id="gEach">' + C.ic("users") + "One by one</button></div></div></div></div>";
     return { html: html, mount: function () {
+      var ml = $("#mkLogin"); if (ml) ml.onclick = function () { if (list.length >= lim) return C.upgradeSheet("Committee limit reached", t("Your {p} plan allows {n} committee members.", { p: t(C.planFor(ev).name), n: lim })); loginSheet(ev); };
       var a = $("#addM"); if (a) a.onclick = function () { if (list.length >= lim) return C.upgradeSheet("Committee limit reached", t("Your {p} plan allows {n} committee members.", { p: t(C.planFor(ev).name), n: lim })); memberSheet(ev); };
       $$("[data-p]").forEach(function (r) { r.onclick = function () { personSheet(ev, r.dataset.p); }; });
       var msg = function () { return t("Join the {e} committee on Celebrate. Install the app, then use code {c}: {l}", { e: ev.name, c: ev.joinCode, l: joinLink(ev) }); };
@@ -51,6 +53,41 @@
       $("#gEach").onclick = function () { var v = $("#gmsg").value.trim(); if (!v) return C.toast("Write the message first."); C.sendQueue(ev, list.filter(function (p) { return p.phone && (!Store.user || p.uid !== Store.user.id); }).map(function (p) { return { name: p.name, phone: p.phone, text: v, kind: "group" }; })); };
     } };
   };
+  /* a username and password for a committee member, already inside this celebration */
+  function suggestUser(name) { var p = String(name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, "").trim().split(/\s+/); var u = (p[0] || "member") + (p[1] ? "." + p[1] : ""); if (!/^[a-z]/.test(u)) u = "m" + u; return (u + String(Math.floor(Math.random() * 90 + 10))).slice(0, 24); }
+  function suggestPass() { var a = "abcdefghjkmnpqrstuvwxyz23456789", s = ""; for (var i = 0; i < 8; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
+  function loginSheet(ev) {
+    var E = C.esc;
+    C.sheet("<h2>" + E(t("Create a login for a member")) + '</h2><form id="lf">' + C.field("Full name", "name", "", 'required autocomplete="off"') +
+      '<div class="grid g2" style="gap:0 12px">' + C.field("Username", "username", "", 'required autocomplete="off" autocapitalize="none" spellcheck="false"') + C.field("Password", "password", suggestPass(), 'required autocomplete="new-password" minlength="6"') + "</div>" +
+      '<div class="grid g2" style="gap:0 12px">' + C.field("Phone (WhatsApp)", "phone", "", 'type="tel" inputmode="tel" placeholder="0712 345 678"') +
+      '<label class="field"><span>Role</span><select class="input" name="role">' + ROLES.filter(function (r) { return r[0] !== "owner"; }).map(function (r) { return '<option value="' + r[0] + '"' + (r[0] === "member" ? " selected" : "") + ">" + r[1] + "</option>"; }).join("") + "</select></label></div>" +
+      '<p class="tiny muted">' + E(t("A username has 3 to 24 letters or numbers, starts with a letter, and has no spaces.")) + '</p><div class="error" id="err"></div><div class="actions"><button type="button" class="btn" data-close>Cancel</button><button class="btn gold">' + E(t("Create login")) + "</button></div></form>",
+      function (s) {
+        var f0 = $("#lf", s), touched = false;
+        f0.username.oninput = function () { touched = true; };
+        f0.name.oninput = function () { if (!touched) f0.username.value = suggestUser(f0.name.value); };
+        f0.onsubmit = async function (e) {
+          e.preventDefault(); var f = C.formData(this), btn = this.querySelector("button.gold"), err = $("#err", s); err.textContent = ""; btn.disabled = true;
+          try {
+            var r = await Store.createTeamLogin(ev, f);
+            Store.log(ev.id, "team", "Added committee member " + f.name.trim() + " (" + roleName(f.role) + ")");
+            doneSheet(ev, { name: f.name.trim(), username: r.username, password: f.password, phone: f.phone.trim() });
+          } catch (x) { err.textContent = t(x.message); btn.disabled = false; }
+        };
+      });
+  }
+  function doneSheet(ev, u) {
+    var E = C.esc, L = C.msgLang ? C.msgLang(ev) : I18N.lang;
+    var text = "🎉 " + I18N.tl(L, "You are on the committee for {e} in the Celebrate app.", { e: ev.name }) + "\n\n" + I18N.tl(L, "Download Celebrate:") + " " + (window.CELEBRATE_SITE || "") + "\n" + I18N.tl(L, "Username") + ": " + u.username + "\n" + I18N.tl(L, "Password") + ": " + u.password + "\n\n" + I18N.tl(L, "Log in, open the celebration and tap Team room to chat and join calls.");
+    C.sheet("<h2>✅ " + E(t("Login ready")) + '</h2><p class="muted">' + E(t("Give these details to {n}. They can change the password later in Profile.", { n: u.name })) + '</p><div class="cred" data-noi18n><div><span>' + E(t("Username")) + "</span><b>" + E(u.username) + "</b></div><div><span>" + E(t("Password")) + "</span><b>" + E(u.password) + "</b></div></div>" +
+      '<div class="stack" style="margin-top:12px">' + (u.phone ? '<button class="btn gold block" id="ldWa">' + C.ic("wa") + E(t("Send on WhatsApp")) + "</button>" : '<button class="btn gold block" id="ldWa">' + C.ic("wa") + E(t("Share")) + "</button>") + '<button class="btn block" id="ldCopy">' + E(t("Copy")) + '</button><button class="btn block ghost" data-close>' + E(t("Done")) + "</button></div>",
+      function (s) {
+        $("#ldWa", s).onclick = function () { C.openUrl(C.waLink(u.phone ? C.phoneDigits(u.phone) : "", text)); };
+        $("#ldCopy", s).onclick = function () { try { navigator.clipboard.writeText(text); C.toast("Copied"); } catch (e) { C.toast(text); } };
+      });
+    C.render();
+  }
   function memberSheet(ev, c) {
     c = c || { role: "member" };
     C.sheet("<h2>" + (c.id ? "Edit member" : "Add committee member") + '</h2><form id="mf">' + C.field("Full name", "name", c.name, "required") + C.field("Phone (WhatsApp)", "phone", c.phone, 'type="tel" inputmode="tel" placeholder="0712 345 678"') +
