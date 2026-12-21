@@ -65,8 +65,8 @@
   function num(v) { var n = parseFloat(String(v || "").replace(/[^\d.]/g, "")); return isNaN(n) ? 0 : n; }
   function daysLeft(ev) { var t = Store.eventTime(ev), now = new Date(); var a = new Date(now.getFullYear(), now.getMonth(), now.getDate()), b = new Date(t); b = new Date(b.getFullYear(), b.getMonth(), b.getDate()); return Math.round((b - a) / 864e5); }
   function loc() { var l = I18N.lang; return l === "en" ? "en-GB" : l === "ar" ? "ar-u-nu-latn" : l; }
-  function niceDate(d) { if (!d) return "No date yet"; return new Date(d + "T12:00").toLocaleDateString(loc(), { weekday: "short", day: "numeric", month: "short", year: "numeric" }); }
-  function niceTime(t) { return t ? Invite.fmtTime(t, I18N.lang === "sw" ? "sw" : "en") : ""; }
+  function niceDate(d) { if (!d) return I18N.t("No date yet"); return new Date(d + "T12:00").toLocaleDateString(loc(), { weekday: "short", day: "numeric", month: "short", year: "numeric" }); }
+  function niceTime(t) { return t ? Invite.fmtTime(t, I18N.lang) : ""; }
   function initials(n) { return String(n || "?").trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase(); }
   function greet() { var h = new Date().getHours(); return I18N.t(h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"); }
   function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
@@ -122,7 +122,7 @@
     }
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-    toast("Saved: " + name);
+    toast(I18N.t("Saved: {f}", { f: name }));
   }
   async function shareFile(blob, name, text) {
     if (Cap && Cap.Share) return saveFile(blob, name, text);
@@ -157,17 +157,17 @@
   }
   function rsvpUrl(ev, guest) {
     var u = Store.user, inv = ev.invite || {};
-    var p = { n: ev.name, t: ev.type, x: inv.names || ev.host, d: ev.date, tm: ev.time, l: ev.location, p: u.phone || "", h: u.name, e: Store.online ? ev.id : "" };
+    var p = { n: ev.name, t: ev.type, lg: Invite.langOf(inv), x: inv.names || ev.host, d: ev.date, tm: ev.time, l: ev.location, p: u.phone || "", h: u.name, e: Store.online ? ev.id : "" };
     if (guest) { p.g = guest.name; p.i = guest.id.slice(-6); p.c = 1 + (+guest.plusOnes || 0); }
     return siteBase() + "#rsvp/" + b64url(JSON.stringify(p));
   }
   function inviteText(ev, guest) {
-    var inv = ev.invite || {}, sw = inv.lang === "sw";
-    var hi = guest ? (sw ? "Habari " : "Dear ") + guest.name.split(" ")[0] + ",\n\n" : "";
-    var lines = [hi + (inv.title || Invite.TITLES[ev.type] || "You are invited to") + " *" + (inv.names || ev.host || ev.name) + "*",
-      "", "📅 " + Invite.fmtDate(ev.date, sw ? "sw" : "en") + (ev.time ? "\n⏰ " + Invite.fmtTime(ev.time, sw ? "sw" : "en") : ""), ev.location ? "📍 " + ev.location : ""];
+    var inv = Invite.resolve(ev, ev.invite || {}), L = inv.lang;
+    var hi = guest ? I18N.tl(L, "Dear {n},", { n: guest.name.split(" ")[0] }) + "\n\n" : "";
+    var lines = [hi + inv.title + " *" + (inv.names || ev.host || ev.name) + "*",
+      "", "📅 " + Invite.fmtDate(ev.date, L) + (ev.time ? "\n⏰ " + Invite.fmtTime(ev.time, L) : ""), ev.location ? "📍 " + ev.location : ""];
     if (inv.message) lines.push("", inv.message);
-    lines.push("", (sw ? "Tafadhali thibitisha kuhudhuria hapa: " : "Please confirm if you can come: ") + rsvpUrl(ev, guest));
+    lines.push("", I18N.tl(L, "Please confirm if you can come: {u}", { u: rsvpUrl(ev, guest) }));
     return lines.filter(function (l, i, a) { return !(l === "" && a[i - 1] === ""); }).join("\n");
   }
 
@@ -211,6 +211,7 @@
   function render() {
     route = parse();
     if (route.name === "rsvp") return renderRsvp(route.args[0]);
+    if (Store.prefs.lang && I18N.lang !== Store.prefs.lang) I18N.use(Store.prefs.lang); // back from a guest page shown in the invitation's language
     if (route.name === "join" && route.args[0]) { try { sessionStorage.setItem("celebrate.join", route.args[0]); } catch (e) {} }
     if (!Store.user) return renderAuth();
     var pj = null; try { pj = sessionStorage.getItem("celebrate.join"); } catch (e) {}
@@ -226,12 +227,14 @@
      AUTH
      ===================================================================== */
   var authMode = "login";
-  var CCS = [["255", "Tanzania +255"], ["254", "Kenya +254"], ["256", "Uganda +256"], ["250", "Rwanda +250"], ["257", "Burundi +257"], ["243", "DR Congo +243"], ["260", "Zambia +260"], ["265", "Malawi +265"], ["258", "Mozambique +258"],
-    ["27", "South Africa +27"], ["234", "Nigeria +234"], ["233", "Ghana +233"], ["251", "Ethiopia +251"], ["20", "Egypt +20"], ["212", "Morocco +212"], ["971", "UAE +971"], ["966", "Saudi Arabia +966"], ["91", "India +91"],
-    ["44", "UK +44"], ["1", "USA / Canada +1"], ["33", "France +33"], ["49", "Germany +49"], ["34", "Spain +34"], ["351", "Portugal +351"], ["55", "Brazil +55"], ["52", "Mexico +52"], ["61", "Australia +61"]];
+  /* calling codes; the country names come from the browser in the app language */
+  var CCS = [["255", "TZ"], ["254", "KE"], ["256", "UG"], ["250", "RW"], ["257", "BI"], ["243", "CD"], ["260", "ZM"], ["265", "MW"], ["258", "MZ"],
+    ["27", "ZA"], ["234", "NG"], ["233", "GH"], ["251", "ET"], ["20", "EG"], ["212", "MA"], ["971", "AE"], ["966", "SA"], ["91", "IN"],
+    ["44", "GB"], ["1", "US/CA"], ["33", "FR"], ["49", "DE"], ["34", "ES"], ["351", "PT"], ["55", "BR"], ["52", "MX"], ["61", "AU"]];
+  function ccName(c) { return c[1].split("/").map(I18N.country).join(" / "); }
   var CUR_BY_CC = { "255": "TSh", "254": "KSh", "256": "USh", "250": "RWF", "27": "R", "234": "₦", "233": "GH₵", "44": "£", "1": "$", "33": "€", "49": "€", "34": "€", "351": "€", "971": "AED", "966": "SAR", "91": "₹", "55": "R$", "52": "MX$", "61": "A$", "243": "FC", "260": "ZK", "265": "MK", "258": "MT", "257": "FBu", "251": "Br", "20": "E£", "212": "MAD" };
   function guessCc() { var p = Store.prefs.cc; if (p) return p; var l = (navigator.language || "").toUpperCase(); var m = { "TZ": "255", "KE": "254", "UG": "256", "RW": "250", "ZA": "27", "NG": "234", "GB": "44", "FR": "33", "ES": "34", "PT": "351", "BR": "55", "IN": "91" }; var c = l.split("-")[1]; return m[c] || "255"; }
-  function ccSelect(name, val) { return '<select class="input" name="' + name + '" aria-label="Country code" style="flex:0 0 118px;width:118px">' + CCS.map(function (c) { return '<option value="' + c[0] + '"' + (val === c[0] ? " selected" : "") + ">+" + c[0] + " " + c[1].replace(/ \+\d+$/, "") + "</option>"; }).join("") + "</select>"; }
+  function ccSelect(name, val) { return '<select class="input" name="' + name + '" aria-label="Country code" style="flex:0 0 118px;width:118px">' + CCS.map(function (c) { return '<option value="' + c[0] + '"' + (val === c[0] ? " selected" : "") + ">+" + c[0] + " " + esc(ccName(c)) + "</option>"; }).join("") + "</select>"; }
   function langSelect(id) { return '<select class="input" id="' + id + '" aria-label="Language" data-noi18n style="width:auto;padding:6px 10px;font-size:14px">' + I18N.LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (I18N.lang === l[0] ? " selected" : "") + ">" + l[1] + "</option>"; }).join("") + "</select>"; }
   function renderAuth() {
     var reg = authMode === "register", forgot = authMode === "forgot", cc = guessCc();
@@ -248,9 +251,9 @@
       (!reg ? '<p class="small" style="text-align:center"><a href="#" data-mode="forgot">Forgot password?</a></p>' : '<p class="tiny muted" style="text-align:center">Start free. Upgrade any time for more designs and guests.</p>') +
       (Store.online ? "" : '<p class="tiny muted" style="text-align:center">Preview mode: accounts and events stay on this device.</p>');
     mount('<div class="auth"><div class="art"><a class="brand"><img src="logo.svg" alt="" style="width:54px;height:54px"><div>Celebrate<small>Events &amp; Memories</small></div></a>' +
-      "<h1>Plan every <em>celebration</em><br>in one beautiful place</h1>" +
+      "<h1>" + esc(I18N.t("Plan every celebration in one beautiful place")) + "</h1>" +
       '<p class="muted" style="font-size:17px;max-width:460px">Engagements, weddings, birthdays, graduations, baby showers and anniversaries: from the first plan to the last thank-you.</p>' +
-      "<ul><li>Collect contributions (michango) with pledges, receipts and reminders</li><li>Your committee works together: chair, secretary, treasurer and members</li><li>Budget, tasks and a readiness score that show where you stand</li><li>Invitations with QR code and RSVP, sent by WhatsApp and SMS</li></ul>" +
+      "<ul><li>Collect contributions with pledges, receipts and reminders</li><li>Your committee works together: chair, secretary, treasurer and members</li><li>Budget, tasks and a readiness score that show where you stand</li><li>Invitations with QR code and RSVP, sent by WhatsApp and SMS</li></ul>" +
       '<p class="small muted" style="margin-top:26px">Works on your phone, your computer and the web.</p></div>' +
       '<div class="form-side"><div style="display:flex;justify-content:flex-end;margin-bottom:8px">' + langSelect("authLang") + '</div><form class="box" id="authForm" novalidate><div class="mob-hero"><img src="logo.svg" alt=""><h1>Celebrate</h1><p>Events &amp; Memories</p></div>' + form + "</form></div></div>");
     $("#authLang").onchange = function () { I18N.set(this.value); renderAuth(); };
@@ -321,11 +324,11 @@
       html += '<a href="#/event/' + next.id + '" style="text-decoration:none;display:block"><div class="hero-ev"' + coverStyle(next) + '><div class="row between"><span class="badge gold">' + typeOf(next.type).icon + " <span>Next celebration</span></span><span class='small'>" + niceDate(next.date) + "</span></div>" +
         '<h2 style="margin-top:12px">' + esc(next.name) + '</h2><div class="small" style="opacity:.9">' + esc(next.location || "") + "</div>" + countdownHtml(next) + "</div></a>";
       html += '<div class="grid g4" style="margin-top:14px"><div class="stat gold"><b>' + evs.length + '</b><span>Upcoming events</span></div><div class="stat"><b>' + tot.g + '</b><span>Guests invited</span></div><div class="stat"><b>' + tot.y + '</b><span>Confirmed</span></div><div class="stat"><b>' + C.readiness(next).score + '%</b><span>Ready</span></div></div>';
-      if (st.contributors) html += '<a class="card" href="#/event/' + next.id + '/contrib" style="display:block;text-decoration:none;color:inherit;margin-top:14px"><div class="card-head"><h3>Michango (contributions)</h3><b style="color:var(--gold-dark)">' + st.collectPct + '%</b></div><div class="bar"><i style="width:' + st.collectPct + '%"></i></div>' +
+      if (st.contributors) html += '<a class="card" href="#/event/' + next.id + '/contrib" style="display:block;text-decoration:none;color:inherit;margin-top:14px"><div class="card-head"><h3>Contributions</h3><b style="color:var(--gold-dark)">' + st.collectPct + '%</b></div><div class="bar"><i style="width:' + st.collectPct + '%"></i></div>' +
         '<div class="grid g3 small" style="gap:6px;margin-top:8px"><div><span class="muted">Pledged</span><br><b>' + money(st.pledged) + '</b></div><div><span class="muted">Collected</span><br><b style="color:var(--ok)">' + money(st.collected) + '</b></div><div><span class="muted">Balance</span><br><b style="color:var(--warn)">' + money(st.unpaidPledges) + "</b></div></div></a>";
-      else if (C.can(next, "money")) html += '<a class="card" href="#/event/' + next.id + '/contrib" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin-top:14px;background:#FBF5EA"><span style="font-size:28px">🤝</span><div style="flex:1"><b>Collect contributions (michango)</b><div class="small muted">Add the people who promised to contribute. Celebrate tracks pledges, payments and reminders.</div></div></a>';
+      else if (C.can(next, "money")) html += '<a class="card" href="#/event/' + next.id + '/contrib" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin-top:14px;background:#FBF5EA"><span style="font-size:28px">🤝</span><div style="flex:1"><b>Collect contributions</b><div class="small muted">Add the people who promised to contribute. Celebrate tracks pledges, payments and reminders.</div></div></a>';
       var tasks = Store.list("tasks", next.id).filter(function (t) { return t.status !== "done" && !t.done; }).slice(0, 3);
-      html += '<div class="grid md-g2" style="margin-top:14px"><div class="card"><div class="card-head"><h3>Planning progress</h3><b style="color:var(--gold-dark)">' + st.progress + '%</b></div><div class="bar"><i style="width:' + st.progress + '%"></i></div><p class="small muted">' + st.done + " of " + st.tasks + " tasks done for " + esc(next.name) + "</p>" +
+      html += '<div class="grid md-g2" style="margin-top:14px"><div class="card"><div class="card-head"><h3>Planning progress</h3><b style="color:var(--gold-dark)">' + st.progress + '%</b></div><div class="bar"><i style="width:' + st.progress + '%"></i></div><p class="small muted">' + esc(I18N.t("{a} of {b} tasks done for {e}", { a: st.done, b: st.tasks, e: next.name })) + "</p>" +
         tasks.map(function (t) { return '<div class="list-item" style="padding:8px 0"><span class="check" data-task="' + t.id + '"></span><div class="grow small">' + esc(t.title) + "</div></div>"; }).join("") +
         '<a class="btn sm" href="#/event/' + next.id + '/tasks" style="margin-top:8px">See progress</a></div>' +
         '<div class="card"><div class="card-head"><h3>Budget overview</h3><a class="small" href="#/event/' + next.id + '/budget">Open</a></div>' + budgetMini(st) + "</div></div>";
@@ -429,7 +432,7 @@
   function renderEvent() {
     var ev = Store.event(route.args[0]); if (!ev) return go("#/events");
     var tab = route.args[1] || "overview";
-    var tabs = [["overview", "Overview"], ["contrib", "Michango"], ["budget", "Budget"], ["tasks", "Progress"], ["team", "Committee"], ["guests", "Guests & RSVP"], ["invite", "Invitation"], ["reports", "Reminders & reports"]];
+    var tabs = [["overview", "Overview"], ["contrib", "Contributions"], ["budget", "Budget"], ["tasks", "Progress"], ["team", "Committee"], ["guests", "Guests & RSVP"], ["invite", "Invitation"], ["reports", "Reminders & reports"]];
     var body = '<div class="tabs">' + tabs.map(function (t) { return '<a href="#/event/' + ev.id + "/" + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '">' + t[1] + "</a>"; }).join("") + "</div>";
     var view = Object.assign({ overview: overviewTab, invite: inviteTab, guests: guestsTab }, C.tabs)[tab] || overviewTab;
     var res = view(ev), ro = (tab === "guests" || tab === "invite") && !C.can(ev, "guests");
@@ -465,7 +468,7 @@
 
   /* ----- invitation designer ----- */
   function inviteTab(ev) {
-    var inv = Object.assign(Invite.defaults(ev), ev.invite || {}), plan = planFor(ev);
+    var inv = Invite.resolve(ev, Object.assign(Invite.defaults(ev), ev.invite || {})), plan = planFor(ev);
     var html = '<div class="designer"><div class="preview"><canvas id="invCanvas"></canvas>' +
       '<div class="grid g2" style="margin-top:12px;gap:8px"><button class="btn gold" id="dlPng">' + ic("download") + "Image</button><button class=\"btn\" id=\"dlPdf\">" + ic("download") + "PDF</button>" +
       '<button class="btn" id="shWa">' + ic("wa") + "WhatsApp</button><button class=\"btn\" id=\"shSms\">" + ic("sms") + "SMS</button></div>" +
@@ -475,11 +478,11 @@
       '<h3>1. Choose a design</h3><div class="tpl-grid">' + Invite.TEMPLATES.map(function (t) { var locked = t.premium && !plan.premiumTemplates; return '<button class="tpl' + (inv.template === t.id ? " on" : "") + '" data-tpl="' + t.id + '"' + (locked ? ' data-locked="1"' : "") + '><canvas data-thumb="' + t.id + '"></canvas>' + (t.premium ? '<span class="lock badge gold">' + (locked ? "🔒 " : "") + "Premium</span>" : "") + "<small>" + t.name + "</small></button>"; }).join("") + "</div>" +
       '<div class="sep"></div><h3>2. Photo</h3><div class="photo-drop" id="photoBtn">' + (inv.photo ? '<img src="' + inv.photo + '" alt="">' : '<span style="font-size:30px">📷</span>') + '<div style="flex:1"><b>' + (inv.photo ? "Change photo" : "Add your photo") + '</b><div class="small muted">The couple, the celebrant or a favourite picture</div></div>' + (inv.photo ? '<button class="btn sm" id="rmPhoto" type="button">Remove</button>' : "") + "</div>" +
       '<div class="sep"></div><h3>3. Words</h3>' +
-      '<div class="field"><span>Language</span><div class="chips"><button type="button" class="chip' + (inv.lang !== "sw" ? " on" : "") + '" data-lang="en">English</button><button type="button" class="chip' + (inv.lang === "sw" ? " on" : "") + '" data-lang="sw">Kiswahili</button></div></div>' +
+      '<div class="field"><span>Language of the invitation</span><div class="chips" data-noi18n>' + I18N.LANGS.map(function (l) { return '<button type="button" class="chip' + (inv.lang === l[0] ? " on" : "") + '" data-lang="' + l[0] + '">' + l[1] + "</button>"; }).join("") + "</div></div>" +
       '<label class="field"><span>Top line</span><input class="input" name="title" value="' + esc(inv.title) + '"></label>' +
       '<label class="field"><span>Names of the couple or celebrant</span><input class="input" name="names" value="' + esc(inv.names) + '" placeholder="Asha & John"></label>' +
-      '<label class="field"><span>Personal message</span><textarea class="input" name="message" rows="2">' + esc(inv.message) + '</textarea></label><div class="scroll-x" style="margin:-4px 0 12px">' + Invite.MESSAGES.map(function (m, i) { return '<button type="button" class="chip" data-msg="' + i + '">' + esc(m.length > 34 ? m.slice(0, 32) + "…" : m) + "</button>"; }).join("") + "</div>" +
-      '<label class="field"><span>Bible verse or quote (optional)</span><textarea class="input" name="verse" rows="2">' + esc(inv.verse) + '</textarea></label><div class="scroll-x" style="margin:-4px 0 12px">' + Invite.VERSES.map(function (v, i) { return '<button type="button" class="chip" data-verse="' + i + '">' + esc(v.split("–").pop().trim()) + "</button>"; }).join("") + "</div>" +
+      '<label class="field"><span>Personal message</span><textarea class="input" name="message" rows="2">' + esc(inv.message) + '</textarea></label><div class="scroll-x" style="margin:-4px 0 12px">' + Invite.MESSAGES[inv.lang].map(function (m, i) { return '<button type="button" class="chip" data-noi18n data-msg="' + i + '">' + esc(m.length > 34 ? m.slice(0, 32) + "…" : m) + "</button>"; }).join("") + "</div>" +
+      '<label class="field"><span>Bible verse or quote (optional)</span><textarea class="input" name="verse" rows="2">' + esc(inv.verse) + '</textarea></label><div class="scroll-x" style="margin:-4px 0 12px">' + Invite.VERSES[inv.lang].map(function (v, i) { return '<button type="button" class="chip" data-noi18n data-verse="' + i + '">' + esc(v.split("–").pop().trim()) + "</button>"; }).join("") + "</div>" +
       '<label class="field"><span>Reply by (optional)</span><input class="input" name="rsvpBy" value="' + esc(inv.rsvpBy) + '" placeholder="e.g. 1 February"></label>' +
       '<p class="small muted" style="margin-top:-4px">Date, time and place come from the event. <a href="#/edit/' + ev.id + '">Change them</a>.</p>' +
       '<div class="sep"></div><h3>4. Font for the names</h3><div class="chips">' + Invite.FONTS.map(function (f) { return '<button type="button" class="font-opt' + (inv.font === f.id ? " on" : "") + '" data-font="' + f.id + '" style="font-family:' + f.css.replace(/"/g, "'") + ";font-weight:" + f.w + '">' + (f.id === "cinzel" ? "Asha" : "Asha &amp; John") + "</button>"; }).join("") + "</div>" +
@@ -506,15 +509,12 @@
       $$("#invForm [name]").forEach(function (el) { el.addEventListener("input", function () { inv[el.name] = el.type === "checkbox" ? el.checked : el.value; redraw(); }); });
       $$("[data-lang]").forEach(function (b) {
         b.onclick = function () {
-          var was = inv.lang || "en"; inv.lang = b.dataset.lang;
-          $$("[data-lang]").forEach(function (x) { x.classList.toggle("on", x === b); });
-          var oldT = (was === "sw" ? Invite.TITLES_SW : Invite.TITLES)[ev.type] || "";
-          if (!inv.title || inv.title === oldT) { inv.title = (inv.lang === "sw" ? Invite.TITLES_SW : Invite.TITLES)[ev.type] || inv.title; $("[name=title]").value = inv.title; }
-          redraw();
+          inv.lang = b.dataset.lang; inv.langSet = true;
+          Object.assign(inv, Invite.resolve(ev, inv)); persist(); render();
         };
       });
-      $$("[data-msg]").forEach(function (b) { b.onclick = function () { inv.message = Invite.MESSAGES[b.dataset.msg]; $("[name=message]").value = inv.message; redraw(); }; });
-      $$("[data-verse]").forEach(function (b) { b.onclick = function () { inv.verse = Invite.VERSES[b.dataset.verse]; $("[name=verse]").value = inv.verse; redraw(); }; });
+      $$("[data-msg]").forEach(function (b) { b.onclick = function () { inv.message = Invite.MESSAGES[inv.lang][b.dataset.msg]; $("[name=message]").value = inv.message; redraw(); }; });
+      $$("[data-verse]").forEach(function (b) { b.onclick = function () { inv.verse = Invite.VERSES[inv.lang][b.dataset.verse]; $("[name=verse]").value = inv.verse; redraw(); }; });
       $$("[data-font]").forEach(function (b) { b.onclick = function () { $$("[data-font]").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); inv.font = b.dataset.font; redraw(); }; });
       $$("[data-color]").forEach(function (b) { b.onclick = function () { $$(".sw").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); inv.color = b.dataset.color; redraw(); }; });
       $("#ownColor").oninput = function () { $$(".sw").forEach(function (x) { x.classList.remove("on"); }); inv.color = this.value; redraw(); };
@@ -529,8 +529,8 @@
   }
   function sendSheet(ev, via) {
     var guests = Store.list("guests", ev.id);
-    sheet("<h2>Send by " + (via === "wa" ? "WhatsApp" : "SMS") + '</h2><p class="muted small">Each guest gets their own RSVP link, so you can see who replied.</p>' +
-      '<div class="stack"><button class="btn gold block" id="toGuests"' + (guests.length ? "" : " disabled") + ">" + ic("users") + "Send to my guests one by one (" + guests.length + ")</button>" +
+    sheet("<h2>" + (via === "wa" ? "Send by WhatsApp" : "Send by SMS") + '</h2><p class="muted small">Each guest gets their own RSVP link, so you can see who replied.</p>' +
+      '<div class="stack"><button class="btn gold block" id="toGuests"' + (guests.length ? "" : " disabled") + ">" + ic("users") + esc(I18N.t("Send to my guests one by one ({n})", { n: guests.length })) + "</button>" +
       '<button class="btn block" id="toAny">' + ic(via === "wa" ? "wa" : "sms") + (via === "wa" ? "Choose a chat or group in WhatsApp" : "Write an SMS") + "</button>" +
       (via === "wa" ? '<button class="btn block ghost" id="withPic">' + ic("share") + "Send the picture too</button>" : "") + "</div>" +
       (guests.length ? "" : '<p class="small muted">Add guests in <a href="#/event/' + ev.id + '/guests">Guests &amp; RSVP</a> to send personal links.</p>') + '<div class="actions"><button class="btn" data-close>Close</button></div>',
@@ -548,7 +548,7 @@
       var g = q[i];
       if (!g) { closeSheet(); toast("All invitations sent 🎉"); render(); return; }
       sheet('<h2>Send invitations</h2><p class="muted small">' + (i + 1) + " of " + q.length + '</p><div class="list-item"><div class="avatar">' + initials(g.name) + '</div><div class="grow"><b>' + esc(g.name) + '</b><div class="small muted">' + esc(g.phone || "No phone number") + "</div></div>" + deliveryBadge(g) + "</div>" +
-        '<div class="actions"><button class="btn" id="skip">Skip</button><button class="btn gold" id="send">' + ic(via === "wa" ? "wa" : "sms") + "Send to " + esc(g.name.split(" ")[0]) + "</button></div>",
+        '<div class="actions"><button class="btn" id="skip">Skip</button><button class="btn gold" id="send">' + ic(via === "wa" ? "wa" : "sms") + esc(I18N.t("Send to {n}", { n: g.name.split(" ")[0] })) + "</button></div>",
         function (s) {
           $("#skip", s).onclick = function () { i++; step(); };
           $("#send", s).onclick = function () {
@@ -570,15 +570,15 @@
       return (gFilter.cat === "all" || g.category === gFilter.cat) && (gFilter.status === "all" || (g.rsvp || "pending") === gFilter.status) &&
         (!gFilter.q || (g.name + " " + (g.phone || "")).toLowerCase().indexOf(gFilter.q.toLowerCase()) >= 0);
     }).sort(function (a, b) { return a.name.localeCompare(b.name); });
-    var html = '<div class="grid g4"><div class="stat gold"><b>' + st.guests + '</b><span>Invited (' + st.people + ' people)</span></div><div class="stat"><b style="color:var(--ok)">' + st.yesPeople + '</b><span>People attending</span></div><div class="stat"><b>' + st.pending + '</b><span>Waiting reply</span></div><div class="stat"><b>' + st.notSent + '</b><span>Not sent yet</span></div></div>' +
+    var html = '<div class="grid g4"><div class="stat gold"><b>' + st.guests + '</b><span>' + esc(I18N.t("Invited ({n} people)", { n: st.people })) + '</span></div><div class="stat"><b style="color:var(--ok)">' + st.yesPeople + '</b><span>People attending</span></div><div class="stat"><b>' + st.pending + '</b><span>Waiting reply</span></div><div class="stat"><b>' + st.notSent + '</b><span>Not sent yet</span></div></div>' +
       '<div class="row wrap" style="margin:14px 0;gap:8px"><button class="btn gold" id="addG">' + ic("plus") + 'Add guest</button><button class="btn" id="impG">' + ic("upload") + 'Import</button><button class="btn" id="sendG"' + (all.length ? "" : " disabled") + ">" + ic("wa") + 'Send invitations</button><button class="btn" id="pasteG"' + (all.length ? "" : " disabled") + ">" + ic("check") + 'Record replies</button><button class="btn" id="repG"' + (all.length ? "" : " disabled") + ">" + ic("list") + "Report</button></div>" +
       '<div class="card"><input class="input" id="gq" placeholder="Search guests" value="' + esc(gFilter.q) + '" style="margin-bottom:10px">' +
       '<div class="scroll-x" style="margin-bottom:6px">' + [["all", "All"]].concat(CATS).map(function (c) { return '<button class="chip' + (gFilter.cat === c[0] ? " on" : "") + '" data-cat="' + c[0] + '">' + c[1] + "</button>"; }).join("") + "</div>" +
       '<div class="scroll-x">' + [["all", "Any reply"], ["pending", "Waiting"], ["yes", "Attending"], ["maybe", "Maybe"], ["no", "Not attending"]].map(function (c) { return '<button class="chip' + (gFilter.status === c[0] ? " on" : "") + '" data-st="' + c[0] + '">' + c[1] + "</button>"; }).join("") + "</div>" +
       (list.length ? list.map(function (g) {
-        return '<div class="list-item" data-g="' + g.id + '" style="cursor:pointer"><div class="avatar">' + initials(g.name) + '</div><div class="grow"><b>' + esc(g.name) + (+g.plusOnes ? ' <span class="muted small">+' + g.plusOnes + "</span>" : "") + '</b><div class="tiny muted">' + esc((CATS.find(function (c) { return c[0] === g.category; }) || CATS[4])[1]) + (g.phone ? " · " + esc(g.phone) : "") + '</div></div><div style="text-align:right;display:flex;flex-direction:column;gap:4px;align-items:flex-end">' + rsvpBadge(g) + deliveryBadge(g) + "</div></div>";
+        return '<div class="list-item" data-g="' + g.id + '" style="cursor:pointer"><div class="avatar">' + initials(g.name) + '</div><div class="grow"><b>' + esc(g.name) + (+g.plusOnes ? ' <span class="muted small">+' + g.plusOnes + "</span>" : "") + '</b><div class="tiny muted">' + esc(I18N.t((CATS.find(function (c) { return c[0] === g.category; }) || CATS[4])[1])) + (g.phone ? " · " + esc(g.phone) : "") + '</div></div><div style="text-align:right;display:flex;flex-direction:column;gap:4px;align-items:flex-end">' + rsvpBadge(g) + deliveryBadge(g) + "</div></div>";
       }).join("") : '<div class="empty"><div class="art">👥</div>' + (all.length ? "No guests match." : "No guests yet. Add them one by one or import your contacts.") + "</div>") + "</div>" +
-      '<p class="tiny muted">Plan limit: ' + (planFor(ev).guests > 1e6 ? "unlimited" : planFor(ev).guests) + " guests per event.</p>";
+      '<p class="tiny muted">' + esc(planFor(ev).guests > 1e6 ? I18N.t("Plan limit: unlimited guests per event.") : I18N.t("Plan limit: {n} guests per event.", { n: planFor(ev).guests })) + "</p>";
     return { html: html, mount: function () {
       $("#gq").oninput = function () { gFilter.q = this.value; var p = this.selectionStart; render(); var n = $("#gq"); n.focus(); n.setSelectionRange(p, p); };
       $$("[data-cat]").forEach(function (b) { b.onclick = function () { gFilter.cat = b.dataset.cat; render(); }; });
@@ -674,7 +674,7 @@
     });
   }
   function repliesSheet(ev) {
-    sheet('<h2>Record replies</h2><p class="muted small">When guests reply from their RSVP link, their WhatsApp/SMS message has a code like <b>RSVP-ab12cd-Y2</b>. Paste one or many messages here and the guest list updates by itself.</p>' +
+    sheet('<h2>Record replies</h2><p class="muted small">' + esc(I18N.t("When guests reply from their RSVP link, their WhatsApp/SMS message has a code like {c}. Paste one or many messages here and the guest list updates by itself.", { c: "RSVP-ab12cd-Y2" })) + '</p>' +
       '<textarea class="input" id="rp" rows="6" placeholder="Paste the replies here"></textarea><div class="actions"><button class="btn" data-close>Cancel</button><button class="btn gold" id="rpGo">Update guests</button></div>',
       function (s) {
         $("#rpGo", s).onclick = function () {
@@ -698,7 +698,7 @@
     var byCat = CATS.map(function (c) { var r = rows.filter(function (x) { return x.group === c[1]; }); return [c[1], r.length, r.reduce(function (s, x) { return s + x.coming; }, 0)]; }).filter(function (x) { return x[1]; });
     sheet("<h2>Attendance report</h2>" +
       '<div class="grid g2" style="gap:8px"><div class="stat"><b>' + st.guests + '</b><span>Guests invited</span></div><div class="stat"><b>' + st.people + '</b><span>People invited (with +)</span></div><div class="stat"><b style="color:var(--ok)">' + st.yesPeople + '</b><span>People attending</span></div><div class="stat"><b>' + st.no + " / " + st.pending + "</b><span>Not attending / waiting</span></div></div>" +
-      '<h3 style="margin-top:14px">By group</h3>' + byCat.map(function (c) { return '<div class="list-item" style="padding:8px 0"><div class="grow">' + c[0] + '</div><span class="small muted">' + c[1] + " invited · </span><b>" + c[2] + " coming</b></div>"; }).join("") +
+      '<h3 style="margin-top:14px">By group</h3>' + byCat.map(function (c) { return '<div class="list-item" style="padding:8px 0"><div class="grow">' + c[0] + '</div><span class="small muted">' + esc(I18N.t("{n} invited", { n: c[1] })) + " · </span><b>" + esc(I18N.t("{n} coming", { n: c[2] })) + "</b></div>"; }).join("") +
       '<div class="actions"><button class="btn" id="csv">' + ic("download") + 'Download (Excel/CSV)</button><button class="btn gold" id="prt">' + ic("print") + "Print / PDF</button></div>",
       function (s) {
         $("#csv", s).onclick = function () {
@@ -712,7 +712,7 @@
   /* a printable page (reports, statements): print or save as PDF from the print window */
   function printHtml(title, body) {
     var html = '<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font-family:Montserrat,Arial,sans-serif;color:#3A3128;padding:24px;max-width:900px;margin:auto}h1,h2{font-family:Georgia,serif;margin:0 0 6px}h2{margin-top:22px;font-size:18px}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}th,td{border-bottom:1px solid #E6DAC5;padding:6px;text-align:left}th{background:#F4ECDF}.k{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.k div{background:#F4ECDF;border-radius:10px;padding:8px 12px}.k b{display:block;font-size:16px}.r{text-align:right}.muted{color:#9A8D7C;font-size:11px}</style></head><body>' + body +
-      '<p class="muted" style="margin-top:24px">' + esc(t("Made with Celebrate – Events & Memories")) + " · " + new Date().toLocaleString() + "</p><script>setTimeout(function(){print()},400)<\/script></body></html>";
+      '<p class="muted" style="margin-top:24px">' + esc(t("Made with Celebrate – Events & Memories")) + " · " + I18N.stamp(Date.now()) + "</p><script>setTimeout(function(){print()},400)<\/script></body></html>";
     var w = null; try { w = window.open("", "_blank"); } catch (e) {}
     if (w && w.document) { w.document.write(html); w.document.close(); } else saveFile(new Blob([html], { type: "text/html" }), title.replace(/[^\w\- ]+/g, "").replace(/\s+/g, "-") + ".html");
   }
@@ -737,7 +737,7 @@
     else if (kind === "invites") html += '<div class="tpl-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px">' + evs.map(function (e) { return '<a href="#/event/' + e.id + '/invite" style="text-decoration:none;color:inherit"><canvas class="mini-inv" data-ev="' + e.id + '" style="width:100%;border-radius:12px;box-shadow:var(--shadow)"></canvas><b class="small" style="display:block;margin-top:6px">' + esc(e.name) + '</b><span class="tiny muted">' + (e.invite ? "Edit invitation" : "Not designed yet") + "</span></a>"; }).join("") + "</div>";
     else html += evs.map(function (e) {
       var st = eventStats(e);
-      return '<a class="ev" href="#/event/' + e.id + "/" + tab + '"><div class="thumb" style="background:' + typeOf(e.type).bg + '">' + typeOf(e.type).icon + '</div><div class="meta"><b>' + esc(e.name) + '</b><div class="small muted">' + (kind === "guests" ? st.guests + " invited · " + st.yesPeople + " attending · " + st.pending + " waiting" : money(st.act) + " of " + money(st.budget) + " · " + money(st.outstanding) + " to pay") + "</div></div></a>";
+      return '<a class="ev" href="#/event/' + e.id + "/" + tab + '"><div class="thumb" style="background:' + typeOf(e.type).bg + '">' + typeOf(e.type).icon + '</div><div class="meta"><b>' + esc(e.name) + '</b><div class="small muted">' + esc(kind === "guests" ? I18N.t("{a} invited · {b} attending · {c} waiting", { a: st.guests, b: st.yesPeople, c: st.pending }) : I18N.t("{a} of {b} · {c} to pay", { a: money(st.act), b: money(st.budget), c: money(st.outstanding) })) + "</div></div></a>";
     }).join("");
     mount(shell(title, html)); drawMinis();
   }
@@ -756,12 +756,12 @@
      ===================================================================== */
   function renderProfile() {
     var u = Store.user, d = Store.data, s = d.settings;
-    var html = '<div class="card" style="display:flex;gap:14px;align-items:center"><div class="avatar" style="width:64px;height:64px;flex-basis:64px;font-size:22px">' + initials(u.name) + '</div><div class="grow" style="flex:1;min-width:0"><h2>' + esc(u.name) + '</h2><div class="small muted">' + esc(u.login) + ' · ' + (u.role === "provider" ? "Service provider" : "Planning celebrations") + '</div></div><a class="badge gold" href="#/plans" style="text-decoration:none">' + esc(t(Store.plan().name)) + "</a></div>" +
+    var html = '<div class="card" style="display:flex;gap:14px;align-items:center"><div class="avatar" style="width:64px;height:64px;flex-basis:64px;font-size:22px">' + initials(u.name) + '</div><div class="grow" style="flex:1;min-width:0"><h2>' + esc(u.name) + '</h2><div class="small muted">' + esc(u.login) + ' · ' + esc(I18N.t(u.role === "provider" ? "Service provider" : "Planning celebrations")) + '</div></div><a class="badge gold" href="#/plans" style="text-decoration:none">' + esc(t(Store.plan().name)) + "</a></div>" +
       '<div class="grid md-g2" style="margin-top:14px;align-items:start"><form class="card" id="pf" style="margin:0"><h3>Account</h3>' + field("Full name", "name", u.name, "required") + field("Phone (shown to guests for RSVP replies)", "phone", u.phone, 'type="tel"') + field("Email", "email", u.email, 'type="email"') +
       '<div class="error" id="err"></div><button class="btn gold">Save</button></form>' +
       '<div class="card" style="margin:0"><h3>Settings</h3><label class="field"><span>Language</span>' + langSelect("langSel").replace('style="width:auto;padding:6px 10px;font-size:14px"', "") + "</label>" +
       '<label class="field"><span>Currency</span><select class="input" id="curSel">' + ["TSh", "KSh", "USh", "RWF", "FC", "ZK", "MK", "MT", "R", "₦", "GH₵", "Br", "E£", "MAD", "AED", "SAR", "₹", "$", "€", "£", "R$", "MX$", "A$"].map(function (c) { return "<option" + (s.currency === c ? " selected" : "") + ">" + c + "</option>"; }).join("") + "</select></label>" +
-      '<label class="field"><span>Country code for WhatsApp numbers</span><select class="input" id="ccSel">' + CCS.map(function (c) { return '<option value="' + c[0] + '"' + ((s.country || "255") === c[0] ? " selected" : "") + ">" + c[1] + "</option>"; }).join("") + "</select></label>" +
+      '<label class="field"><span>Country code for WhatsApp numbers</span><select class="input" id="ccSel">' + CCS.map(function (c) { return '<option value="' + c[0] + '"' + ((s.country || "255") === c[0] ? " selected" : "") + ">" + esc(ccName(c)) + " +" + c[0] + "</option>"; }).join("") + "</select></label>" +
       '<label class="row" style="cursor:pointer;margin:6px 0 14px"><input type="checkbox" id="notif"' + (s.notify ? " checked" : "") + ' style="width:20px;height:20px;accent-color:var(--gold)"><div><b>Reminder alerts</b><div class="small muted">Countdown, unanswered guests, payments and tasks</div></div></label>' +
       '<div class="sep"></div><h3>Your data</h3><p class="small muted" style="margin-top:0">' + (Store.online ? "Your events are saved online and on this device, so they show on every phone and computer where you log in. You can also keep a backup file." : "Your events are saved on this device. Keep a backup file to move them to another phone or computer.") + "</p>" + '<div class="row wrap"><button class="btn sm" id="bk">' + ic("download") + 'Backup</button><button class="btn sm" id="rs">' + ic("upload") + "Restore</button></div></div></div>" +
       (u.role === "provider" ? '<a class="card" href="#/business" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin-top:14px">' + ic("store", ' style="width:26px"') + '<div style="flex:1"><b>My business profile</b><div class="small muted">Services, prices and portfolio</div></div></a>' : "") +
@@ -891,37 +891,39 @@
   function renderRsvp(data) {
     var p; try { p = JSON.parse(unb64url(data)); } catch (e) { p = null; }
     if (!p) { mount('<div class="rsvp"><div class="card"><h2>This link is not complete</h2><p class="muted">Ask the host to send the invitation again.</p></div></div>'); return; }
-    var t = typeOf(p.t), ans = null, count = p.c || 1;
+    var lg = p.lg;
+    if (lg && !Store.user) I18N.use(lg); // a guest sees the page in the invitation's language
+    var T = I18N.t, L = I18N.lang, ans = null, count = p.c || 1;
     var past = p.d && Store.eventTime({ date: p.d, time: p.tm }) < Date.now();
-    mount('<div class="rsvp"><div class="card"><img src="logo.svg" alt="" style="width:48px;height:48px"><div class="small muted" style="letter-spacing:2px;text-transform:uppercase;margin-top:8px">' + esc(Invite.TITLES[p.t] || "You are invited to") + '</div><div class="script">' + esc(p.x || p.n) + "</div>" +
-      (p.g ? '<p style="margin:0 0 10px">Dear <b>' + esc(p.g) + "</b>, you are invited" + (p.c > 1 ? " (" + p.c + " people)" : "") + ".</p>" : "") +
-      '<div class="small" style="line-height:1.8">📅 <b>' + esc(Invite.fmtDate(p.d, "en")) + "</b>" + (p.tm ? "<br>⏰ " + esc(Invite.fmtTime(p.tm, "en")) + " · " + esc(Invite.fmtTime(p.tm, "sw")) : "") + (p.l ? "<br>📍 " + esc(p.l) : "") + "</div>" +
+    mount('<div class="rsvp"><div class="card"><img src="logo.svg" alt="" style="width:48px;height:48px"><div class="small muted" style="letter-spacing:2px;text-transform:uppercase;margin-top:8px">' + esc(Invite.titleFor(p.t, L)) + '</div><div class="script">' + esc(p.x || p.n) + "</div>" +
+      (p.g ? '<p style="margin:0 0 10px">' + esc(p.c > 1 ? T("Dear {n}, you are invited ({c} people).", { n: p.g, c: p.c }) : T("Dear {n}, you are invited.", { n: p.g })) + "</p>" : "") +
+      '<div class="small" style="line-height:1.8">📅 <b>' + esc(Invite.fmtDate(p.d, L)) + "</b>" + (p.tm ? "<br>⏰ " + esc(Invite.fmtTime(p.tm, L)) : "") + (p.l ? "<br>📍 " + esc(p.l) : "") + "</div>" +
       (p.d && !past ? '<div style="margin-top:14px">' + countdownHtml({ date: p.d, time: p.tm }, true) + "</div>" : "") +
       (past ? '<p class="muted" style="margin-top:16px">This celebration has already taken place.</p>' :
-        '<h3 style="margin-top:20px">Will you attend? · Utahudhuria?</h3><div class="answers"><button data-a="Y"><span>🥳</span>Yes · Ndiyo</button><button data-a="M"><span>🤔</span>Maybe · Labda</button><button data-a="N"><span>😔</span>No · Hapana</button></div>' +
+        '<h3 style="margin-top:20px">Will you attend?</h3><div class="answers"><button data-a="Y"><span>🥳</span>Yes</button><button data-a="M"><span>🤔</span>Maybe</button><button data-a="N"><span>😔</span>No</button></div>' +
         '<div id="cnt" class="hidden"><label class="field" style="text-align:left"><span>How many people are coming (including you)?</span><input class="input" type="number" min="1" max="20" id="cntIn" value="' + count + '"></label></div>' +
-        (p.g ? "" : '<label class="field" style="text-align:left"><span>Your name · Jina lako</span><input class="input" id="nm"></label>') +
+        (p.g ? "" : '<label class="field" style="text-align:left"><span>Your name</span><input class="input" id="nm"></label>') +
         '<label class="field" style="text-align:left"><span>Message to the host (optional)</span><textarea class="input" id="msg" rows="2"></textarea></label>' +
         (p.e && Store.online ? '<button class="btn gold block" id="sendL" disabled>' + ic("check") + "Send my reply</button>" + '<button class="btn block" id="sendR" disabled style="margin-top:6px">' + ic("wa") + "Also tell the host on WhatsApp</button>" : '<button class="btn gold block" id="sendR" disabled>' + ic("wa") + "Send my reply</button>") + (p.p ? '<button class="btn block ghost" id="sendS" disabled style="margin-top:6px">' + ic("sms") + "Reply by SMS</button>" : "")) +
       '<p class="tiny muted" style="margin-top:18px">Made with Celebrate – Events &amp; Memories</p></div></div>');
     tick();
     $$("[data-a]").forEach(function (b) { b.onclick = function () { ans = b.dataset.a; $$("[data-a]").forEach(function (x) { x.classList.toggle("on", x === b); }); $("#cnt").classList.toggle("hidden", ans !== "Y"); $$("#sendR,#sendS,#sendL").forEach(function (x) { x.disabled = false; }); }; });
     function reply() {
-      var name = p.g || ($("#nm") && $("#nm").value.trim()) || "A guest", n = Math.max(1, +($("#cntIn").value) || 1), m = $("#msg").value.trim();
-      var word = { Y: "✅ Yes, I will attend" + (n > 1 ? " (" + n + " people)" : ""), M: "🤔 Maybe, I will confirm later", N: "❌ Sorry, I can't attend" }[ans];
-      return "RSVP for " + (p.n || "your celebration") + "\n" + word + "\n— " + name + (m ? "\n\n" + m : "") + (p.i ? "\n\nRSVP-" + p.i + "-" + ans + (ans === "Y" ? n : "") : "");
+      var name = p.g || ($("#nm") && $("#nm").value.trim()) || T("A guest"), n = Math.max(1, +($("#cntIn").value) || 1), m = $("#msg").value.trim();
+      var word = { Y: "✅ " + (n > 1 ? T("Yes, I will attend ({n} people)", { n: n }) : T("Yes, I will attend")), M: "🤔 " + T("Maybe, I will confirm later"), N: "❌ " + T("Sorry, I can't attend") }[ans];
+      return T("RSVP for {e}", { e: p.n || T("your celebration") }) + "\n" + word + "\n— " + name + (m ? "\n\n" + m : "") + (p.i ? "\n\nRSVP-" + p.i + "-" + ans + (ans === "Y" ? n : "") : "");
     }
     function live() {
       if (!p.e) return;
       var n = Math.max(1, +($("#cntIn").value) || 1);
       Store.sendRsvp(p.e, { g: p.i || "", name: p.g || ($("#nm") && $("#nm").value.trim()) || "", answer: { Y: "yes", M: "maybe", N: "no" }[ans], count: ans === "Y" ? n : 0, msg: $("#msg").value.trim() }).then(function (ok) {
-        if (ok) { var c = $(".rsvp .card"); if (c && !$("#liveOk")) c.insertAdjacentHTML("beforeend", '<p id="liveOk" style="color:var(--ok);font-weight:600">' + esc(I18N.t("Your reply has been received. Thank you! 💛")) + "</p>"); }
+        if (ok) { var c = $(".rsvp .card"); if (c && !$("#liveOk")) c.insertAdjacentHTML("beforeend", '<p id="liveOk" style="color:var(--ok);font-weight:600">' + esc(T("Your reply has been received. Thank you! 💛")) + "</p>"); }
       });
     }
     var sl = $("#sendL"); if (sl) sl.onclick = function () { live(); sl.disabled = true; };
     var sr = $("#sendR"); if (sr) sr.onclick = function () { live(); openUrl(waLink(p.p || "", reply())); thank(); };
     var ss = $("#sendS"); if (ss) ss.onclick = function () { openUrl(smsLink(p.p, reply())); thank(); };
-    function thank() { setTimeout(function () { var c = $(".rsvp .card"); if (c) c.insertAdjacentHTML("beforeend", '<p style="color:var(--ok);font-weight:600">Thank you! Press send in WhatsApp/SMS so ' + esc(p.h ? p.h.split(" ")[0] : "the host") + " gets your reply. 💛</p>"); }, 600); }
+    function thank() { setTimeout(function () { var c = $(".rsvp .card"); if (c) c.insertAdjacentHTML("beforeend", '<p style="color:var(--ok);font-weight:600">' + esc(T("Thank you! Press send in WhatsApp/SMS so {h} gets your reply. 💛", { h: p.h ? p.h.split(" ")[0] : T("the host") })) + "</p>"); }, 600); }
   }
 
   /* ---------- live countdowns ---------- */
@@ -942,7 +944,7 @@
   Object.assign(C, { $: $, $$: $$, esc: esc, ic: ic, I: I, toast: toast, sheet: sheet, closeSheet: closeSheet, confirmSheet: confirmSheet, formData: formData, field: field,
     money: money, num: num, cur: cur, niceDate: niceDate, niceTime: niceTime, initials: initials, plural: plural, daysLeft: daysLeft, typeOf: typeOf, TYPES: TYPES, CATS: CATS, EXP_CATS: EXP_CATS,
     readImage: readImage, pickFile: pickFile, saveFile: saveFile, shareFile: shareFile, openUrl: openUrl, waLink: waLink, smsLink: smsLink, phoneDigits: phoneDigits, parseContacts: parseContacts,
-    eventStats: eventStats, upcoming: upcoming, planFor: planFor, render: render, mount: mount, shell: shell, go: go, upgradeSheet: upgradeSheet, bindTaskChecks: bindTaskChecks, budgetMini: budgetMini,
+    eventStats: eventStats, upcoming: upcoming, planFor: planFor, rsvpUrl: rsvpUrl, render: render, mount: mount, shell: shell, go: go, upgradeSheet: upgradeSheet, bindTaskChecks: bindTaskChecks, budgetMini: budgetMini,
     get route() { return route; }, reminders: reminders, Cap: Cap, printHtml: printHtml, scheduleLocal: scheduleLocal, askNotify: askNotify });
   C.tabs = C.tabs || {}; C.routes = C.routes || {}; C.reminderHooks = C.reminderHooks || [];
 

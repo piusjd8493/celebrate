@@ -93,7 +93,7 @@ This is not a Celebrate backup file.|Hili si faili la nakala ya Celebrate.|Ce n'
 Set the date and book the venue|Panga tarehe na kodi ukumbi|Fixer la date et réserver la salle|Fijar la fecha y reservar el lugar|Definir a data e reservar o local|تحديد الموعد وحجز القاعة
 Form the committee and agree on roles|Unda kamati na kubaliana nafasi|Former le comité et répartir les rôles|Formar el comité y repartir los roles|Formar o comitê e definir as funções|تشكيل اللجنة وتوزيع الأدوار
 Set the budget|Weka bajeti|Fixer le budget|Fijar el presupuesto|Definir o orçamento|تحديد الميزانية
-Make the contributors list (michango)|Andaa orodha ya wachangiaji (michango)|Faire la liste des contributeurs|Hacer la lista de contribuyentes|Fazer a lista de contribuintes|إعداد قائمة المساهمين
+Make the contributors list|Andaa orodha ya wachangiaji|Faire la liste des contributeurs|Hacer la lista de contribuyentes|Fazer a lista de contribuintes|إعداد قائمة المساهمين
 Make the guest list|Andaa orodha ya wageni|Faire la liste des invités|Hacer la lista de invitados|Fazer a lista de convidados|إعداد قائمة الضيوف
 Design and send the invitations|Tengeneza na tuma mialiko|Créer et envoyer les invitations|Diseñar y enviar las invitaciones|Criar e enviar os convites|تصميم الدعوات وإرسالها
 Book catering (food and drinks)|Kodi huduma ya chakula na vinywaji|Réserver le traiteur (repas et boissons)|Contratar el catering (comida y bebida)|Contratar o bufê (comida e bebida)|حجز متعهد الطعام والشراب

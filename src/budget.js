@@ -131,12 +131,27 @@
   }
 
   /* ---------- history (audit trail) ---------- */
+  /* history entries are kept as written (in English); show them in the app language */
+  var LOGS = ["Created the event {a}", "Budget changed: {a} → {b}", "Approved expense: {a}", "Rejected expense: {a}", "Deleted expense: {a}",
+    "Added expense: {a} (waiting for approval)", "Added expense: {a}", "Paid supplier {a}: {b}", "Changed expense {a}: {b}", "Updated budget categories and limits",
+    "Pledge changed for {a}: {b}", "New pledge: {a}", "Removed contributor {a}", "Payment recorded (waiting for confirmation): {a} via {m} · {b}", "Payment recorded: {a} via {m} · {b}",
+    "Confirmed payment {a}: {b}", "Cancelled payment {a} ({b}): {c}", "Sent the committee report", "Updated committee member {a} ({r})", "Added committee member {a} ({r})",
+    "Removed {a} from the committee", "{a} is now {r}", "Completed: {a}", "Reopened: {a}", "Deleted task: {a}", "Updated task: {a}", "Added task: {a}"];
+  var LOGRX = LOGS.map(function (k) { var names = []; var rx = k.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{(\w)\}/g, function (m, n) { names.push(n); return "([\\s\\S]+?)"; }); return { k: k, rx: new RegExp("^" + rx + "$"), names: names }; });
+  C.logText = function (text) {
+    for (var i = 0; i < LOGRX.length; i++) {
+      var m = LOGRX[i].rx.exec(text || ""); if (!m) continue;
+      var v = {}; LOGRX[i].names.forEach(function (n, j) { v[n] = n === "m" || n === "r" ? t(m[j + 1]) : m[j + 1]; });
+      return t(LOGRX[i].k, v);
+    }
+    return text;
+  };
   C.historySheet = function (ev) {
     C.sheet('<h2>History</h2><p class="small muted">' + C.esc(t("Every money change and committee action, with who did it and when. Entries can't be edited or deleted.")) + '</p><div id="hl"><p class="muted small">…</p></div><div class="actions"><button class="btn" data-close>Close</button></div>',
       function (s) {
         Store.loadLog(ev.id).then(function (rows) {
           var icon = { payment: "💰", pledge: "🤝", expense: "🧾", supplier: "🏷️", budget: "📊", task: "✅", team: "👥", event: "🎉", report: "📄" };
-          $("#hl", s).innerHTML = rows.length ? rows.map(function (r) { return '<div class="list-item" style="padding:8px 0"><span style="font-size:18px">' + (icon[r.type] || "•") + '</span><div class="grow small">' + C.esc(r.text) + '<div class="tiny muted">' + new Date(r.at).toLocaleString() + (r.by ? " · " + C.esc(r.by.name) : "") + "</div></div></div>"; }).join("") : '<p class="small muted">' + C.esc(t("Nothing yet.")) + "</p>";
+          $("#hl", s).innerHTML = rows.length ? rows.map(function (r) { return '<div class="list-item" style="padding:8px 0"><span style="font-size:18px">' + (icon[r.type] || "•") + '</span><div class="grow small">' + C.esc(C.logText(r.text)) + '<div class="tiny muted">' + I18N.stamp(r.at) + (r.by ? " · " + C.esc(r.by.name) : "") + "</div></div></div>"; }).join("") : '<p class="small muted">' + C.esc(t("Nothing yet.")) + "</p>";
         }).catch(function () { $("#hl", s).innerHTML = '<p class="small muted">' + C.esc(t("History could not be loaded. Check the internet.")) + "</p>"; });
       });
   };

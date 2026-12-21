@@ -50,7 +50,6 @@ Message to the host (optional)|Ujumbe kwa mwenyeji (si lazima)|Message à l'hôt
 Message wording|Maneno ya ujumbe|Texte des messages|Texto de los mensajes|Texto das mensagens|صياغة الرسائل
 Messages you send from Celebrate are listed here.|Ujumbe unaotuma kutoka Celebrate unaonekana hapa.|Les messages envoyés depuis Celebrate sont listés ici.|Los mensajes que envías desde Celebrate aparecen aquí.|As mensagens enviadas pelo Celebrate aparecem aqui.|تظهر هنا الرسائل التي ترسلها من Celebrate.
 Method|Njia|Moyen|Método|Forma|الطريقة
-Michango (contributions)|Michango|Michango (contributions)|Michango (contribuciones)|Michango (contribuições)|المساهمات (Michango)
 Min|Dak|Min|Min|Min|دقيقة
 Mine|Zangu|Les miennes|Mías|Minhas|الخاصة بي
 Miscellaneous|Mengineyo|Divers|Varios|Diversos|متفرقات

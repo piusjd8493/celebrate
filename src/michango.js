@@ -44,18 +44,41 @@
       ask: "Bonjour {name},\n\nSalutations du {committee}. Nous préparons {event} le {date} et nous vous invitons à nous soutenir par une contribution.\n\n{payinfo}\n\nMerci de nous indiquer le montant promis.\n{committee}",
       task: "Bonjour {name},\n\nRappel du {committee} : la tâche « {task} » pour {event} est prévue pour le {deadline}.\n\nMerci d'informer le comité une fois terminée.",
       committee: "Comité de {event}"
+    },
+    es: {
+      reminder: "Hola {name},\n\nSaludos del {committee}.\n\nEste es un recordatorio amistoso sobre tu contribución prometida de {pledged} para {event}.\n\nMonto pagado: {paid}\nSaldo pendiente: {balance}\nFecha límite: {deadline}.\n\n{payinfo}\n\nGracias por tu apoyo.\n{committee}",
+      receipt: "Hola {name},\n\n¡Gracias! Hemos registrado tu contribución de {amount} para {event}.\nReferencia: {ref}\n\nTu promesa total: {pledged}\nTotal pagado: {paid}\nSaldo pendiente: {balance}.\n\n¡Gracias por apoyar nuestra celebración!\n{committee}",
+      ask: "Hola {name},\n\nSaludos del {committee}. Estamos preparando {event} el {date} y te invitamos con cariño a apoyarnos con una contribución.\n\n{payinfo}\n\nPor favor, responde con el monto que prometes. ¡Gracias!\n{committee}",
+      task: "Hola {name},\n\nUn recordatorio del {committee}: la tarea «{task}» para {event} vence el {deadline}.\n\nPor favor, avisa al comité cuando esté hecha. ¡Gracias!",
+      committee: "Comité de {event}"
+    },
+    pt: {
+      reminder: "Olá {name},\n\nSaudações da {committee}.\n\nEste é um lembrete amigável sobre a sua contribuição prometida de {pledged} para {event}.\n\nValor pago: {paid}\nSaldo em falta: {balance}\nPrazo de pagamento: {deadline}.\n\n{payinfo}\n\nObrigado pelo seu apoio.\n{committee}",
+      receipt: "Olá {name},\n\nObrigado! Registámos a sua contribuição de {amount} para {event}.\nReferência: {ref}\n\nA sua promessa total: {pledged}\nTotal pago: {paid}\nSaldo em falta: {balance}.\n\nObrigado por apoiar a nossa celebração!\n{committee}",
+      ask: "Olá {name},\n\nSaudações da {committee}. Estamos a preparar {event} no dia {date} e convidamo-lo calorosamente a apoiar-nos com uma contribuição.\n\n{payinfo}\n\nPor favor, responda com o valor que promete. Obrigado!\n{committee}",
+      task: "Olá {name},\n\nUm lembrete da {committee}: a tarefa «{task}» para {event} termina em {deadline}.\n\nPor favor, avise a comissão quando estiver feita. Obrigado!",
+      committee: "Comissão de {event}"
+    },
+    ar: {
+      reminder: "مرحبًا {name}،\n\nتحية من {committee}.\n\nهذا تذكير ودي بمساهمتك الموعودة بقيمة {pledged} من أجل {event}.\n\nالمبلغ المدفوع: {paid}\nالمبلغ المتبقي: {balance}\nآخر موعد للدفع: {deadline}.\n\n{payinfo}\n\nشكرًا لدعمك المستمر.\n{committee}",
+      receipt: "مرحبًا {name}،\n\nشكرًا لك! سجّلنا مساهمتك بقيمة {amount} من أجل {event}.\nالمرجع: {ref}\n\nإجمالي وعدك: {pledged}\nإجمالي المدفوع: {paid}\nالمبلغ المتبقي: {balance}.\n\nشكرًا لدعمك احتفالنا!\n{committee}",
+      ask: "مرحبًا {name}،\n\nتحية من {committee}. نحن نستعد لـ {event} يوم {date} ويسعدنا أن ندعوك لدعمنا بمساهمة.\n\n{payinfo}\n\nيرجى الرد بالمبلغ الذي تعد به. شكرًا لك!\n{committee}",
+      task: "مرحبًا {name}،\n\nتذكير من {committee}: المهمة «{task}» الخاصة بـ {event} موعدها {deadline}.\n\nيرجى إبلاغ اللجنة عند إنجازها. شكرًا لك!",
+      committee: "لجنة {event}"
     }
   };
-  function lang(ev) { var l = (ev.settings && ev.settings.msgLang) || "en"; return TPL[l] ? l : "en"; }
+  /* messages go out in the app language, unless the committee picked a language for this event */
+  function lang(ev) { var s = ev.settings || {}, l = s.msgLangSet && s.msgLang; return TPL[l] ? l : (TPL[I18N.lang] ? I18N.lang : "en"); }
+  C.msgLang = lang;
   C.tpl = function (ev, kind) { var s = ev.settings || {}; return (s.tpl && s.tpl[lang(ev)] && s.tpl[lang(ev)][kind]) || TPL[lang(ev)][kind] || TPL.en[kind]; };
   C.defaultTpl = function (l, kind) { return (TPL[l] || TPL.en)[kind]; };
   C.fillMsg = function (ev, kind, vars) {
     var s = ev.settings || {}, L = lang(ev);
     var committee = s.committeeName || TPL[L].committee.replace("{event}", ev.name);
-    var v = Object.assign({ event: ev.name, committee: committee, date: Invite.fmtDate(ev.date, L === "sw" ? "sw" : "en"), payinfo: s.payInfo || "" }, vars);
+    var v = Object.assign({ event: ev.name, committee: committee, date: Invite.fmtDate(ev.date, L), payinfo: s.payInfo || "" }, vars);
     return C.tpl(ev, kind).replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }).replace(/\n{3,}/g, "\n\n").trim();
   };
-  function fmtDeadline(ev, d) { return d ? Invite.fmtDate(d, lang(ev) === "sw" ? "sw" : "en") : (lang(ev) === "sw" ? "kabla ya sherehe" : lang(ev) === "fr" ? "avant la fête" : "before the celebration"); }
+  function fmtDeadline(ev, d) { return d ? Invite.fmtDate(d, lang(ev)) : I18N.tl(lang(ev), "before the celebration"); }
   function reminderText(ev, c) { var i = info(c); return C.fillMsg(ev, "reminder", { name: c.name.split(" ")[0], pledged: C.money(i.pledged), paid: C.money(i.paid), balance: C.money(i.balance), deadline: fmtDeadline(ev, c.deadline) }); }
   function receiptText(ev, c, p) { var i = info(c); return C.fillMsg(ev, "receipt", { name: c.name.split(" ")[0], amount: C.money(p.amount), ref: p.ref, pledged: C.money(i.pledged), paid: C.money(i.paid), balance: C.money(i.balance) }); }
   C.reminderText = reminderText;
@@ -182,7 +205,7 @@
     var E = C.esc, i = info(c), pays = paysOf(c).sort(function (a, b) { return (b.date || "").localeCompare(a.date || "") || b.created - a.created; }), money = C.can(ev, "money");
     C.sheet('<div class="row" style="margin-bottom:10px"><div class="avatar" style="width:52px;height:52px;flex-basis:52px">' + C.initials(c.name) + '</div><div class="grow"><h2 style="margin:0">' + E(c.name) + '</h2><div class="small muted">' + E(c.phone || t("No phone")) + "</div></div>" + badge(i) + "</div>" +
       '<div class="grid g2" style="gap:8px"><div class="stat"><b style="font-size:17px">' + C.money(i.pledged) + '</b><span>' + E(t("Pledged")) + '</span></div><div class="stat"><b style="font-size:17px;color:var(--ok)">' + C.money(i.paid) + '</b><span>' + E(t("Paid")) + '</span></div><div class="stat"><b style="font-size:17px;color:var(--warn)">' + C.money(i.balance) + '</b><span>' + E(t("Balance")) + '</span></div><div class="stat"><b style="font-size:17px">' + (c.deadline ? C.niceDate(c.deadline) : "—") + '</b><span>' + E(t("Deadline")) + "</span></div></div>" +
-      (c.remindedAt ? '<p class="tiny muted">' + E(t("Last reminder: {d}", { d: new Date(c.remindedAt).toLocaleString() })) + "</p>" : "") +
+      (c.remindedAt ? '<p class="tiny muted">' + E(t("Last reminder: {d}", { d: I18N.stamp(c.remindedAt) })) + "</p>" : "") +
       "<h3 style=\"margin-top:14px\">" + E(t("Payments")) + " (" + pays.length + ")</h3>" + (pays.length ? pays.map(function (p) {
         return '<div class="list-item" style="padding:8px 0' + (p.status === "voided" ? ";opacity:.5" : "") + '"><div class="grow"><b class="small">' + C.money(p.amount) + " · " + E(methodName(p.method)) + '</b><div class="tiny muted">' + E(p.ref) + " · " + C.niceDate(p.date) + (p.txn ? " · " + E(p.txn) : "") + (p.status === "voided" ? " · " + E(t("Cancelled")) + ": " + E(p.voidReason || "") : p.status === "pending" ? " · " + E(t("Waiting for confirmation")) : "") + "</div></div>" +
           (p.receipt ? '<a class="btn sm ghost" data-rc="' + p.id + '">📎</a>' : "") + (p.status !== "voided" && C.can(ev, "confirmPay") ? '<button class="btn sm ghost" data-void="' + p.id + '" title="Cancel this payment">✕</button>' : "") + (p.status === "confirmed" ? '<button class="btn sm ghost" data-rcpt="' + p.id + '" title="Send receipt">' + C.ic("wa") + "</button>" : "") + "</div>";
@@ -202,9 +225,9 @@
       });
   }
   function statementText(ev, c) {
-    var i = info(c), L = lang(ev), lines = paysOf(c).filter(function (p) { return p.status === "confirmed"; }).map(function (p) { return "• " + Invite.fmtDate(p.date, L === "sw" ? "sw" : "en").split(" · ")[1] + ": " + C.money(p.amount) + " (" + methodName(p.method) + ")"; });
-    var head = L === "sw" ? "Taarifa ya mchango – " : L === "fr" ? "Relevé de contribution – " : "Contribution statement – ";
-    var lab = L === "sw" ? ["Ahadi", "Uliyolipa", "Kilichobaki"] : L === "fr" ? ["Promesse", "Payé", "Solde"] : ["Pledged", "Paid", "Balance"];
+    var i = info(c), L = lang(ev), lines = paysOf(c).filter(function (p) { return p.status === "confirmed"; }).map(function (p) { return "• " + Invite.fmtDate(p.date, L).split(" · ")[1] + ": " + C.money(p.amount) + " (" + I18N.tl(L, methodName(p.method)) + ")"; });
+    var head = I18N.tl(L, "Contribution statement") + " – ";
+    var lab = [I18N.tl(L, "Pledged"), I18N.tl(L, "Paid"), I18N.tl(L, "Balance")];
     return head + ev.name + "\n" + c.name + "\n\n" + (lines.join("\n") || "—") + "\n\n" + lab[0] + ": " + C.money(i.pledged) + "\n" + lab[1] + ": " + C.money(i.paid) + "\n" + lab[2] + ": " + C.money(i.balance) + "\n\n" + C.fillMsg(ev, "committee", {});
   }
   function logMsg(ev, c, kind, channel) { Store.put("msgs", { eventId: ev.id, kind: kind, to: c.name, phone: c.phone, channel: channel, at: Date.now() }); }

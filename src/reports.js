@@ -33,7 +33,7 @@
   };
 
   /* ---------- task reminders to the responsible person ---------- */
-  function taskText(ev, x, p) { return C.fillMsg(ev, "task", { name: (p.name || "").split(" ")[0], task: x.title, deadline: C.taskDue(ev, x) ? Invite.fmtDate(C.taskDue(ev, x), (ev.settings || {}).msgLang === "sw" ? "sw" : "en") : "—" }); }
+  function taskText(ev, x, p) { return C.fillMsg(ev, "task", { name: (p.name || "").split(" ")[0], task: x.title, deadline: C.taskDue(ev, x) ? Invite.fmtDate(C.taskDue(ev, x), C.msgLang(ev)) : "—" }); }
   C.remindTask = function (ev, x) { var p = x.who && C.person(ev, x.who); if (!p || !p.phone) return C.toast("Add a phone number for the person responsible first."); C.sendChoice(p.phone, taskText(ev, x, p), function (ch) { Store.put("tasks", { id: x.id, eventId: ev.id, remindedAt: Date.now() }); Store.put("msgs", { eventId: ev.id, kind: "task", to: p.name, phone: p.phone, channel: ch, at: Date.now() }); }); };
   function dueTasks(ev) {
     var soon = new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 10), me = Store.user;
@@ -58,10 +58,10 @@
   C.reminderHooks.push(function (ev) { return reportDue(ev) && C.can(ev, "team") ? [{ key: ev.id + ":rep:" + new Date().toISOString().slice(0, 10), icon: "📄", text: t("Time to send the committee report for {e}.", { e: ev.name }), link: "#/event/" + ev.id + "/reports", pri: 3 }] : []; });
 
   C.reportText = function (ev, kind) {
-    var s = C.eventStats(ev), r = C.readiness(ev), sw = (ev.settings || {}).msgLang === "sw", d = C.daysLeft(ev);
-    var L = sw ? { t: "RIPOTI YA MAANDALIZI", c: "MICHANGO", pl: "Ahadi", co: "Zilizokusanywa", un: "Ahadi ambazo bado", f: "FEDHA", b: "Bajeti", sp: "Matumizi", pd: "Zilizolipwa kwa wauzaji", tp: "Deni kwa wauzaji", rem: "Bajeti iliyobaki", tk: "MAENDELEO", dn: "Kazi zilizokamilika", rd: "Utayari", g: "WAGENI", inv: "Walioalikwa", y: "Watakaohudhuria", days: "Siku zilizobaki", nx: "Kazi zinazofuata" }
-      : { t: "PREPARATION REPORT", c: "CONTRIBUTIONS", pl: "Pledged", co: "Collected", un: "Unpaid pledges", f: "FINANCES", b: "Budget", sp: "Spending", pd: "Paid to suppliers", tp: "Still to pay suppliers", rem: "Budget remaining", tk: "PROGRESS", dn: "Tasks completed", rd: "Readiness", g: "GUESTS", inv: "Invited", y: "Attending", days: "Days left", nx: "Next tasks" };
-    var lines = ["*" + ev.name + "* – " + L.t, new Date().toLocaleDateString(sw ? "sw-TZ" : "en-GB", { day: "numeric", month: "long", year: "numeric" }) + (d >= 0 ? " · " + L.days + ": " + d : ""), ""];
+    var s = C.eventStats(ev), r = C.readiness(ev), lg = C.msgLang(ev), d = C.daysLeft(ev), L = {};
+    var W = { t: "PREPARATION REPORT", c: "CONTRIBUTIONS", pl: "Pledged", co: "Collected", un: "Unpaid pledges", f: "FINANCES", b: "Budget", sp: "Spending", pd: "Paid to suppliers", tp: "Still to pay suppliers", rem: "Budget remaining", tk: "PROGRESS", dn: "Tasks completed", rd: "Readiness", g: "GUESTS", inv: "Invited", y: "Attending", days: "Days left", nx: "Next tasks" };
+    Object.keys(W).forEach(function (k) { L[k] = I18N.tl(lg, W[k]); });
+    var lines = ["*" + ev.name + "* – " + L.t, new Date().toLocaleDateString(I18N.locale(lg), { day: "numeric", month: "long", year: "numeric" }) + (d >= 0 ? " · " + L.days + ": " + d : ""), ""];
     lines.push("💰 *" + L.c + "*", L.pl + ": " + C.money(s.pledged), L.co + ": " + C.money(s.collected) + " (" + s.collectPct + "%)", L.un + ": " + C.money(s.unpaidPledges), "");
     if (kind !== "contrib") {
       lines.push("📊 *" + L.f + "*", L.b + ": " + C.money(s.budget), L.sp + ": " + C.money(s.act), L.pd + ": " + C.money(s.paid), L.tp + ": " + C.money(s.outstanding), L.rem + ": " + C.money(s.budget - s.act), "");
@@ -98,14 +98,14 @@
       row("💬", t("Payment reminders"), dueP.length, "rP") + row("📋", t("Task reminders to the people responsible"), dueT.length, "rT") + row("🏷️", t("Supplier payments due this week (tell the treasurer)"), sup.length, "rS") + row("📄", t("Committee report"), rd ? 1 : 0, "rR") +
       (!dueP.length && !dueT.length && !sup.length && !rd ? '<p class="small muted">' + E(t("Nothing to send right now. Celebrate checks again every time you open the app.")) + "</p>" : "") + "</div>" +
       '<div class="card"><h3>' + E(t("Reports")) + '</h3><div class="grid g2" style="gap:8px"><button class="btn gold" id="repWa">' + C.ic("wa") + 'Send report to WhatsApp</button><button class="btn" id="repPr">' + C.ic("print") + 'Full report (print/PDF)</button><button class="btn" id="repC">' + C.ic("list") + 'Contributions report</button><button class="btn" id="repH">' + C.ic("list") + "History</button></div>" +
-      '<p class="tiny muted">' + (ev.lastReport ? E(t("Last report sent: {d}", { d: new Date(ev.lastReport).toLocaleString() })) : E(t("No report sent yet."))) + "</p></div>" +
-      '<div class="card"><h3>' + E(t("Recent messages")) + "</h3>" + (msgs.length ? msgs.map(function (m) { return '<div class="list-item" style="padding:7px 0"><span>' + (m.channel === "sms" ? "✉️" : "🟢") + '</span><div class="grow small"><b>' + E(m.to || "") + "</b> · " + E(t({ reminder: "Payment reminder", receipt: "Receipt", statement: "Statement", task: "Task reminder", report: "Report", ask: "Contribution request", group: "Committee message", invite: "Invitation" }[m.kind] || "Message")) + '<div class="tiny muted">' + new Date(m.at).toLocaleString() + (m.by ? " · " + E(m.by.name) : "") + "</div></div></div>"; }).join("") : '<p class="small muted">' + E(t("Messages you send from Celebrate are listed here.")) + "</p>") + "</div></div>" +
+      '<p class="tiny muted">' + (ev.lastReport ? E(t("Last report sent: {d}", { d: I18N.stamp(ev.lastReport) })) : E(t("No report sent yet."))) + "</p></div>" +
+      '<div class="card"><h3>' + E(t("Recent messages")) + "</h3>" + (msgs.length ? msgs.map(function (m) { return '<div class="list-item" style="padding:7px 0"><span>' + (m.channel === "sms" ? "✉️" : "🟢") + '</span><div class="grow small"><b>' + E(m.to || "") + "</b> · " + E(t({ reminder: "Payment reminder", receipt: "Receipt", statement: "Statement", task: "Task reminder", report: "Report", ask: "Contribution request", group: "Committee message", invite: "Invitation" }[m.kind] || "Message")) + '<div class="tiny muted">' + I18N.stamp(m.at) + (m.by ? " · " + E(m.by.name) : "") + "</div></div></div>"; }).join("") : '<p class="small muted">' + E(t("Messages you send from Celebrate are listed here.")) + "</p>") + "</div></div>" +
       '<div><form class="card" id="rsf"><h3>' + E(t("Reminder settings")) + "</h3>" +
       C.field("Start reminding this many days before a pledge deadline", "reminderDays", set.reminderDays == null ? 3 : set.reminderDays, 'type="number" min="0" max="60"') +
       '<div class="grid g2" style="gap:0 12px">' + C.field("Repeat every (days)", "repeatDays", set.repeatDays || 7, 'type="number" min="1" max="60"') + C.field("After the deadline, every (days)", "overdueDays", set.overdueDays || 3, 'type="number" min="1" max="60"') + "</div>" +
       '<div class="grid g2" style="gap:0 12px">' + C.field("Quiet hours from", "quietFrom", set.quietFrom || "21:00", 'type="time"') + C.field("until", "quietTo", set.quietTo || "07:00", 'type="time"') + "</div>" +
       '<label class="field"><span>' + E(t("Committee reports")) + '</span><select class="input" name="reports">' + [["daily", "Daily"], ["weekly", "Weekly"], ["monthly", "Monthly"], ["all", "Weekly and monthly"], ["request", "Only when I ask"], ["off", "Off"]].map(function (o) { return '<option value="' + o[0] + '"' + ((set.reports || "weekly") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
-      '<label class="field"><span>' + E(t("Language of messages to contributors")) + '</span><select class="input" name="msgLang">' + [["en", "English"], ["sw", "Kiswahili"], ["fr", "Français"]].map(function (o) { return '<option value="' + o[0] + '"' + ((set.msgLang || "en") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
+      '<label class="field"><span>' + E(t("Language of messages to contributors")) + '</span><select class="input" name="msgLang">' + [["auto", t("Same as the app language")]].concat(I18N.LANGS).map(function (o) { return '<option value="' + o[0] + '"' + ((set.msgLangSet ? set.msgLang : "auto") === o[0] ? " selected" : "") + ">" + E(o[1]) + "</option>"; }).join("") + "</select></label>" +
       C.field("Committee name (signs every message)", "committeeName", set.committeeName || "", 'placeholder="' + E(C.fillMsg(ev, "committee", {})) + '"') +
       '<label class="field"><span>' + E(t("How to pay (added to reminders)")) + '</span><textarea class="input" name="payInfo" rows="2" placeholder="e.g. M-Pesa 0712 345 678 (Asha Mushi)">' + E(set.payInfo || "") + "</textarea></label>" +
       (C.can(ev, "settings") ? '<div class="row wrap"><button class="btn gold">Save settings</button><button type="button" class="btn" id="tplB">Message wording</button></div>' : '<p class="small muted">' + E(t("Only the organiser or chairperson can change these settings.")) + "</p>") + "</form>" +
@@ -127,13 +127,14 @@
       $("#rsf").onsubmit = function (e) {
         e.preventDefault(); if (!C.can(ev, "settings")) return; var f = C.formData(this);
         ["reminderDays", "repeatDays", "overdueDays"].forEach(function (k) { f[k] = Math.max(0, parseInt(f[k], 10) || 0); });
+        f.msgLangSet = f.msgLang !== "auto"; if (!f.msgLangSet) f.msgLang = "";
         Store.saveEvent({ id: ev.id, settings: Object.assign({}, ev.settings, f) }); C.toast("Saved"); C.render();
       };
       var tb = $("#tplB"); if (tb) tb.onclick = function () { tplSheet(ev); };
     } };
   };
   function tplSheet(ev) {
-    var set = ev.settings || {}, L = (set.msgLang && ["en", "sw", "fr"].indexOf(set.msgLang) >= 0) ? set.msgLang : "en", mine = (set.tpl && set.tpl[L]) || {};
+    var set = ev.settings || {}, L = C.msgLang(ev), mine = (set.tpl && set.tpl[L]) || {};
     var kinds = [["reminder", "Payment reminder"], ["receipt", "Payment receipt"], ["ask", "Asking for contributions"], ["task", "Task reminder"]];
     C.sheet('<h2>Message wording</h2><p class="small muted">' + C.esc(t("You can use: {name} {event} {pledged} {paid} {balance} {deadline} {amount} {ref} {payinfo} {committee} {task} {date}")) + "</p>" +
       kinds.map(function (k) { return '<label class="field"><span>' + C.esc(t(k[1])) + '</span><textarea class="input" rows="6" data-k="' + k[0] + '">' + C.esc(mine[k[0]] || C.defaultTpl(L, k[0])) + "</textarea></label>"; }).join("") +

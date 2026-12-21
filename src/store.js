@@ -357,7 +357,7 @@
   Store.eventTime = eventTime;
 
   function defaultTasks(type) {
-    var base = [["Set the date and book the venue", 16], ["Form the committee and agree on roles", 15], ["Set the budget", 15], ["Make the contributors list (michango)", 14], ["Make the guest list", 12],
+    var base = [["Set the date and book the venue", 16], ["Form the committee and agree on roles", 15], ["Set the budget", 15], ["Make the contributors list", 14], ["Make the guest list", 12],
       ["Design and send the invitations", 8], ["Book catering (food and drinks)", 8], ["Book decoration", 6], ["Book photographer / videographer", 6], ["Choose outfits", 5],
       ["Arrange transport", 4], ["Plan the programme (order of events)", 3], ["Collect outstanding pledges", 2], ["Confirm RSVPs and final numbers", 1], ["Pay all suppliers", 1], ["Send thank-you messages and final report", -1]];
     var extra = { engagement: [["Buy the ring and gifts", 10], ["Agree on the dowry / family visit plans", 12]], wedding: [["Book church / officiant", 20], ["Buy wedding rings", 10], ["Book MC and DJ", 8], ["Hold the send-off / kitchen party", 4]],

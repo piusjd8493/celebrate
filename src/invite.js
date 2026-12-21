@@ -26,42 +26,75 @@
     { id: "kitenge", name: "Kitenge Gold", premium: true, photo: "arch" }
   ];
 
+  /* the words of an invitation, in every app language */
   var TITLES = {
-    engagement: "You are invited to the engagement of", wedding: "Together with their families, invite you to the wedding of",
-    birthday: "Join us to celebrate the birthday of", graduation: "Please join us to celebrate the graduation of",
-    babyshower: "Join us for a baby shower honouring", anniversary: "Join us to celebrate the anniversary of",
-    bridalshower: "Join us for a bridal shower honouring", other: "You are warmly invited to celebrate with"
+    en: { engagement: "You are invited to the engagement of", wedding: "Together with their families, invite you to the wedding of",
+      birthday: "Join us to celebrate the birthday of", graduation: "Please join us to celebrate the graduation of",
+      babyshower: "Join us for a baby shower honouring", anniversary: "Join us to celebrate the anniversary of",
+      bridalshower: "Join us for a bridal shower honouring", other: "You are warmly invited to celebrate with" },
+    sw: { engagement: "Unakaribishwa kwenye sherehe ya uchumba wa", wedding: "Pamoja na familia zao, wanakualika kwenye harusi ya",
+      birthday: "Karibu tusherehekee siku ya kuzaliwa ya", graduation: "Karibu tusherehekee mahafali ya",
+      babyshower: "Karibu kwenye sherehe ya kumtarajia mtoto wa", anniversary: "Karibu tusherehekee kumbukumbu ya ndoa ya",
+      bridalshower: "Karibu kwenye send-off ya", other: "Unakaribishwa kusherehekea pamoja na" },
+    fr: { engagement: "Vous êtes invités aux fiançailles de", wedding: "Avec leurs familles, vous invitent au mariage de",
+      birthday: "Venez fêter l'anniversaire de", graduation: "Venez célébrer la remise de diplôme de",
+      babyshower: "Venez à la fête prénatale en l'honneur de", anniversary: "Venez célébrer l'anniversaire de mariage de",
+      bridalshower: "Venez à l'enterrement de vie de jeune fille de", other: "Vous êtes chaleureusement invités à célébrer avec" },
+    es: { engagement: "Estás invitado al compromiso de", wedding: "Junto con sus familias, te invitan a la boda de",
+      birthday: "Acompáñanos a celebrar el cumpleaños de", graduation: "Acompáñanos a celebrar la graduación de",
+      babyshower: "Acompáñanos al baby shower en honor a", anniversary: "Acompáñanos a celebrar el aniversario de",
+      bridalshower: "Acompáñanos a la despedida de soltera de", other: "Estás cordialmente invitado a celebrar con" },
+    pt: { engagement: "Está convidado para o noivado de", wedding: "Juntamente com as suas famílias, convidam-no para o casamento de",
+      birthday: "Venha celebrar o aniversário de", graduation: "Venha celebrar a formatura de",
+      babyshower: "Venha ao chá de bebé em honra de", anniversary: "Venha celebrar o aniversário de casamento de",
+      bridalshower: "Venha à despedida de solteira de", other: "Está calorosamente convidado a celebrar com" },
+    ar: { engagement: "أنتم مدعوون إلى خطوبة", wedding: "مع عائلتيهما، يدعوانكم إلى حفل زفاف",
+      birthday: "انضموا إلينا للاحتفال بعيد ميلاد", graduation: "انضموا إلينا للاحتفال بتخرج",
+      babyshower: "انضموا إلينا في حفل استقبال مولود", anniversary: "انضموا إلينا للاحتفال بذكرى زواج",
+      bridalshower: "انضموا إلينا في حفل توديع العزوبية لـ", other: "أنتم مدعوون بحرارة للاحتفال مع" }
   };
-  var TITLES_SW = {
-    engagement: "Unakaribishwa kwenye sherehe ya uchumba wa", wedding: "Pamoja na familia zao, wanakualika kwenye harusi ya",
-    birthday: "Karibu tusherehekee siku ya kuzaliwa ya", graduation: "Karibu tusherehekee mahafali ya",
-    babyshower: "Karibu kwenye sherehe ya kumtarajia mtoto wa", anniversary: "Karibu tusherehekee kumbukumbu ya ndoa ya",
-    bridalshower: "Karibu kwenye send-off ya", other: "Unakaribishwa kusherehekea pamoja na"
+  var TITLES_SW = TITLES.sw;
+  /* verses and messages: the same position means the same text in every language */
+  var VERSES = {
+    en: ["“Love is patient, love is kind.” – 1 Corinthians 13:4", "“Therefore what God has joined together, let no one separate.” – Mark 10:9", "“Two are better than one.” – Ecclesiastes 4:9", "“This is the day the Lord has made; let us rejoice and be glad in it.” – Psalm 118:24", "“For I know the plans I have for you,” declares the Lord. – Jeremiah 29:11"],
+    sw: ["“Upendo huvumilia, hufadhili.” – 1 Wakorintho 13:4", "“Basi, aliowaunganisha Mungu, mwanadamu asiwatenganishe.” – Marko 10:9", "“Afadhali kuwa wawili kuliko mmoja.” – Mhubiri 4:9", "“Siku hii ndiyo aliyoifanya BWANA, tutashangilia na kuifurahia.” – Zaburi 118:24", "“Maana nayajua mawazo ninayowawazia, asema BWANA.” – Yeremia 29:11"],
+    fr: ["« La charité est patiente, elle est pleine de bonté. » – 1 Corinthiens 13:4", "« Que l'homme ne sépare donc pas ce que Dieu a joint. » – Marc 10:9", "« Deux valent mieux qu'un. » – Ecclésiaste 4:9", "« C'est ici la journée que l'Éternel a faite : qu'elle soit pour nous un sujet d'allégresse et de joie ! » – Psaume 118:24", "« Car je connais les projets que j'ai formés sur vous, dit l'Éternel. » – Jérémie 29:11"],
+    es: ["“El amor es sufrido, es benigno.” – 1 Corintios 13:4", "“Por tanto, lo que Dios juntó, no lo separe el hombre.” – Marcos 10:9", "“Mejores son dos que uno.” – Eclesiastés 4:9", "“Este es el día que hizo el Señor; nos gozaremos y alegraremos en él.” – Salmos 118:24", "“Porque yo sé los pensamientos que tengo acerca de vosotros, dice el Señor.” – Jeremías 29:11"],
+    pt: ["“O amor é paciente, o amor é bondoso.” – 1 Coríntios 13:4", "“Portanto, o que Deus uniu, ninguém o separe.” – Marcos 10:9", "“Melhor é serem dois do que um.” – Eclesiastes 4:9", "“Este é o dia que o Senhor fez; regozijemo-nos e alegremo-nos nele.” – Salmos 118:24", "“Porque sou eu que conheço os planos que tenho para vocês, diz o Senhor.” – Jeremias 29:11"],
+    ar: ["«المحبة تتأنى وترفق» – 1 كورنثوس 13:4", "«فالذي جمعه الله لا يفرقه إنسان» – مرقس 10:9", "«اثنان خير من واحد» – الجامعة 4:9", "«هذا هو اليوم الذي صنعه الرب، نبتهج ونفرح فيه» – مزمور 118:24", "«لأني عرفت الأفكار التي أنا مفتكر بها عنكم، يقول الرب» – إرميا 29:11"]
   };
-  var VERSES = [
-    "“Love is patient, love is kind.” – 1 Corinthians 13:4",
-    "“Therefore what God has joined together, let no one separate.” – Mark 10:9",
-    "“Two are better than one.” – Ecclesiastes 4:9",
-    "“This is the day the Lord has made; let us rejoice and be glad in it.” – Psalm 118:24",
-    "“For I know the plans I have for you,” declares the Lord. – Jeremiah 29:11",
-    "“Upendo huvumilia, hufadhili.” – 1 Wakorintho 13:4",
-    "“Basi, aliowaunganisha Mungu, mwanadamu asiwatenganishe.” – Marko 10:9",
-    "“Siku hii ndiyo aliyoifanya BWANA, tutashangilia na kuifurahia.” – Zaburi 118:24"
-  ];
-  var MESSAGES = [
-    "Your presence will make our day complete.",
-    "Come celebrate love, laughter and happily ever after.",
-    "Let's eat, dance and celebrate together!",
-    "Uwepo wako ni zawadi kubwa kwetu.",
-    "Karibu tule, tucheze na tufurahi pamoja!"
-  ];
+  var MESSAGES = {
+    en: ["Your presence will make our day complete.", "Come celebrate love, laughter and happily ever after.", "Let's eat, dance and celebrate together!"],
+    sw: ["Uwepo wako ni zawadi kubwa kwetu.", "Njoo tusherehekee upendo, furaha na maisha mapya pamoja.", "Karibu tule, tucheze na tufurahi pamoja!"],
+    fr: ["Votre présence rendra notre journée complète.", "Venez célébrer l'amour, les rires et le bonheur pour toujours.", "Mangeons, dansons et faisons la fête ensemble !"],
+    es: ["Tu presencia hará nuestro día completo.", "Ven a celebrar el amor, la risa y la felicidad para siempre.", "¡Comamos, bailemos y celebremos juntos!"],
+    pt: ["A sua presença tornará o nosso dia completo.", "Venha celebrar o amor, o riso e a felicidade para sempre.", "Vamos comer, dançar e celebrar juntos!"],
+    ar: ["حضوركم يكتمل به يومنا.", "تعالوا نحتفل بالحب والضحك والسعادة الدائمة.", "لنأكل ونرقص ونحتفل معًا!"]
+  };
+  var LANGS = Object.keys(TITLES);
+  function has(l) { return LANGS.indexOf(l) >= 0; }
+  /* the invitation's language: the one chosen for it, otherwise the app language */
+  function langOf(inv) { var l = inv && inv.langSet && inv.lang; return has(l) ? l : (window.I18N && has(I18N.lang) ? I18N.lang : "en"); }
+  function findIn(table, text) { for (var i = 0; i < LANGS.length; i++) { var k = table[LANGS[i]].indexOf(text); if (k >= 0) return k; } return -1; }
+  function isStdTitle(text) { return !text || LANGS.some(function (l) { return Object.keys(TITLES[l]).some(function (k) { return TITLES[l][k] === text; }); }); }
+  function titleFor(type, l) { var T = TITLES[has(l) ? l : "en"]; return T[type] || T.other; }
+  /* the standard words follow the language; words the person typed stay as they are */
+  function resolve(ev, inv) {
+    var o = Object.assign({}, inv), l = langOf(inv), i;
+    o.lang = l;
+    if (isStdTitle(o.title)) o.title = titleFor(ev.type, l);
+    if ((i = findIn(MESSAGES, o.message)) >= 0) o.message = MESSAGES[l][i];
+    if ((i = findIn(VERSES, o.verse)) >= 0) o.verse = VERSES[l][i];
+    return o;
+  }
+  function word(l, s, v) { return window.I18N ? I18N.tl(l, s, v) : s.replace(/\{(\w+)\}/g, function (m, k) { return v && v[k] != null ? v[k] : m; }); }
 
   function fontOf(id) { return FONTS.find(function (f) { return f.id === id; }) || FONTS[0]; }
   function tplOf(id) { return TEMPLATES.find(function (t) { return t.id === id; }) || TEMPLATES[0]; }
 
   function defaults(ev) {
-    return { template: "golden", lang: "en", title: TITLES[ev.type] || TITLES.other, names: ev.host || ev.name || "",
-      message: MESSAGES[0], verse: "", font: "vibes", color: COLORS[0][1], photo: "", showQR: true, rsvpBy: "" };
+    return { template: "golden", title: "", names: ev.host || ev.name || "",
+      message: MESSAGES.en[0], verse: "", font: "vibes", color: COLORS[0][1], photo: "", showQR: true, rsvpBy: "" };
   }
 
   /* ---------- helpers ---------- */
@@ -90,10 +123,15 @@
   }
   function fmtDate(d, lang) {
     if (!d) return "";
-    var dt = new Date(d + "T12:00");
-    var days = lang === "sw" ? ["Jumapili", "Jumatatu", "Jumanne", "Jumatano", "Alhamisi", "Ijumaa", "Jumamosi"] : ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-    var months = lang === "sw" ? ["Januari", "Februari", "Machi", "Aprili", "Mei", "Juni", "Julai", "Agosti", "Septemba", "Oktoba", "Novemba", "Desemba"] : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-    return days[dt.getDay()] + " · " + dt.getDate() + " " + months[dt.getMonth()] + " " + dt.getFullYear();
+    var dt = new Date(d + "T12:00"); lang = has(lang) ? lang : "en";
+    if (lang === "sw" || lang === "en") {
+      var days = lang === "sw" ? ["Jumapili", "Jumatatu", "Jumanne", "Jumatano", "Alhamisi", "Ijumaa", "Jumamosi"] : ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      var months = lang === "sw" ? ["Januari", "Februari", "Machi", "Aprili", "Mei", "Juni", "Julai", "Agosti", "Septemba", "Oktoba", "Novemba", "Desemba"] : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      return days[dt.getDay()] + " · " + dt.getDate() + " " + months[dt.getMonth()] + " " + dt.getFullYear();
+    }
+    var loc = lang === "ar" ? "ar-u-nu-latn" : lang;
+    var wd = dt.toLocaleDateString(loc, { weekday: "long" }), rest = dt.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" });
+    return wd.charAt(0).toUpperCase() + wd.slice(1) + " · " + rest;
   }
   function fmtTime(t, lang) {
     if (!t) return "";
@@ -102,6 +140,8 @@
       var sh = (h + 18) % 12 || 12, part = h < 12 ? (h < 6 ? "usiku" : "asubuhi") : (h < 16 ? "mchana" : (h < 19 ? "jioni" : "usiku"));
       return "Saa " + sh + ":" + m + " " + part;
     }
+    if (lang === "ar") return (h % 12 || 12) + ":" + m + (h < 12 ? " ص" : " م");
+    if (has(lang) && lang !== "en") return String(h).padStart(2, "0") + ":" + m;
     return (h % 12 || 12) + ":" + m + (h < 12 ? " AM" : " PM");
   }
 
@@ -235,7 +275,7 @@
     add(fmtTime(ev.time, lang), "'Cormorant Garamond', serif", 44, c.text, { weight: 700, gap: 14 });
     add(ev.location, "'Cormorant Garamond', serif", 40, c.text, { weight: 500, gap: 28 });
     add(inv.verse, "'Cormorant Garamond', serif", 34, c.soft, { italic: true, weight: 500, gap: 18 });
-    if (inv.rsvpBy) add((lang === "sw" ? "Thibitisha kabla ya " : "Kindly reply by ") + inv.rsvpBy, "'Montserrat', sans-serif", 26, c.soft, { weight: 600, gap: 10 });
+    if (inv.rsvpBy) add(word(lang, "Kindly reply by {d}", { d: inv.rsvpBy }), "'Montserrat', sans-serif", 26, c.soft, { weight: 600, gap: 10 });
 
     var avail = bottom - top - qrSpace, scale = 1.3, layout;
     for (var tries = 0; tries < 12; tries++) {
@@ -269,7 +309,7 @@
 
   /* ---------- main render ---------- */
   async function render(canvas, ev, inv, opts) {
-    opts = opts || {};
+    opts = opts || {}; inv = resolve(ev, inv);
     var t = tplOf(inv.template), dark = t.id === "royal";
     var c = { accent: dark && inv.color === COLORS[0][1] ? "#D9B878" : inv.color, text: dark ? "#F4ECDF" : "#3A3128", soft: dark ? "#C9BFA8" : mix(inv.color, "#6E6253", .55) };
     var scale = opts.scale || 1;
@@ -285,11 +325,11 @@
     if (qr) {
       var qs = 190; drawQR(ctx, opts.rsvpUrl, W / 2 - qs / 2, bottom - qs - 34, qs, dark ? "#111A33" : "#2B2622", "#FFFFFF");
       ctx.font = "600 22px Montserrat"; ctx.fillStyle = c.soft; ctx.textAlign = "center"; ctx.letterSpacing = "3px";
-      ctx.fillText((inv.lang === "sw" ? "SCAN UTHIBITISHE" : "SCAN TO RSVP"), W / 2, bottom - 26); ctx.letterSpacing = "0px";
+      ctx.fillText(word(inv.lang, "SCAN TO RSVP"), W / 2, bottom - 26); ctx.letterSpacing = "0px";
     }
     if (opts.watermark) {
       ctx.font = "600 20px Montserrat"; ctx.fillStyle = dark ? "rgba(255,255,255,.55)" : "rgba(58,49,40,.45)"; ctx.textAlign = "center";
-      ctx.fillText("Made with Celebrate – Events & Memories", W / 2, H - (t.id === "kitenge" ? 128 : 30));
+      ctx.fillText(word(inv.lang, "Made with Celebrate – Events & Memories"), W / 2, H - (t.id === "kitenge" ? 128 : 30));
     }
     return canvas;
   }
@@ -322,6 +362,6 @@
     return new Blob([bytes], { type: "application/pdf" });
   }
 
-  window.Invite = { W: W, H: H, FONTS: FONTS, COLORS: COLORS, TEMPLATES: TEMPLATES, TITLES: TITLES, TITLES_SW: TITLES_SW, VERSES: VERSES, MESSAGES: MESSAGES,
-    defaults: defaults, render: render, thumb: thumb, pdfFromCanvas: pdfFromCanvas, drawQR: drawQR, fmtDate: fmtDate, fmtTime: fmtTime, tplOf: tplOf };
+  window.Invite = { W: W, H: H, FONTS: FONTS, COLORS: COLORS, TEMPLATES: TEMPLATES, TITLES: TITLES, TITLES_SW: TITLES_SW, VERSES: VERSES, MESSAGES: MESSAGES, LANGS: LANGS,
+    langOf: langOf, resolve: resolve, titleFor: titleFor, word: word, defaults: defaults, render: render, thumb: thumb, pdfFromCanvas: pdfFromCanvas, drawQR: drawQR, fmtDate: fmtDate, fmtTime: fmtTime, tplOf: tplOf };
 })();

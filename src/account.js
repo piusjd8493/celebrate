@@ -18,7 +18,7 @@
     var cards = '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' + Object.keys(Store.PLANS).map(function (k) {
       var p = Store.PLANS[k];
       return '<div class="card plan' + (cur === k ? " cur" : "") + '" style="margin:0">' + (k === "premium" ? '<span class="badge gold" style="position:absolute;top:14px;right:14px">Most loved</span>' : "") +
-        '<h3 style="margin:0">' + p.name + '</h3><div class="price">' + (Store.seller.prices[k] ? E("TSh " + Number(Store.seller.prices[k]).toLocaleString("en-US")) + '<small style="font-size:14px;font-weight:500;font-family:var(--sans)"> ' + E(t("/ month")) + "</small>" : E(t("Free"))) + "</div><ul>" + p.perks.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" +
+        '<h3 style="margin:0">' + E(t(p.name)) + '</h3><div class="price">' + (Store.seller.prices[k] ? E("TSh " + Number(Store.seller.prices[k]).toLocaleString("en-US")) + '<small style="font-size:14px;font-weight:500;font-family:var(--sans)"> ' + E(t("/ month")) + "</small>" : E(t("Free"))) + "</div><ul>" + p.perks.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" +
         (k === "free" ? (cur === "free" ? '<button class="btn block" disabled>Your plan</button>' : "") :
           '<button class="btn ' + (cur === k ? "" : "gold") + ' block" data-plan="' + k + '">' + (cur === k ? E(t("Extend {p}", { p: t(p.name) })) : E(t("Choose {p}", { p: t(p.name) }))) + "</button>") + "</div>";
     }).join("") + "</div>";
@@ -47,7 +47,7 @@
 
   function trySheet(k) {
     var p = Store.PLANS[k];
-    C.sheet("<h2>" + p.name + ' plan</h2><p class="muted">' + C.esc(price(k)) + "</p><p>This preview keeps everything on this device, so you can try every " + p.name + ' feature free.</p><div class="actions"><button class="btn" data-close>Not now</button><button class="btn gold" id="tryP">Try it free</button></div>',
+    C.sheet("<h2>" + C.esc(t("{p} plan", { p: t(p.name) })) + '</h2><p class="muted">' + C.esc(price(k)) + "</p><p>" + C.esc(t("This preview keeps everything on this device, so you can try every {p} feature free.", { p: t(p.name) })) + '</p><div class="actions"><button class="btn" data-close>Not now</button><button class="btn gold" id="tryP">Try it free</button></div>',
       function (s) { $("#tryP", s).onclick = function () { Store.tryPlan(k); C.closeSheet(); C.toast(t("{p} plan is on ✨", { p: t(p.name) })); C.render(); }; });
   }
 

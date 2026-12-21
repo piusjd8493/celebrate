@@ -15,13 +15,13 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function money(n) { return "TSh " + Math.round(+n || 0).toLocaleString("en-US"); }
-  function when(ms) { if (!ms) return "—"; var d = new Date(ms); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " " + d.toTimeString().slice(0, 5); }
-  function day(ms) { return ms ? new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—"; }
-  function toast(m) { var t = $(".toast"); if (t) t.remove(); t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+  function when(ms) { if (!ms) return "—"; var d = new Date(ms); return d.toLocaleDateString(I18N.locale(), { day: "numeric", month: "short", year: "numeric" }) + " " + d.toTimeString().slice(0, 5); }
+  function day(ms) { return ms ? new Date(ms).toLocaleDateString(I18N.locale(), { day: "numeric", month: "short", year: "numeric" }) : "—"; }
+  function toast(m) { var t = $(".toast"); if (t) t.remove(); t = document.createElement("div"); t.className = "toast"; t.textContent = I18N.t(m); document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
   function sheet(html, after) {
     closeSheet(); var o = document.createElement("div"); o.className = "overlay"; o.innerHTML = '<div class="sheet">' + html + "</div>";
     o.addEventListener("click", function (e) { if (e.target === o || e.target.closest("[data-close]")) closeSheet(); });
-    document.body.appendChild(o); if (after) after(o);
+    document.body.appendChild(o); I18N.apply(o); if (after) after(o);
   }
   function closeSheet() { var o = $(".overlay"); if (o) o.remove(); }
   function code(n) { var a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = ""; for (var i = 0; i < n; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
@@ -30,15 +30,16 @@
 
   /* ------------------------------------------------------------ sign in */
   function renderLogin(msg) {
-    root.innerHTML = '<div class="auth" style="grid-template-columns:1fr"><div class="form-side"><form class="box" id="lf"><div class="mob-hero" style="display:block"><img src="logo.svg" alt=""><h1>Celebrate Admin</h1><p>For the app owner</p></div>' +
+    root.innerHTML = '<div class="auth" style="grid-template-columns:1fr"><div class="form-side"><form class="box" id="lf"><div class="mob-hero" style="display:block"><img src="logo.svg" alt=""><h1>Celebrate Admin</h1><p>For the app owner</p><div style="margin-top:8px">' + langSel() + '</div></div>' +
       '<label class="field"><span>Admin email</span><input class="input" name="email" type="email" autocomplete="username" required></label>' +
       '<label class="field"><span>Password</span><input class="input" name="pw" type="password" autocomplete="current-password" required></label>' +
       '<div class="error" id="err">' + esc(msg || "") + '</div><button class="btn gold block">Sign in</button>' +
       '<p class="tiny muted" style="text-align:center">Use the same admin account as Tanza Admin.</p></form></div></div>';
+    bindLang(); I18N.apply(root);
     $("#lf").onsubmit = function (e) {
       e.preventDefault(); var f = this, b = f.querySelector("button"); b.disabled = true;
       auth.signInWithEmailAndPassword(f.email.value.trim(), f.pw.value).catch(function (x) {
-        b.disabled = false; $("#err").textContent = /invalid|wrong|not-found/.test(x.code || "") ? "Wrong email or password." : x.message;
+        b.disabled = false; $("#err").textContent = /invalid|wrong|not-found/.test(x.code || "") ? I18N.t("Wrong email or password.") : x.message;
       });
     };
   }
@@ -56,8 +57,8 @@
   function listen(q, key, map) {
     subs.push(q.onSnapshot(function (snap) {
       var list = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
-      if (key === "payreqs" && firstLoad.payreqs) { var newOnes = list.filter(function (r) { return r.status === "pending" && !S.payreqs.some(function (o) { return o.id === r.id; }); }); if (newOnes.length) toast("New payment: " + newOnes[0].name + " " + money(newOnes[0].amount)); }
-      if (key === "support" && firstLoad.support) { var nm = list.filter(function (r) { return r.seenAdmin === false || (!r.replies || !r.replies.length) && !S.support.some(function (o) { return o.id === r.id; }); }); if (nm.length > 0 && list.length > S.support.length) toast("New message from " + list[0].name); }
+      if (key === "payreqs" && firstLoad.payreqs) { var newOnes = list.filter(function (r) { return r.status === "pending" && !S.payreqs.some(function (o) { return o.id === r.id; }); }); if (newOnes.length) toast(I18N.t("New payment: {n}", { n: newOnes[0].name + " " + money(newOnes[0].amount) })); }
+      if (key === "support" && firstLoad.support) { var nm = list.filter(function (r) { return r.seenAdmin === false || (!r.replies || !r.replies.length) && !S.support.some(function (o) { return o.id === r.id; }); }); if (nm.length > 0 && list.length > S.support.length) toast(I18N.t("New message from {n}", { n: list[0].name })); }
       S[key] = map ? map(list) : list; firstLoad[key] = true; draw();
     }, err));
   }
@@ -90,13 +91,18 @@
     var view = { home: vHome, pay: vPay, codes: vCodes, users: vUsers, events: vEvents, news: vNews, support: vSupport, settings: vSettings }[S.tab] || vHome;
     var v = view();
     document.title = (pendingPays().length ? "(" + pendingPays().length + ") " : "") + "Celebrate Admin";
-    root.innerHTML = '<div class="adm-wrap"><div class="adm-head"><img src="logo.svg" alt=""><div style="flex:1"><h1 style="margin:0;font-size:24px">Celebrate Admin</h1><div class="tiny muted">' + esc(auth.currentUser.email) + '</div></div><button class="btn sm" id="out">Sign out</button></div>' +
+    root.innerHTML = '<div class="adm-wrap"><div class="adm-head"><img src="logo.svg" alt=""><div style="flex:1"><h1 style="margin:0;font-size:24px">Celebrate Admin</h1><div class="tiny muted">' + esc(auth.currentUser.email) + '</div></div>' + langSel() + '<button class="btn sm" id="out">Sign out</button></div>' +
       '<div class="adm-tabs">' + tabs.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (S.tab === t[0] ? "on" : "") + '">' + t[1] + (t[2] ? '<span class="n">' + t[2] + "</span>" : "") + "</button>"; }).join("") + "</div>" + v.html + "</div>";
     $$("[data-tab]").forEach(function (b) { b.onclick = function () { S.tab = b.dataset.tab; render(); window.scrollTo(0, 0); }; });
     $("#out").onclick = function () { auth.signOut(); };
+    bindLang(); I18N.apply(root);
     if (v.bind) v.bind();
   }
 
+  /* the admin app speaks the same 6 languages as Celebrate */
+  function langSel() { return '<select class="input" id="lang" data-noi18n aria-label="Language" style="width:auto;padding:6px 10px;font-size:14px">' + I18N.LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (I18N.lang === l[0] ? " selected" : "") + ">" + l[1] + "</option>"; }).join("") + "</select>"; }
+  function bindLang() { var l = $("#lang"); if (l) l.onchange = function () { I18N.set(l.value); if (auth.currentUser && S.tab) render(); else renderLogin(); }; }
+  function userLang(uid) { var u = (S.users || []).find(function (x) { return x.id === uid; }); return (u && u.lang) || I18N.lang; }
   function stat(n, label, gold) { return '<div class="stat' + (gold ? " gold" : "") + '"><b>' + n + "</b><span>" + label + "</span></div>"; }
   function activeLic() { var now = Date.now(); return Object.keys(S.lic).map(function (k) { return S.lic[k]; }).filter(function (l) { return l.until > now; }); }
 
@@ -107,7 +113,7 @@
     var all = approved.reduce(function (s, r) { return s + (+r.amount || 0); }, 0);
     var byPlan = {}; activeLic().forEach(function (l) { byPlan[l.plan] = (byPlan[l.plan] || 0) + 1; });
     var upcoming = (S.events || []).filter(function (e) { return e.date && e.date >= new Date().toISOString().slice(0, 10); }).length;
-    var html = '<div class="grid g4">' + stat(S.users ? S.users.length : "…", "Users", true) + stat(S.events ? S.events.length : "…", "Events (" + upcoming + " upcoming)") + stat(activeLic().length, "Paid plans active") + stat(pendingPays().length, "Payments to approve") + "</div>" +
+    var html = '<div class="grid g4">' + stat(S.users ? S.users.length : "…", "Users", true) + stat(S.events ? S.events.length : "…", I18N.t("Events ({n} upcoming)", { n: upcoming })) + stat(activeLic().length, "Paid plans active") + stat(pendingPays().length, "Payments to approve") + "</div>" +
       '<div class="grid g4" style="margin-top:10px">' + stat(money(month), "Received this month") + stat(money(all), "Received in total") + stat(openSupport().length, "Messages to answer") + stat(S.codes.filter(function (c) { return !c.used; }).length, "Unused codes") + "</div>" +
       '<div class="grid md-g2" style="margin-top:14px;align-items:start"><div class="card" style="margin:0"><h3>Payments waiting</h3>' + (pendingPays().length ? pendingPays().slice(0, 6).map(payRow).join("") : '<p class="small muted">Nothing waiting.</p>') + "</div>" +
       '<div class="card" style="margin:0"><h3>Paid plans</h3>' + Object.keys(PLANS).map(function (k) { return '<div class="list-item"><div class="grow">' + PLANS[k] + "</div><b>" + (byPlan[k] || 0) + "</b></div>"; }).join("") +
@@ -146,8 +152,8 @@
           var b = this; b.disabled = true; var days = +$("#days", s).value || 30, note = $("#note", s).value.trim();
           addDays(r.uid, r.plan, days, { name: r.name || "", login: r.login || "", ref: r.id }).then(function (until) {
             return db.collection("cel_payreqs").doc(r.id).update({ status: "approved", approvedAt: Date.now(), days: days, until: until, note: note || "Approved. Thank you!" }).then(function () {
-              closeSheet(); toast("Approved. " + PLANS[r.plan] + " until " + day(until));
-              var ph = r.payPhone || r.phone; if (ph) setTimeout(function () { if (confirm("Tell " + r.name + " on WhatsApp?")) wa(ph, "Hello " + r.name + ", your Celebrate " + (PLANS[r.plan] || r.plan) + " plan is now active until " + day(until) + ". Thank you!"); }, 300);
+              closeSheet(); toast(I18N.t("Approved. {p} until {d}", { p: I18N.t(PLANS[r.plan]), d: day(until) }));
+              var ph = r.payPhone || r.phone; if (ph) setTimeout(function () { if (confirm(I18N.t("Tell {n} on WhatsApp?", { n: r.name }))) { var ul = userLang(r.uid); wa(ph, I18N.tl(ul, "Hello {n}, your Celebrate {p} plan is now active until {d}. Thank you!", { n: r.name, p: I18N.tl(ul, PLANS[r.plan] || r.plan), d: day(until) })); } }, 300);
             });
           }).catch(function (e) { b.disabled = false; err(e); });
         };
@@ -187,7 +193,7 @@
           });
         }).catch(err);
       };
-      $$("[data-cp]").forEach(function (b) { b.onclick = function () { navigator.clipboard.writeText(b.dataset.cp).then(function () { toast("Copied " + b.dataset.cp); }); }; });
+      $$("[data-cp]").forEach(function (b) { b.onclick = function () { navigator.clipboard.writeText(b.dataset.cp).then(function () { toast(I18N.t("Copied {c}", { c: b.dataset.cp })); }); }; });
       $$("[data-cdel]").forEach(function (b) { b.onclick = function () { if (confirm("Delete code " + b.dataset.cdel + "?")) db.collection("cel_codes").doc(b.dataset.cdel).delete().catch(err); }; });
     } };
   }
@@ -211,9 +217,9 @@
   }
   function give(u) {
     var l = S.lic[u.id];
-    sheet("<h2>Plan for " + esc(u.name) + '</h2><p class="small muted">Now: ' + esc(planOf(u.id)) + '</p><label class="field"><span>Plan</span><select class="input" id="pl">' + Object.keys(PLANS).map(function (k) { return '<option value="' + k + '"' + (l && l.plan === k ? " selected" : "") + ">" + PLANS[k] + "</option>"; }).join("") + "</select></label>" +
+    sheet("<h2>" + esc(I18N.t("Plan for {n}", { n: u.name })) + '</h2><p class="small muted">' + esc(I18N.t("Now: {p}", { p: planOf(u.id) })) + '</p><label class="field"><span>Plan</span><select class="input" id="pl">' + Object.keys(PLANS).map(function (k) { return '<option value="' + k + '"' + (l && l.plan === k ? " selected" : "") + ">" + PLANS[k] + "</option>"; }).join("") + "</select></label>" +
       '<label class="field"><span>Days to add</span><input class="input" id="dd" type="number" value="30"></label><div class="actions">' + (l && l.until > Date.now() ? '<button class="btn danger" id="end">End plan now</button>' : "") + '<button class="btn" data-close>Cancel</button><button class="btn gold" id="go">Save</button></div>', function (s) {
-        $("#go", s).onclick = function () { addDays(u.id, $("#pl", s).value, +$("#dd", s).value || 30, { name: u.name || "", login: u.login || "" }).then(function (until) { closeSheet(); toast("Plan until " + day(until)); }).catch(err); };
+        $("#go", s).onclick = function () { addDays(u.id, $("#pl", s).value, +$("#dd", s).value || 30, { name: u.name || "", login: u.login || "" }).then(function (until) { closeSheet(); toast(I18N.t("Plan until {d}", { d: day(until) })); }).catch(err); };
         var e = $("#end", s); if (e) e.onclick = function () { db.collection("cel_licenses").doc(u.id).set({ until: Date.now(), by: "admin", at: Date.now() }, { merge: true }).then(function () { closeSheet(); toast("Plan ended"); }).catch(err); };
       });
   }
@@ -258,7 +264,7 @@
       $$("[data-rep]").forEach(function (b) { b.onclick = function () { var i = $('[data-rin="' + b.dataset.rep + '"]'), v = i.value.trim(); if (!v) return; i.value = ""; i.blur(); db.collection("cel_support").doc(b.dataset.rep).update({ replies: firebase.firestore.FieldValue.arrayUnion({ from: "admin", text: v, at: Date.now() }), seenAdmin: true }).then(function () { toast("Sent"); }).catch(err); }; });
       $$("[data-close-m]").forEach(function (b) { b.onclick = function () { db.collection("cel_support").doc(b.dataset.closeM).update({ status: "closed", seenAdmin: true }).catch(err); }; });
       $$("[data-open-m]").forEach(function (b) { b.onclick = function () { db.collection("cel_support").doc(b.dataset.openM).update({ status: "open" }).catch(err); }; });
-      $$("[data-wa]").forEach(function (b) { b.onclick = function () { var m = S.support.find(function (x) { return x.id === b.dataset.wa; }); wa(m.phone, "Hello " + m.name + ", this is the Celebrate team about your message: “" + m.text.slice(0, 80) + "”"); }; });
+      $$("[data-wa]").forEach(function (b) { b.onclick = function () { var m = S.support.find(function (x) { return x.id === b.dataset.wa; }); wa(m.phone, I18N.tl(userLang(m.uid), "Hello {n}, this is the Celebrate team about your message: “{m}”", { n: m.name, m: m.text.slice(0, 80) })); }; });
     } };
   }
 
@@ -270,7 +276,7 @@
       '<h3>How users pay you</h3><label class="field"><span>Payment instructions (shown in the app)</span><textarea class="input" name="payTo" rows="4" placeholder="M-Pesa: 0712 345 678 (Your Name)&#10;Airtel Money: 0688 ...&#10;Lipa namba: ...">' + esc(s.payTo || "") + "</textarea></label>" +
       '<label class="field"><span>Support WhatsApp number (with country code)</span><input class="input" name="whatsapp" placeholder="255712345678" value="' + esc(s.whatsapp || "") + '"></label>' +
       '<button class="btn gold">Save</button></form>' +
-      '<div class="card" style="max-width:640px"><h3>Admin account</h3><p class="small muted">Signed in as ' + esc(auth.currentUser.email) + ". This is the same admin list as Tanza (admins collection). To add another admin, add their uid to admins in the Firebase console.</p></div>";
+      '<div class="card" style="max-width:640px"><h3>Admin account</h3><p class="small muted">' + esc(I18N.t("Signed in as {e}. This is the same admin list as Tanza (admins collection). To add another admin, add their uid to admins in the Firebase console.", { e: auth.currentUser.email })) + "</p></div>";
     return { html: html, bind: function () {
       $("#sf").onsubmit = function (e) {
         e.preventDefault(); var f = this, prices = {};

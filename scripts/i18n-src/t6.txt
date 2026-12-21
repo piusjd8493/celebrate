@@ -1,0 +1,189 @@
+/ month|/ mwezi|/ mois|/ mes|/ mês|/ شهر
+Approved. {p} until {d}|Imeidhinishwa. {p} hadi {d}|Approuvé. {p} jusqu'au {d}|Aprobado. {p} hasta {d}|Aprovado. {p} até {d}|تمت الموافقة. {p} حتى {d}
+Copied {c}|Imenakiliwa {c}|Copié {c}|Copiado {c}|Copiado {c}|تم النسخ {c}
+Currency: |Sarafu: |Devise : |Moneda: |Moeda: |العملة:
+Dear {n},|Habari {n},|Cher/Chère {n},|Querido/a {n},|Caro/a {n},|عزيزي {n}،
+Dear {n}, you are invited ({c} people).|Habari {n}, umealikwa (watu {c}).|Cher/Chère {n}, vous êtes invité(e) ({c} personnes).|Querido/a {n}, estás invitado/a ({c} personas).|Caro/a {n}, está convidado/a ({c} pessoas).|عزيزي {n}، أنت مدعو ({c} أشخاص).
+Dear {n}, you are invited.|Habari {n}, umealikwa.|Cher/Chère {n}, vous êtes invité(e).|Querido/a {n}, estás invitado/a.|Caro/a {n}, está convidado/a.|عزيزي {n}، أنت مدعو.
+Events ({n} upcoming)|Matukio ({n} yanakuja)|Événements ({n} à venir)|Eventos ({n} próximos)|Eventos ({n} próximos)|المناسبات ({n} قادمة)
+Expenses above this amount need the organiser's approval (0 = no approval)|Matumizi yanayozidi kiasi hiki yanahitaji idhini ya mratibu (0 = hakuna idhini)|Les dépenses au-delà de ce montant doivent être approuvées par l'organisateur (0 = sans approbation)|Los gastos por encima de este monto necesitan la aprobación del organizador (0 = sin aprobación)|Despesas acima deste valor precisam da aprovação do organizador (0 = sem aprovação)|المصروفات التي تتجاوز هذا المبلغ تحتاج موافقة المنظم (0 = بدون موافقة)
+Hello Celebrate team,|Habari timu ya Celebrate,|Bonjour l'équipe Celebrate,|Hola equipo de Celebrate,|Olá equipa Celebrate,|مرحبًا فريق Celebrate،
+Hello {n},|Habari {n},|Bonjour {n},|Hola {n},|Olá {n},|مرحبًا {n}،
+Hello {n}, your Celebrate {p} plan is now active until {d}. Thank you!|Habari {n}, kifurushi chako cha Celebrate {p} kinatumika sasa hadi {d}. Asante!|Bonjour {n}, votre formule Celebrate {p} est active jusqu'au {d}. Merci !|Hola {n}, tu plan Celebrate {p} está activo hasta el {d}. ¡Gracias!|Olá {n}, o seu plano Celebrate {p} está ativo até {d}. Obrigado!|مرحبًا {n}، خطة Celebrate {p} مفعّلة الآن حتى {d}. شكرًا لك!
+Invited ({n} people)|Walioalikwa (watu {n})|Invités ({n} personnes)|Invitados ({n} personas)|Convidados ({n} pessoas)|المدعوون ({n} أشخاص)
+Kindly reply by {d}|Tafadhali thibitisha kabla ya {d}|Merci de répondre avant le {d}|Por favor, responde antes del {d}|Por favor, responda até {d}|يرجى الرد قبل {d}
+Maybe, I will confirm later|Labda, nitathibitisha baadaye|Peut-être, je confirmerai plus tard|Quizás, confirmaré más tarde|Talvez, confirmarei mais tarde|ربما، سأؤكد لاحقًا
+New message from {n}|Ujumbe mpya kutoka kwa {n}|Nouveau message de {n}|Nuevo mensaje de {n}|Nova mensagem de {n}|رسالة جديدة من {n}
+New payment: {n}|Malipo mapya: {n}|Nouveau paiement : {n}|Nuevo pago: {n}|Novo pagamento: {n}|دفعة جديدة: {n}
+Now: {p}|Sasa: {p}|Actuellement : {p}|Ahora: {p}|Agora: {p}|الآن: {p}
+Plan ended|Kifurushi kimesitishwa|Formule terminée|Plan finalizado|Plano terminado|انتهت الخطة
+Plan every celebration in one beautiful place|Panga kila sherehe mahali pamoja pazuri|Organisez chaque fête dans un seul bel endroit|Planifica cada celebración en un solo lugar hermoso|Planeie cada celebração num só lugar bonito|خطط لكل احتفال في مكان واحد جميل
+Plan for {n}|Kifurushi cha {n}|Formule de {n}|Plan de {n}|Plano de {n}|خطة {n}
+Plan limit: unlimited guests per event.|Kikomo cha kifurushi: wageni bila kikomo kwa kila tukio.|Limite de la formule : invités illimités par événement.|Límite del plan: invitados ilimitados por evento.|Limite do plano: convidados ilimitados por evento.|حد الخطة: ضيوف بلا حدود لكل مناسبة.
+Plan limit: {n} guests per event.|Kikomo cha kifurushi: wageni {n} kwa kila tukio.|Limite de la formule : {n} invités par événement.|Límite del plan: {n} invitados por evento.|Limite do plano: {n} convidados por evento.|حد الخطة: {n} ضيفًا لكل مناسبة.
+Plan until {d}|Kifurushi hadi {d}|Formule jusqu'au {d}|Plan hasta {d}|Plano até {d}|الخطة حتى {d}
+Please confirm if you can come: {u}|Tafadhali thibitisha kama utahudhuria: {u}|Merci de confirmer votre présence : {u}|Por favor, confirma si puedes venir: {u}|Por favor, confirme se pode vir: {u}|يرجى تأكيد حضورك: {u}
+Posted|Imechapishwa|Publié|Publicado|Publicado|تم النشر
+RSVP for {e}|Jibu la mwaliko wa {e}|Réponse pour {e}|Respuesta para {e}|Resposta para {e}|الرد على دعوة {e}
+Refreshing…|Inasasisha…|Actualisation…|Actualizando…|A atualizar…|جارٍ التحديث…
+Same as the app language|Sawa na lugha ya programu|Comme la langue de l'application|Igual que el idioma de la app|Igual ao idioma da app|مثل لغة التطبيق
+Saved: {f}|Imehifadhiwa: {f}|Enregistré : {f}|Guardado: {f}|Guardado: {f}|تم الحفظ: {f}
+Send to my guests one by one ({n})|Tuma kwa wageni wangu mmoja mmoja ({n})|Envoyer à mes invités un par un ({n})|Enviar a mis invitados uno por uno ({n})|Enviar aos meus convidados um a um ({n})|أرسل إلى ضيوفي واحدًا تلو الآخر ({n})
+Signed in as {e}. This is the same admin list as Tanza (admins collection). To add another admin, add their uid to admins in the Firebase console.|Umeingia kama {e}. Hii ni orodha ileile ya wasimamizi kama Tanza (admins). Kuongeza msimamizi mwingine, weka uid yake kwenye admins ndani ya Firebase console.|Connecté en tant que {e}. C'est la même liste d'administrateurs que Tanza (collection admins). Pour ajouter un administrateur, ajoutez son uid dans admins dans la console Firebase.|Sesión iniciada como {e}. Es la misma lista de administradores que Tanza (colección admins). Para añadir otro administrador, agrega su uid a admins en la consola de Firebase.|Sessão iniciada como {e}. É a mesma lista de administradores do Tanza (coleção admins). Para adicionar outro administrador, adicione o uid dele em admins na consola Firebase.|تم تسجيل الدخول باسم {e}. هذه نفس قائمة المشرفين في Tanza (مجموعة admins). لإضافة مشرف آخر، أضف uid الخاص به إلى admins في وحدة تحكم Firebase.
+Sorry, I can't attend|Samahani, sitaweza kuhudhuria|Désolé(e), je ne pourrai pas venir|Lo siento, no puedo asistir|Desculpe, não posso ir|عذرًا، لا أستطيع الحضور
+Tell {n} on WhatsApp?|Mjulishe {n} kwa WhatsApp?|Prévenir {n} sur WhatsApp ?|¿Avisar a {n} por WhatsApp?|Avisar {n} no WhatsApp?|إبلاغ {n} عبر واتساب؟
+Thank you! Press send in WhatsApp/SMS so {h} gets your reply. 💛|Asante! Bonyeza tuma kwenye WhatsApp/SMS ili {h} apate jibu lako. 💛|Merci ! Appuyez sur envoyer dans WhatsApp/SMS pour que {h} reçoive votre réponse. 💛|¡Gracias! Pulsa enviar en WhatsApp/SMS para que {h} reciba tu respuesta. 💛|Obrigado! Carregue em enviar no WhatsApp/SMS para que {h} receba a sua resposta. 💛|شكرًا لك! اضغط إرسال في واتساب/الرسائل ليصل ردك إلى {h}. 💛
+This preview keeps everything on this device, so you can try every {p} feature free.|Jaribio hili linahifadhi kila kitu kwenye kifaa hiki, hivyo unaweza kujaribu kila huduma ya {p} bure.|Cet aperçu garde tout sur cet appareil : vous pouvez essayer gratuitement toutes les fonctions {p}.|Esta prueba guarda todo en este dispositivo, así puedes probar gratis todas las funciones de {p}.|Esta pré-visualização guarda tudo neste dispositivo, para experimentar grátis todas as funções {p}.|تحفظ هذه التجربة كل شيء على هذا الجهاز، لتجرب جميع ميزات {p} مجانًا.
+WhatsApp/SMS|WhatsApp/SMS|WhatsApp/SMS|WhatsApp/SMS|WhatsApp/SMS|واتساب/رسائل
+When guests reply from their RSVP link, their WhatsApp/SMS message has a code like {c}. Paste one or many messages here and the guest list updates by itself.|Wageni wakijibu kupitia kiungo cha mwaliko, ujumbe wao wa WhatsApp/SMS una msimbo kama {c}. Bandika ujumbe mmoja au mingi hapa na orodha ya wageni itajisasisha yenyewe.|Quand les invités répondent depuis leur lien, leur message WhatsApp/SMS contient un code comme {c}. Collez un ou plusieurs messages ici et la liste des invités se met à jour toute seule.|Cuando los invitados responden desde su enlace, su mensaje de WhatsApp/SMS tiene un código como {c}. Pega uno o varios mensajes aquí y la lista de invitados se actualiza sola.|Quando os convidados respondem pelo link, a mensagem de WhatsApp/SMS tem um código como {c}. Cole uma ou várias mensagens aqui e a lista de convidados atualiza-se sozinha.|عندما يرد الضيوف من رابط الدعوة، تحتوي رسالتهم على رمز مثل {c}. الصق رسالة أو أكثر هنا وتتحدث قائمة الضيوف تلقائيًا.
+Wrong email or password.|Barua pepe au nenosiri si sahihi.|E-mail ou mot de passe incorrect.|Correo o contraseña incorrectos.|E-mail ou palavra-passe incorretos.|البريد أو كلمة المرور غير صحيحة.
+Yes, I will attend|Ndiyo, nitahudhuria|Oui, je viendrai|Sí, asistiré|Sim, vou estar presente|نعم، سأحضر
+Yes, I will attend ({n} people)|Ndiyo, nitahudhuria (watu {n})|Oui, je viendrai ({n} personnes)|Sí, asistiré ({n} personas)|Sim, vou estar presente ({n} pessoas)|نعم، سأحضر ({n} أشخاص)
+balance|kilichobaki|solde|saldo|saldo|المتبقي
+by|kabla ya|avant le|antes del|até|قبل
+cost|gharama|coût|costo|custo|التكلفة
+due|inadaiwa|échéance|vence|vence|مستحق
+paid|imelipwa|payé|pagado|pago|مدفوع
+unlimited|bila kikomo|illimité|ilimitado|ilimitado|بلا حدود
+until|hadi|jusqu'à|hasta|até|حتى
+{a} invited · {b} attending · {c} waiting|walioalikwa {a} · watakaohudhuria {b} · wanasubiriwa {c}|{a} invités · {b} présents · {c} en attente|{a} invitados · {b} asistirán · {c} en espera|{a} convidados · {b} presentes · {c} a aguardar|{a} مدعو · {b} سيحضرون · {c} بانتظار الرد
+{a} of {b} tasks done for {e}|Kazi {a} kati ya {b} zimekamilika kwa {e}|{a} tâches sur {b} faites pour {e}|{a} de {b} tareas hechas para {e}|{a} de {b} tarefas feitas para {e}|أُنجزت {a} من {b} مهام لـ {e}
+{a} of {b} · {c} to pay|{a} kati ya {b} · {c} za kulipa|{a} sur {b} · {c} à payer|{a} de {b} · {c} por pagar|{a} de {b} · {c} por pagar|{a} من {b} · {c} للدفع
+{n} coming|{n} watakuja|{n} viennent|{n} vienen|{n} vêm|{n} سيحضرون
+{n} invited|{n} wamealikwa|{n} invités|{n} invitados|{n} convidados|{n} مدعو
+Admin account|Akaunti ya msimamizi|Compte administrateur|Cuenta de administrador|Conta de administrador|حساب المشرف
+Admin email|Barua pepe ya msimamizi|E-mail administrateur|Correo de administrador|E-mail de administrador|بريد المشرف
+Approve payment|Idhinisha malipo|Approuver le paiement|Aprobar pago|Aprovar pagamento|الموافقة على الدفع
+Approved. Thank you!|Imeidhinishwa. Asante!|Approuvé. Merci !|Aprobado. ¡Gracias!|Aprovado. Obrigado!|تمت الموافقة. شكرًا لك!
+Celebrate Admin|Celebrate Admin|Celebrate Admin|Celebrate Admin|Celebrate Admin|Celebrate Admin
+Check the money arrived on your phone or bank first. Approving opens the plan right away.|Hakikisha kwanza pesa zimeingia kwenye simu au benki yako. Ukiidhinisha, kifurushi kinafunguka mara moja.|Vérifiez d'abord que l'argent est arrivé sur votre téléphone ou votre banque. L'approbation ouvre la formule immédiatement.|Comprueba primero que el dinero llegó a tu teléfono o banco. Al aprobar, el plan se abre de inmediato.|Verifique primeiro se o dinheiro chegou ao seu telemóvel ou banco. Ao aprovar, o plano abre logo.|تحقق أولًا من وصول المال إلى هاتفك أو بنكك. الموافقة تفتح الخطة فورًا.
+Code|Msimbo|Code|Código|Código|الرمز
+Codes|Misimbo|Codes|Códigos|Códigos|الرموز
+Copy|Nakili|Copier|Copiar|Copiar|نسخ
+Created|Imeundwa|Créé|Creado|Criado|تاريخ الإنشاء
+Customer|Mteja|Client|Cliente|Cliente|عميل
+Dashboard|Dashibodi|Tableau de bord|Panel|Painel|لوحة التحكم
+Days to add|Siku za kuongeza|Jours à ajouter|Días a añadir|Dias a adicionar|أيام للإضافة
+Delete code|Futa msimbo|Supprimer le code|Eliminar código|Eliminar código|حذف الرمز
+Delete this news?|Futa habari hii?|Supprimer cette annonce ?|¿Eliminar esta noticia?|Eliminar esta notícia?|حذف هذا الخبر؟
+End plan now|Sitisha kifurushi sasa|Terminer la formule maintenant|Terminar el plan ahora|Terminar o plano agora|إنهاء الخطة الآن
+Event|Tukio|Événement|Evento|Evento|المناسبة
+For the app owner|Kwa mmiliki wa programu|Pour le propriétaire de l'application|Para el dueño de la app|Para o dono da app|لمالك التطبيق
+Give a code to someone who paid you directly, or as a gift. Each code works once.|Mpe msimbo mtu aliyekulipa moja kwa moja, au kama zawadi. Kila msimbo unatumika mara moja.|Donnez un code à quelqu'un qui vous a payé directement, ou en cadeau. Chaque code ne sert qu'une fois.|Da un código a quien te pagó directamente, o como regalo. Cada código sirve una vez.|Dê um código a quem lhe pagou diretamente, ou como presente. Cada código funciona uma vez.|أعطِ رمزًا لمن دفع لك مباشرة أو كهدية. كل رمز يعمل مرة واحدة.
+Hide|Ficha|Masquer|Ocultar|Ocultar|إخفاء
+How many codes|Misimbo mingapi|Combien de codes|Cuántos códigos|Quantos códigos|عدد الرموز
+How users pay you|Jinsi watumiaji wanavyokulipa|Comment les utilisateurs vous paient|Cómo te pagan los usuarios|Como os utilizadores lhe pagam|كيف يدفع لك المستخدمون
+Joined|Alijiunga|Inscrit|Se unió|Aderiu|انضم
+Loading events…|Inapakia matukio…|Chargement des événements…|Cargando eventos…|A carregar eventos…|جارٍ تحميل المناسبات…
+Loading users…|Inapakia watumiaji…|Chargement des utilisateurs…|Cargando usuarios…|A carregar utilizadores…|جارٍ تحميل المستخدمين…
+Login|Kuingia|Identifiant|Usuario|Login|تسجيل الدخول
+Make codes|Tengeneza misimbo|Créer des codes|Crear códigos|Criar códigos|إنشاء رموز
+Message to the user (optional)|Ujumbe kwa mtumiaji (si lazima)|Message à l'utilisateur (facultatif)|Mensaje al usuario (opcional)|Mensagem ao utilizador (opcional)|رسالة إلى المستخدم (اختياري)
+Messages to answer|Ujumbe wa kujibu|Messages à traiter|Mensajes por responder|Mensagens por responder|رسائل بانتظار الرد
+Newest users|Watumiaji wapya|Nouveaux utilisateurs|Usuarios más nuevos|Utilizadores mais recentes|أحدث المستخدمين
+No messages.|Hakuna ujumbe.|Aucun message.|Sin mensajes.|Sem mensagens.|لا توجد رسائل.
+No news yet.|Hakuna habari bado.|Aucune annonce pour l'instant.|Aún no hay noticias.|Ainda sem notícias.|لا توجد أخبار بعد.
+Note (who it is for)|Maelezo (ni kwa nani)|Note (pour qui)|Nota (para quién es)|Nota (para quem é)|ملاحظة (لمن)
+Nothing here.|Hakuna kitu hapa.|Rien ici.|Nada aquí.|Nada aqui.|لا شيء هنا.
+Nothing waiting.|Hakuna kinachosubiri.|Rien en attente.|Nada pendiente.|Nada pendente.|لا شيء بالانتظار.
+Only the summary is shown here. Guest lists, contributions and payments stay private to each committee.|Hapa inaonyeshwa muhtasari tu. Orodha za wageni, michango na malipo vinabaki siri ya kila kamati.|Seul le résumé est affiché ici. Les listes d'invités, contributions et paiements restent privés pour chaque comité.|Aquí solo se muestra el resumen. Las listas de invitados, contribuciones y pagos son privados de cada comité.|Aqui só se mostra o resumo. Listas de convidados, contribuições e pagamentos ficam privados de cada comissão.|يظهر هنا الملخص فقط. قوائم الضيوف والمساهمات والمدفوعات تبقى خاصة بكل لجنة.
+Paid plans|Vifurushi vya kulipia|Formules payantes|Planes de pago|Planos pagos|الخطط المدفوعة
+Paid plans active|Vifurushi vinavyotumika|Formules payantes actives|Planes de pago activos|Planos pagos ativos|الخطط المدفوعة النشطة
+Payment instructions (shown in the app)|Maelekezo ya malipo (yanaonekana kwenye programu)|Instructions de paiement (affichées dans l'application)|Instrucciones de pago (se muestran en la app)|Instruções de pagamento (mostradas na app)|تعليمات الدفع (تظهر في التطبيق)
+Payments to approve|Malipo ya kuidhinisha|Paiements à approuver|Pagos por aprobar|Pagamentos por aprovar|مدفوعات بانتظار الموافقة
+Payments waiting|Malipo yanayosubiri|Paiements en attente|Pagos pendientes|Pagamentos pendentes|مدفوعات بالانتظار
+Plan|Kifurushi|Formule|Plan|Plano|الخطة
+Post|Chapisha|Publier|Publicar|Publicar|نشر
+Post news to every user|Tuma habari kwa watumiaji wote|Publier une annonce pour tous|Publicar noticia para todos|Publicar notícia para todos|انشر خبرًا لجميع المستخدمين
+Prices & settings|Bei na mipangilio|Prix et réglages|Precios y ajustes|Preços e definições|الأسعار والإعدادات
+Prices (TSh per month)|Bei (TSh kwa mwezi)|Prix (TSh par mois)|Precios (TSh al mes)|Preços (TSh por mês)|الأسعار (TSh شهريًا)
+Reason (the user sees it)|Sababu (mtumiaji ataiona)|Raison (l'utilisateur la voit)|Motivo (el usuario lo ve)|Motivo (o utilizador vê)|السبب (يراه المستخدم)
+Received in total|Jumla iliyopokelewa|Reçu au total|Recibido en total|Recebido no total|المستلم إجمالًا
+Received this month|Iliyopokelewa mwezi huu|Reçu ce mois-ci|Recibido este mes|Recebido este mês|المستلم هذا الشهر
+Refresh|Sasisha|Actualiser|Actualizar|Atualizar|تحديث
+Reject payment|Kataa malipo|Refuser le paiement|Rechazar pago|Rejeitar pagamento|رفض الدفع
+Show|Onyesha|Afficher|Mostrar|Mostrar|إظهار
+Shows on the Home page, in Reminders and on the Help page of the app.|Inaonekana kwenye ukurasa wa mwanzo, Vikumbusho na ukurasa wa Msaada.|S'affiche sur l'accueil, dans les rappels et sur la page d'aide de l'application.|Aparece en el inicio, en Recordatorios y en la página de Ayuda de la app.|Aparece no início, nos Lembretes e na página de Ajuda da app.|يظهر في الصفحة الرئيسية والتذكيرات وصفحة المساعدة في التطبيق.
+Sign in|Ingia|Se connecter|Iniciar sesión|Entrar|تسجيل الدخول
+Sign out|Toka|Se déconnecter|Cerrar sesión|Sair|تسجيل الخروج
+Something went wrong|Kuna tatizo limetokea|Une erreur s'est produite|Algo salió mal|Algo correu mal|حدث خطأ ما
+Support|Msaada|Assistance|Soporte|Suporte|الدعم
+Support WhatsApp number (with country code)|Namba ya WhatsApp ya msaada (pamoja na msimbo wa nchi)|Numéro WhatsApp d'assistance (avec indicatif)|Número de WhatsApp de soporte (con código de país)|Número de WhatsApp de suporte (com indicativo)|رقم واتساب للدعم (مع رمز الدولة)
+Text|Maandishi|Texte|Texto|Texto|النص
+The database refused this. Check that the Celebrate rules are published and this account is in admins.|Hifadhidata imekataa. Hakikisha sheria za Celebrate zimechapishwa na akaunti hii iko kwenye admins.|La base de données a refusé. Vérifiez que les règles Celebrate sont publiées et que ce compte est dans admins.|La base de datos lo rechazó. Comprueba que las reglas de Celebrate estén publicadas y que esta cuenta esté en admins.|A base de dados recusou. Verifique se as regras do Celebrate estão publicadas e se esta conta está em admins.|رفضت قاعدة البيانات ذلك. تأكد من نشر قواعد Celebrate وأن هذا الحساب ضمن admins.
+The user opens Plans in Celebrate and types the code under "Have a code?".|Mtumiaji anafungua Vifurushi ndani ya Celebrate na kuandika msimbo chini ya "Una msimbo?".|L'utilisateur ouvre Formules dans Celebrate et saisit le code sous « Vous avez un code ? ».|El usuario abre Planes en Celebrate y escribe el código en "¿Tienes un código?".|O utilizador abre Planos no Celebrate e escreve o código em "Tem um código?".|يفتح المستخدم الخطط في Celebrate ويكتب الرمز تحت "هل لديك رمز؟".
+This account is not an admin.|Akaunti hii si ya msimamizi.|Ce compte n'est pas administrateur.|Esta cuenta no es de administrador.|Esta conta não é de administrador.|هذا الحساب ليس مشرفًا.
+This account is not an admin. Add its uid to the admins collection in the Firebase console.|Akaunti hii si ya msimamizi. Weka uid yake kwenye admins ndani ya Firebase console.|Ce compte n'est pas administrateur. Ajoutez son uid à la collection admins dans la console Firebase.|Esta cuenta no es de administrador. Agrega su uid a la colección admins en la consola de Firebase.|Esta conta não é de administrador. Adicione o uid à coleção admins na consola Firebase.|هذا الحساب ليس مشرفًا. أضف uid الخاص به إلى مجموعة admins في وحدة تحكم Firebase.
+Title|Kichwa|Titre|Título|Título|العنوان
+Type|Aina|Type|Tipo|Tipo|النوع
+Unused|Haijatumika|Inutilisé|Sin usar|Por usar|غير مستخدم
+Unused codes|Misimbo isiyotumika|Codes inutilisés|Códigos sin usar|Códigos por usar|رموز غير مستخدمة
+Use the same admin account as Tanza Admin.|Tumia akaunti ileile ya msimamizi kama Tanza Admin.|Utilisez le même compte administrateur que Tanza Admin.|Usa la misma cuenta de administrador que Tanza Admin.|Use a mesma conta de administrador do Tanza Admin.|استخدم حساب المشرف نفسه في Tanza Admin.
+Used|Imetumika|Utilisé|Usado|Usado|مستخدم
+Users|Watumiaji|Utilisateurs|Usuarios|Utilizadores|المستخدمون
+Champagne gold|Dhahabu ya shampeni|Or champagne|Oro champán|Dourado champanhe|ذهبي شمبانيا
+Rose gold|Dhahabu ya waridi|Or rose|Oro rosa|Ouro rosa|ذهبي وردي
+Emerald|Zumaridi|Émeraude|Esmeralda|Esmeralda|زمردي
+Navy|Bluu ya bahari|Bleu marine|Azul marino|Azul-marinho|كحلي
+Burgundy|Zambarau ya divai|Bordeaux|Burdeos|Bordô|عنابي
+Lavender|Lavenda|Lavande|Lavanda|Lavanda|خزامى
+Terracotta|Udongo mwekundu|Terre cuite|Terracota|Terracota|طيني
+Classic black|Nyeusi ya kawaida|Noir classique|Negro clásico|Preto clássico|أسود كلاسيكي
+Golden Elegance|Umaridadi wa Dhahabu|Élégance dorée|Elegancia dorada|Elegância dourada|أناقة ذهبية
+Champagne Arch|Tao la Shampeni|Arche champagne|Arco champán|Arco champanhe|قوس الشمبانيا
+Full Photo|Picha Kamili|Photo pleine|Foto completa|Foto inteira|صورة كاملة
+Confetti Party|Sherehe ya Vipande|Fête confettis|Fiesta de confeti|Festa de confetes|حفلة القصاصات
+Modern Minimal|Kisasa Rahisi|Moderne épuré|Moderno minimalista|Moderno minimalista|عصري بسيط
+Floral Blush|Maua ya Waridi|Fleurs roses|Flores rosadas|Flores rosadas|زهور وردية
+Royal Night|Usiku wa Kifalme|Nuit royale|Noche real|Noite real|ليلة ملكية
+Kitenge Gold|Kitenge cha Dhahabu|Kitenge doré|Kitenge dorado|Kitenge dourado|كيتنغي ذهبي
+Events & Memories|Matukio na Kumbukumbu|Événements et souvenirs|Eventos y recuerdos|Eventos e memórias|مناسبات وذكريات
+Made with Celebrate – Events & Memories|Imetengenezwa na Celebrate – Matukio na Kumbukumbu|Créé avec Celebrate – Événements et souvenirs|Hecho con Celebrate – Eventos y recuerdos|Feito com Celebrate – Eventos e memórias|صُنع بواسطة Celebrate – مناسبات وذكريات
+SCAN TO RSVP|SCAN UTHIBITISHE|SCANNEZ POUR RÉPONDRE|ESCANEA PARA RESPONDER|DIGITALIZE PARA RESPONDER|امسح للرد
+Country code|Msimbo wa nchi|Indicatif|Código de país|Indicativo|رمز الدولة
+Your own colour|Rangi yako mwenyewe|Votre propre couleur|Tu propio color|A sua própria cor|لونك الخاص
+Dismiss|Ondoa|Ignorer|Descartar|Dispensar|تجاهل
+Save & add another|Hifadhi na ongeza mwingine|Enregistrer et ajouter un autre|Guardar y añadir otro|Guardar e adicionar outro|احفظ وأضف آخر
+Send receipt|Tuma risiti|Envoyer le reçu|Enviar recibo|Enviar recibo|إرسال الإيصال
+Send by WhatsApp|Tuma kwa WhatsApp|Envoyer par WhatsApp|Enviar por WhatsApp|Enviar por WhatsApp|إرسال عبر واتساب
+Send by SMS|Tuma kwa SMS|Envoyer par SMS|Enviar por SMS|Enviar por SMS|إرسال عبر الرسائل القصيرة
+Cancel this payment|Batilisha malipo haya|Annuler ce paiement|Anular este pago|Anular este pagamento|إلغاء هذه الدفعة
+Language of the invitation|Lugha ya mwaliko|Langue de l'invitation|Idioma de la invitación|Idioma do convite|لغة الدعوة
+Will you attend?|Utahudhuria?|Serez-vous présent(e) ?|¿Asistirás?|Vai estar presente?|هل ستحضر؟
+Yes|Ndiyo|Oui|Sí|Sim|نعم
+No|Hapana|Non|No|Não|لا
+Your name|Jina lako|Votre nom|Tu nombre|O seu nome|اسمك
+e.g. Asha & John's Engagement|mf. Uchumba wa Asha na John|ex. Fiançailles d'Asha et John|ej. Compromiso de Asha y John|ex. Noivado de Asha e John|مثال: خطوبة آشا وجون
+PREPARATION REPORT|RIPOTI YA MAANDALIZI|RAPPORT DE PRÉPARATION|INFORME DE PREPARACIÓN|RELATÓRIO DE PREPARAÇÃO|تقرير التحضيرات
+CONTRIBUTIONS|MICHANGO|CONTRIBUTIONS|CONTRIBUCIONES|CONTRIBUIÇÕES|المساهمات
+FINANCES|FEDHA|FINANCES|FINANZAS|FINANÇAS|المالية
+PROGRESS|MAENDELEO|AVANCEMENT|PROGRESO|PROGRESSO|التقدم
+GUESTS|WAGENI|INVITÉS|INVITADOS|CONVIDADOS|الضيوف
+Estimated cost|Gharama inayokadiriwa|Coût prévu|Costo estimado|Custo estimado|التكلفة المقدرة
+Amount pledged|Kiasi kilichoahidiwa|Montant promis|Monto prometido|Valor prometido|المبلغ الموعود
+Created the event {a}|Ameunda tukio {a}|A créé l'événement {a}|Creó el evento {a}|Criou o evento {a}|أنشأ المناسبة {a}
+Budget changed: {a} → {b}|Bajeti imebadilishwa: {a} → {b}|Budget modifié : {a} → {b}|Presupuesto cambiado: {a} → {b}|Orçamento alterado: {a} → {b}|تغيّرت الميزانية: {a} ← {b}
+Approved expense: {a}|Matumizi yameidhinishwa: {a}|Dépense approuvée : {a}|Gasto aprobado: {a}|Despesa aprovada: {a}|مصروف تمت الموافقة عليه: {a}
+Rejected expense: {a}|Matumizi yamekataliwa: {a}|Dépense refusée : {a}|Gasto rechazado: {a}|Despesa rejeitada: {a}|مصروف مرفوض: {a}
+Deleted expense: {a}|Matumizi yamefutwa: {a}|Dépense supprimée : {a}|Gasto eliminado: {a}|Despesa eliminada: {a}|مصروف محذوف: {a}
+Added expense: {a} (waiting for approval)|Matumizi yameongezwa: {a} (yanasubiri idhini)|Dépense ajoutée : {a} (en attente de validation)|Gasto añadido: {a} (esperando aprobación)|Despesa adicionada: {a} (aguardando aprovação)|أُضيف مصروف: {a} (بانتظار الموافقة)
+Added expense: {a}|Matumizi yameongezwa: {a}|Dépense ajoutée : {a}|Gasto añadido: {a}|Despesa adicionada: {a}|أُضيف مصروف: {a}
+Paid supplier {a}: {b}|Amelipa muuzaji {a}: {b}|Fournisseur payé {a} : {b}|Pagó al proveedor {a}: {b}|Pagou ao fornecedor {a}: {b}|دُفع للمورد {a}: {b}
+Changed expense {a}: {b}|Amebadilisha matumizi {a}: {b}|Dépense modifiée {a} : {b}|Gasto modificado {a}: {b}|Despesa alterada {a}: {b}|عُدّل المصروف {a}: {b}
+Pledge changed for {a}: {b}|Ahadi imebadilishwa kwa {a}: {b}|Promesse modifiée pour {a} : {b}|Promesa cambiada para {a}: {b}|Promessa alterada para {a}: {b}|تغيّر وعد {a}: {b}
+New pledge: {a}|Ahadi mpya: {a}|Nouvelle promesse : {a}|Nueva promesa: {a}|Nova promessa: {a}|وعد جديد: {a}
+Removed contributor {a}|Ameondoa mchangiaji {a}|Contributeur retiré {a}|Contribuyente eliminado {a}|Contribuinte removido {a}|أُزيل المساهم {a}
+Payment recorded (waiting for confirmation): {a} via {m} · {b}|Malipo yamerekodiwa (yanasubiri kuthibitishwa): {a} kwa {m} · {b}|Paiement enregistré (en attente de confirmation) : {a} via {m} · {b}|Pago registrado (esperando confirmación): {a} por {m} · {b}|Pagamento registado (aguardando confirmação): {a} via {m} · {b}|سُجّلت دفعة (بانتظار التأكيد): {a} عبر {m} · {b}
+Payment recorded: {a} via {m} · {b}|Malipo yamerekodiwa: {a} kwa {m} · {b}|Paiement enregistré : {a} via {m} · {b}|Pago registrado: {a} por {m} · {b}|Pagamento registado: {a} via {m} · {b}|سُجّلت دفعة: {a} عبر {m} · {b}
+Confirmed payment {a}: {b}|Malipo yamethibitishwa {a}: {b}|Paiement confirmé {a} : {b}|Pago confirmado {a}: {b}|Pagamento confirmado {a}: {b}|تأكدت الدفعة {a}: {b}
+Cancelled payment {a} ({b}): {c}|Malipo yamebatilishwa {a} ({b}): {c}|Paiement annulé {a} ({b}) : {c}|Pago anulado {a} ({b}): {c}|Pagamento anulado {a} ({b}): {c}|أُلغيت الدفعة {a} ({b}): {c}
+Updated committee member {a} ({r})|Amesasisha mjumbe wa kamati {a} ({r})|Membre du comité modifié {a} ({r})|Miembro del comité actualizado {a} ({r})|Membro da comissão atualizado {a} ({r})|حُدّث عضو اللجنة {a} ({r})
+Added committee member {a} ({r})|Ameongeza mjumbe wa kamati {a} ({r})|Membre du comité ajouté {a} ({r})|Miembro del comité añadido {a} ({r})|Membro da comissão adicionado {a} ({r})|أُضيف عضو اللجنة {a} ({r})
+Removed {a} from the committee|Amemwondoa {a} kwenye kamati|{a} retiré du comité|{a} eliminado del comité|{a} removido da comissão|أُزيل {a} من اللجنة
+{a} is now {r}|{a} sasa ni {r}|{a} est maintenant {r}|{a} ahora es {r}|{a} agora é {r}|{a} الآن {r}
+Completed: {a}|Imekamilika: {a}|Terminé : {a}|Completado: {a}|Concluído: {a}|اكتمل: {a}
+Reopened: {a}|Imefunguliwa tena: {a}|Rouvert : {a}|Reabierto: {a}|Reaberto: {a}|أُعيد فتحه: {a}
+Deleted task: {a}|Kazi imefutwa: {a}|Tâche supprimée : {a}|Tarea eliminada: {a}|Tarefa eliminada: {a}|حُذفت المهمة: {a}
+Updated task: {a}|Kazi imesasishwa: {a}|Tâche modifiée : {a}|Tarea actualizada: {a}|Tarefa atualizada: {a}|حُدّثت المهمة: {a}
+Added task: {a}|Kazi imeongezwa: {a}|Tâche ajoutée : {a}|Tarea añadida: {a}|Tarefa adicionada: {a}|أُضيفت المهمة: {a}
+Hello {n}, this is the Celebrate team about your message: “{m}”|Habari {n}, hii ni timu ya Celebrate kuhusu ujumbe wako: “{m}”|Bonjour {n}, ici l'équipe Celebrate au sujet de votre message : « {m} »|Hola {n}, somos el equipo de Celebrate sobre tu mensaje: “{m}”|Olá {n}, aqui é a equipa Celebrate sobre a sua mensagem: “{m}”|مرحبًا {n}، معك فريق Celebrate بخصوص رسالتك: “{m}”

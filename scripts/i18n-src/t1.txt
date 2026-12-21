@@ -120,8 +120,8 @@ Clothing|Mavazi|Tenues|Ropa|Roupas|الملابس
 Code accepted. Your plan is on ✨|Msimbo umekubaliwa. Kifurushi chako kimewashwa ✨|Code accepté. Votre formule est active ✨|Código aceptado. Tu plan está activo ✨|Código aceito. Seu plano está ativo ✨|تم قبول الرمز. خطتك مفعّلة ✨
 Codes come from the Celebrate team after you pay, or as a gift.|Misimbo hutoka kwa timu ya Celebrate baada ya kulipa, au kama zawadi.|Les codes viennent de l'équipe Celebrate après paiement, ou en cadeau.|Los códigos los da el equipo de Celebrate tras pagar, o como regalo.|Os códigos vêm da equipe Celebrate após o pagamento, ou de presente.|تأتي الرموز من فريق Celebrate بعد الدفع أو كهدية.
 Colleagues|Wafanyakazi wenzako|Collègues|Compañeros|Colegas|الزملاء
-Collect contributions (michango)|Kusanya michango|Collecter les contributions|Reunir contribuciones|Arrecadar contribuições|جمع المساهمات
-Collect contributions (michango) with pledges, receipts and reminders|Kusanya michango kwa ahadi, risiti na vikumbusho|Collectez les contributions avec promesses, reçus et rappels|Reúne contribuciones con promesas, recibos y recordatorios|Arrecade contribuições com promessas, recibos e lembretes|اجمع المساهمات بالوعود والإيصالات والتذكيرات
+Collect contributions|Kusanya michango|Collecter les contributions|Reunir contribuciones|Arrecadar contribuições|جمع المساهمات
+Collect contributions with pledges, receipts and reminders|Kusanya michango kwa ahadi, risiti na vikumbusho|Collectez les contributions avec promesses, reçus et rappels|Reúne contribuciones con promesas, recibos y recordatorios|Arrecade contribuições com promessas, recibos e lembretes|اجمع المساهمات بالوعود والإيصالات والتذكيرات
 Collected|Zilizokusanywa|Collecté|Recaudado|Arrecadado|المحصّل
 Collection|Makusanyo|Collecte|Recaudación|Arrecadação|التحصيل
 Collection progress|Maendeleo ya makusanyo|Progression de la collecte|Progreso de la recaudación|Progresso da arrecadação|تقدم التحصيل
