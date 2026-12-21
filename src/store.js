@@ -49,8 +49,12 @@
   function detachEvent(id) { (evSubs[id] || []).forEach(function (f) { try { f(); } catch (e) {} }); delete evSubs[id]; KINDS.forEach(function (k) { D[k] = D[k].filter(function (x) { return x.eventId !== id; }); }); }
   function attachEvent(id) {
     if (evSubs[id]) return; evSubs[id] = [];
-    KINDS.forEach(function (k) {
-      evSubs[id].push(db.collection("cel_events").doc(id).collection(k).onSnapshot(function (snap) {
+    KINDS.forEach(function (k) { listenKind(id, k, 0); });
+  }
+  /* a brand-new event may not have reached the server yet: if the database refuses at first, try again a few times */
+  function listenKind(id, k, tries) {
+    if (!evSubs[id]) return;
+    var un = db.collection("cel_events").doc(id).collection(k).onSnapshot(function (snap) {
         snap.docChanges().forEach(function (c) {
           var rec = Object.assign({}, c.doc.data(), { id: c.doc.id, eventId: id });
           D[k] = D[k].filter(function (x) { return !(x.id === rec.id && x.eventId === id); });
@@ -59,8 +63,11 @@
           if (k === "rsvps" && c.type === "added") applyRsvp(rec);
         });
         changed();
-      }, function (err) { console.warn("listen " + k, err && err.code); }));
-    });
+      }, function (err) {
+        if (err && err.code === "permission-denied" && tries < 6 && evSubs[id]) setTimeout(function () { listenKind(id, k, tries + 1); }, 1500 * (tries + 1));
+        else console.warn("listen " + k, err && err.code);
+      });
+    evSubs[id].push(un);
   }
   function applyRsvp(r) {
     if (r.applied) return;
@@ -173,7 +180,7 @@
         var cr; try { cr = await auth.createUserWithEmailAndPassword(li.email, f.password); } catch (e) { throw authErr(e); }
         me = Object.assign({ id: cr.user.uid }, prof); Object.assign(D.settings, prof.settings);
         try { await cr.user.updateProfile({ displayName: prof.name }); } catch (e) {}
-        await db.collection("cel_users").doc(cr.user.uid).set(prof).catch(function (e) { console.warn(e); });
+        db.collection("cel_users").doc(cr.user.uid).set(prof).catch(function (e) { console.warn(e); });
         changed(); return me;
       }
       L = lload();
@@ -228,8 +235,9 @@
         ev.settings = Object.assign({ reminderDays: 3, repeatDays: 7, overdueDays: 3, quietFrom: "21:00", quietTo: "07:00", msgLang: prefs.lang === "sw" ? "sw" : "en", reports: "weekly", approvalLimit: 0 }, ev.settings || {});
         D.events.push(ev);
         if (online) {
-          evRef(ev.id).set(stripEv(ev)).catch(function (e) { console.warn(e); Store.emit("error", e); });
-          db.collection("cel_joins").doc(ev.joinCode).set({ ev: ev.id, by: me.id, at: Date.now() }).catch(function () {});
+          var created = evRef(ev.id).set(stripEv(ev)).catch(function (e) { console.warn(e); Store.emit("error", e); });
+          var jc = ev.joinCode, eid = ev.id;
+          created.then(function () { db.collection("cel_joins").doc(jc).set({ ev: eid, by: me.id, at: Date.now() }).catch(function () {}); });
           attachEvent(ev.id);
         }
         defaultTasks(ev.type).forEach(function (t) { Store.put("tasks", { eventId: ev.id, title: t[0], weeksBefore: t[1], status: "pending" }, true); });
