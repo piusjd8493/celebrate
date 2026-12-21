@@ -114,6 +114,14 @@
 
   /* ================= the Michango tab ================= */
   var flt = "all", q = "";
+  /* family contribution groups */
+  var GROUPS = [["bride", "Bride's family"], ["groom", "Groom's family"], ["family", "Family"], ["friends", "Friends"], ["colleagues", "Colleagues"], ["church", "Church / Community"], ["other", "Other"]];
+  C.GROUPS = GROUPS;
+  function groupCard(ev, rows) {
+    var by = GROUPS.map(function (g) { var r = rows.filter(function (x) { return (x.c.group || "other") === g[0]; }); return { g: g, n: r.length, pl: r.reduce(function (a, x) { return a + x.i.pledged; }, 0), pd: r.reduce(function (a, x) { return a + x.i.paid; }, 0) }; }).filter(function (x) { return x.n; });
+    if (by.length < 2) return "";
+    return '<div class="card"><h3>' + C.esc(t("By family group")) + "</h3>" + by.map(function (x) { var p = x.pl ? Math.round(x.pd * 100 / x.pl) : 0; return '<div style="margin:8px 0"><div class="row between small"><span>' + C.esc(t(x.g[1])) + " · " + x.n + "</span><b>" + C.money(x.pd) + " / " + C.money(x.pl) + '</b></div><div class="bar" style="margin-top:4px"><i style="width:' + Math.min(100, p) + '%"></i></div></div>'; }).join("") + "</div>";
+  }
   C.tabs.contrib = function (ev) {
     var E = C.esc, s = C.eventStats(ev), money = C.can(ev, "money"), all = Store.list("contributors", ev.id);
     var rows = all.map(function (c) { return { c: c, i: info(c) }; });
@@ -128,6 +136,7 @@
       '<div class="row wrap small" style="gap:6px 14px"><span>✅ ' + E(t("Fully paid")) + ": <b>" + counts.paid + "</b></span><span>🟡 " + E(t("Partly paid")) + ": <b>" + counts.partial + "</b></span><span>🔴 " + E(t("Not paid")) + ": <b>" + counts.unpaid + "</b></span>" + (counts.overdue ? "<span>⏰ " + E(t("Overdue")) + ': <b style="color:var(--bad)">' + counts.overdue + "</b></span>" : "") + "</div>" +
       (cost ? '<p class="small" style="margin:10px 0 0">' + E(t("Money collected covers {a}% of planned costs ({b}% if every pledge is paid).", { a: cover, b: coverAll })) + (s.collected + s.unpaidPledges < cost ? ' <b style="color:var(--bad)">' + E(t("Shortfall: {m}", { m: C.money(cost - s.collected - s.unpaidPledges) })) + "</b>" : "") + "</p>" : "") + "</div>" +
       (pending.length && C.can(ev, "confirmPay") ? '<div class="card" style="border-color:var(--warn);background:#FFF9EC"><h3>' + E(t("Payments waiting for confirmation")) + "</h3>" + pending.map(function (p) { var c = all.find(function (x) { return x.id === p.contributorId; }); return '<div class="list-item"><div class="grow"><b>' + E(c ? c.name : p.name || "—") + " · " + C.money(p.amount) + '</b><div class="tiny muted">' + E(methodName(p.method)) + (p.txn ? " · " + E(p.txn) : "") + " · " + E(t("recorded by {p}", { p: (p.by && p.by.name) || "" })) + '</div></div><button class="btn sm gold" data-okp="' + p.id + '">' + E(t("Confirm")) + '</button><button class="btn sm danger" data-nop="' + p.id + '">' + E(t("Reject")) + "</button></div>"; }).join("") + "</div>" : "") +
+      groupCard(ev, rows) +
       '<div class="row wrap" style="margin:14px 0;gap:8px">' + (money ? '<button class="btn gold" id="payC">' + C.ic("wallet") + "Record payment</button>" : "") + (C.can(ev, "money") || C.can(ev, "team") ? '<button class="btn" id="addC">' + C.ic("plus") + 'Add contributor</button><button class="btn" id="impC">' + C.ic("upload") + "Import</button>" : "") +
       '<button class="btn" id="remC">' + C.ic("wa") + E(t("Reminders")) + (due ? ' <span class="badge bad">' + due + "</span>" : "") + '</button><button class="btn" id="askC">' + C.ic("mail") + 'Ask for contributions</button><button class="btn" id="repC">' + C.ic("list") + "Report</button></div>" +
       '<div class="card"><input class="input" id="cq" placeholder="Search contributors" value="' + E(q) + '" style="margin-bottom:10px">' +
@@ -157,7 +166,7 @@
     c = c || { group: "friends" };
     C.sheet("<h2>" + (c.id ? "Edit contributor" : "Add contributor") + '</h2><form id="cf">' + C.field("Full name", "name", c.name, "required") + C.field("Phone (WhatsApp)", "phone", c.phone, 'type="tel" inputmode="tel" placeholder="0712 345 678"') +
       '<div class="grid md-g2" style="gap:0 12px">' + C.field("Amount pledged (" + C.cur() + ")", "pledged", c.pledged || "", 'type="number" min="0" inputmode="numeric" placeholder="e.g. 100000"') + C.field("Payment deadline", "deadline", c.deadline, 'type="date"') + "</div>" +
-      '<label class="field"><span>Group</span><select class="input" name="group">' + C.CATS.map(function (x) { return '<option value="' + x[0] + '"' + (c.group === x[0] ? " selected" : "") + ">" + x[1] + "</option>"; }).join("") + "</select></label>" +
+      '<label class="field"><span>Group</span><select class="input" name="group">' + GROUPS.map(function (x) { return '<option value="' + x[0] + '"' + (c.group === x[0] ? " selected" : "") + ">" + x[1] + "</option>"; }).join("") + "</select></label>" +
       C.field("Note", "note", c.note, 'placeholder="e.g. Will pay in two parts"') +
       '<label class="row small" style="margin-bottom:10px;cursor:pointer"><input type="checkbox" name="noRemind"' + (c.noRemind ? " checked" : "") + ' style="width:18px;height:18px;accent-color:var(--gold)"> ' + C.esc(t("Don't send this person automatic reminders")) + "</label>" +
       '<div class="error" id="err"></div><div class="actions"><button type="button" class="btn" data-close>Cancel</button><button class="btn gold">Save</button></div></form>',

@@ -42,7 +42,7 @@
       (s.budget && s.act > s.budget ? '<p class="small" style="color:var(--bad);font-weight:600;margin-bottom:0">⚠️ ' + E(t("You are {m} over budget.", { m: C.money(s.act - s.budget) })) + "</p>" : "") +
       '<div class="sep"></div><div class="row between small"><span>' + E(t("Contributions collected")) + " <b>" + C.money(s.collected) + "</b> · " + E(t("unpaid pledges")) + " <b>" + C.money(s.unpaidPledges) + "</b></span><b>" + E(t("Covers {p}% of costs", { p: fund })) + "</b></div></div>" +
       (pend.length ? '<div class="card" style="border-color:var(--warn);background:#FFF9EC"><h3>' + E(t("Waiting for approval")) + "</h3>" + pend.map(function (x) { return '<div class="list-item"><div class="grow"><b>' + E(x.item) + " · " + C.money(cost(x)) + '</b><div class="tiny muted">' + E(t("requested by {p}", { p: (x.by && x.by.name) || "" })) + (x.vendor ? " · " + E(x.vendor) : "") + "</div></div>" + (canApprove(ev, cost(x)) ? '<button class="btn sm gold" data-ap="' + x.id + '">' + E(t("Approve")) + '</button><button class="btn sm danger" data-rj="' + x.id + '">' + E(t("Reject")) + "</button>" : '<span class="badge warn">' + E(t("Pending")) + "</span>") + "</div>"; }).join("") + "</div>" : "") +
-      '<div class="card"><div class="card-head"><h3>Expenses</h3><div class="row">' + '<button class="btn sm ghost" id="hist">' + C.ic("list") + "History</button>" + (money ? '<button class="btn gold sm" id="addX">' + C.ic("plus") + "Add expense</button>" : "") + "</div></div>" +
+      '<div class="card"><div class="card-head"><h3>Expenses</h3><div class="row">' + '<button class="btn sm ghost" id="cbk">📒 ' + C.esc(t("Cashbook")) + '</button><button class="btn sm ghost" id="hist">' + C.ic("list") + "History</button>" + (money ? '<button class="btn gold sm" id="addX">' + C.ic("plus") + "Add expense</button>" : "") + "</div></div>" +
       (items.length ? cl.filter(function (c) { return c.items.length; }).map(function (c) {
         var over = c.c.limit && c.act > c.c.limit;
         return '<div style="margin-top:12px"><div class="row between"><b>' + E(t(c.c.name)) + '</b><span class="small" style="color:' + (over ? "var(--bad)" : "var(--ink-2)") + '">' + C.money(c.act) + (c.c.limit ? " / " + C.money(c.c.limit) : "") + "</span></div>" + c.items.map(function (x) {
@@ -64,6 +64,7 @@
       if ((b = $("#addX"))) b.onclick = function () { expenseSheet(ev); };
       if ((b = $("#cats"))) b.onclick = function () { catSheet(ev); };
       $("#hist").onclick = function () { C.historySheet(ev); };
+      $("#cbk").onclick = function () { C.cashbook(ev); };
       $$("[data-x]").forEach(function (r) { r.onclick = function () { expenseSheet(ev, Store.list("expenses", ev.id).find(function (x) { return x.id === r.dataset.x; })); }; });
       $$("[data-ap]").forEach(function (x) { x.onclick = function () { approve(ev, x.dataset.ap, true); }; });
       $$("[data-rj]").forEach(function (x) { x.onclick = function () { approve(ev, x.dataset.rj, false); }; });

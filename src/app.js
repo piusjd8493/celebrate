@@ -14,7 +14,15 @@
     { id: "graduation", name: "Graduation", sw: "Mahafali", icon: "🎓", bg: "#E1E8F3" },
     { id: "babyshower", name: "Baby shower", sw: "Baby shower", icon: "🍼", bg: "#E3F1EE" },
     { id: "anniversary", name: "Anniversary", sw: "Kumbukumbu ya ndoa", icon: "💞", bg: "#F6E0E0" },
-    { id: "bridalshower", name: "Bridal shower / Send-off", sw: "Send-off", icon: "👰", bg: "#F5EBDD" },
+    { id: "bridalshower", name: "Bridal shower", sw: "Send-off", icon: "👰", bg: "#F5EBDD" },
+    { id: "kitchenparty", name: "Kitchen party", icon: "🍳", bg: "#FBE7D6" },
+    { id: "sendoff", name: "Send-off", icon: "🌺", bg: "#F9E0EA" },
+    { id: "dowry", name: "Dowry / Traditional ceremony", icon: "🥁", bg: "#F2E6D0" },
+    { id: "reunion", name: "Family reunion", icon: "👨‍👩‍👧‍👦", bg: "#E4EFE0" },
+    { id: "corporate", name: "Corporate event", icon: "💼", bg: "#E3E8EF" },
+    { id: "religious", name: "Religious celebration", icon: "🙏", bg: "#EFE9F7" },
+    { id: "fundraising", name: "Fundraising / Harambee", icon: "🤝", bg: "#E0F0EC" },
+    { id: "funeral", name: "Funeral / Memorial", icon: "🕊️", bg: "#E9E9EE" },
     { id: "other", name: "Other celebration", sw: "Sherehe nyingine", icon: "🎉", bg: "#EEEBDD" }
   ];
   var THEMES = ["Traditional", "Modern", "Luxury", "Simple", "Garden / Outdoor", "Cultural"];
@@ -25,7 +33,7 @@
   var RSVP = { pending: ["Waiting", ""], yes: ["Attending", "ok"], maybe: ["Maybe", "warn"], no: ["Not attending", "bad"] };
   var DELIVERY = { not_sent: "Not sent", sent: "Sent", delivered: "Delivered" };
   var PROVIDER_CATS = ["Decorator", "Photographer", "Videographer", "Caterer", "Wedding planner", "Makeup artist", "DJ / MC", "Cake designer", "Venue", "Rental equipment", "Other"];
-  function typeOf(id) { return TYPES.find(function (t) { return t.id === id; }) || TYPES[7]; }
+  function typeOf(id) { return TYPES.find(function (t) { return t.id === id; }) || TYPES[TYPES.length - 1]; }
 
   /* ---------- icons ---------- */
   var I = {
@@ -404,13 +412,15 @@
       '<div class="grid md-g2" style="gap:0 14px"><label class="field"><span>Theme</span><select class="input" name="theme">' + THEMES.map(function (t) { return "<option" + (ev.theme === t ? " selected" : "") + ">" + t + "</option>"; }).join("") + "</select></label>" +
       field("Expected guests", "expected", ev.expected, 'type="number" min="0" inputmode="numeric" placeholder="e.g. 150"') + "</div>" +
       field("Budget (" + cur() + ")", "budget", ev.budget, 'type="number" min="0" inputmode="numeric" placeholder="Estimated total spending"') +
+      (function () { var parents = Store.events().filter(function (e) { return e.id !== ev.id && !e.parentId && Store.role(e) === "owner"; });
+        return parents.length && !(ev.id && Store.events().some(function (c) { return c.parentId === ev.id; })) ? '<label class="field"><span>Part of a bigger celebration (optional)</span><select class="input" name="parentId"><option value="">' + esc(I18N.t("No, this is the main celebration")) + "</option>" + parents.map(function (e) { return '<option value="' + e.id + '"' + (ev.parentId === e.id ? " selected" : "") + ">" + esc(e.name) + "</option>"; }).join("") + '</select><small class="muted">' + esc(I18N.t("For example the send-off, kitchen party and wedding under one main wedding. Each keeps its own budget, guests and reports.")) + "</small></label>" : ""; })() +
       '<label class="field"><span>Description</span><textarea class="input" name="description" placeholder="Dress code, programme notes, anything else">' + esc(ev.description) + "</textarea></label>" +
       '<div class="error" id="err"></div><div class="row" style="justify-content:flex-end"><a class="btn" href="' + (editing ? "#/event/" + ev.id : "#/events") + '">Cancel</a><button class="btn gold">' + (editing ? "Save changes" : "Create event") + "</button></div></form>";
     mount(shell(editing ? "Edit event" : "Create event", html, { back: editing ? "#/event/" + ev.id : "#/home" }));
     $$("#typeChips .chip").forEach(function (b) {
       b.onclick = function () {
         $$("#typeChips .chip").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); $("[name=type]").value = b.dataset.type;
-        var n = $("[name=name]"); if (!n.dataset.touched) n.placeholder = "e.g. " + (Store.user.name.split(" ")[0]) + "'s " + typeOf(b.dataset.type).name;
+        var n = $("[name=name]"); if (!n.dataset.touched) n.placeholder = I18N.t(typeOf(b.dataset.type).name) + " – " + Store.user.name.split(" ")[0];
       };
     });
     $("[name=name]").oninput = function () { this.dataset.touched = 1; };
@@ -432,7 +442,8 @@
   function renderEvent() {
     var ev = Store.event(route.args[0]); if (!ev) return go("#/events");
     var tab = route.args[1] || "overview";
-    var tabs = [["overview", "Overview"], ["contrib", "Contributions"], ["budget", "Budget"], ["tasks", "Progress"], ["team", "Committee"], ["guests", "Guests & RSVP"], ["invite", "Invitation"], ["reports", "Reminders & reports"]];
+    var tabs = [["overview", "Overview"], ["contrib", "Contributions"], ["budget", "Budget"], ["tasks", "Progress"], ["team", "Committee"], ["guests", "Guests & RSVP"], ["invite", "Invitation"],
+      ["programme", "Programme"], ["seating", "Seating"], ["vendors", "Suppliers"], ["gifts", "Gifts"], ["day", "Event day"], ["assistant", "Assistant"], ["reports", "Reminders & reports"]];
     var body = '<div class="tabs">' + tabs.map(function (t) { return '<a href="#/event/' + ev.id + "/" + t[0] + '" class="' + (tab === t[0] ? "on" : "") + '">' + t[1] + "</a>"; }).join("") + "</div>";
     var view = Object.assign({ overview: overviewTab, invite: inviteTab, guests: guestsTab }, C.tabs)[tab] || overviewTab;
     var res = view(ev), ro = (tab === "guests" || tab === "invite") && !C.can(ev, "guests");
@@ -442,6 +453,16 @@
     if (ro) $$("#tab input, #tab select, #tab textarea, #tab button").forEach(function (x) { if (!/^(dlPng|dlPdf|shareImg)$/.test(x.id)) { x.disabled = true; x.style.pointerEvents = "none"; } });
   }
 
+  /* ----- one main celebration with several ceremonies (send-off, kitchen party, wedding…) ----- */
+  function ceremonies(ev) {
+    var parent = ev.parentId && Store.event(ev.parentId), kids = Store.events().filter(function (e) { return e.parentId === ev.id; });
+    if (!parent && !kids.length) return "";
+    if (parent) return '<a class="card ceremony-link" href="#/event/' + parent.id + '">' + typeOf(parent.type).icon + " " + esc(I18N.t("Part of {e}", { e: parent.name })) + " →</a>";
+    var all = [ev].concat(kids), sum = function (k) { return all.reduce(function (a, e) { return a + (eventStats(e)[k] || 0); }, 0); };
+    return '<div class="card" style="margin-top:14px"><div class="card-head"><h3>' + esc(I18N.t("Ceremonies in this celebration")) + '</h3><a class="btn sm" href="#/new">' + ic("plus") + esc(I18N.t("Add ceremony")) + "</a></div>" +
+      kids.sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); }).map(function (e) { var st = eventStats(e); return '<a class="list-item" href="#/event/' + e.id + '" style="color:inherit;text-decoration:none"><span style="font-size:22px">' + typeOf(e.type).icon + '</span><div class="grow"><b>' + esc(e.name) + '</b><div class="tiny muted">' + niceDate(e.date) + " · " + money(st.collected) + " / " + money(st.budget) + "</div></div><span>›</span></a>"; }).join("") +
+      '<div class="sep"></div><div class="grid g3" style="gap:8px"><div class="stat"><b style="font-size:16px">' + money(sum("budget")) + "</b><span>" + esc(I18N.t("Total budget")) + '</span></div><div class="stat"><b style="font-size:16px">' + money(sum("collected")) + "</b><span>" + esc(I18N.t("Collected")) + '</span></div><div class="stat"><b style="font-size:16px">' + money(sum("act")) + "</b><span>" + esc(I18N.t("Spending")) + "</span></div></div></div>";
+  }
   /* ----- overview ----- */
   function overviewTab(ev) {
     var t = typeOf(ev.type), st = eventStats(ev), d = daysLeft(ev);
@@ -449,6 +470,7 @@
       '<h2 style="margin-top:10px">' + esc(ev.name) + '</h2><div class="small" style="opacity:.92">' + niceDate(ev.date) + (ev.time ? " · " + niceTime(ev.time) : "") + "</div>" +
       (d >= 0 ? countdownHtml(ev) : '<p style="margin:14px 0 0">This celebration has passed. We hope it was wonderful! 💛</p>') + "</div>" +
       '<div class="grid g4" style="margin-top:14px"><div class="stat gold"><b>' + st.guests + '</b><span>Guests invited</span></div><div class="stat"><b>' + st.yesPeople + '</b><span>People confirmed</span></div><div class="stat"><b>' + st.pending + '</b><span>Waiting reply</span></div><div class="stat"><b>' + st.progress + '%</b><span>Planning done</span></div></div>' +
+      '<h3 style="margin:18px 0 8px">' + esc(I18N.t("Everything for this celebration")) + "</h3>" + C.featureTiles(ev) + ceremonies(ev) +
       '<div class="card" style="margin-top:14px"><div class="card-head"><h3>Event details</h3>' + (C.can(ev, "settings") ? '<a class="btn sm" href="#/edit/' + ev.id + '">' + ic("edit") + "Edit</a>" : '<span class="badge">' + esc(I18N.t(C.roleName ? C.roleName(Store.role(ev)) : Store.role(ev))) + "</span>") + "</div>" +
       detail("Host", ev.host) + detail("Date", niceDate(ev.date)) + detail("Starting time", niceTime(ev.time)) + detail("Location", ev.location) + detail("Theme", ev.theme) +
       detail("Expected guests", ev.expected ? ev.expected : "") + detail("Budget", ev.budget ? money(ev.budget) : "") + detail("Description", ev.description) + "</div></div>" +
@@ -473,6 +495,7 @@
       '<div class="grid g2" style="margin-top:12px;gap:8px"><button class="btn gold" id="dlPng">' + ic("download") + "Image</button><button class=\"btn\" id=\"dlPdf\">" + ic("download") + "PDF</button>" +
       '<button class="btn" id="shWa">' + ic("wa") + "WhatsApp</button><button class=\"btn\" id=\"shSms\">" + ic("sms") + "SMS</button></div>" +
       '<button class="btn block ghost" id="shAny" style="margin-top:4px">' + ic("share") + "Share the picture to other apps</button>" +
+      '<button class="btn block ghost" id="shMail" style="margin-top:4px">' + ic("mail") + "Send by email</button>" +
       (plan.watermark ? '<p class="tiny muted" style="text-align:center">Free plan adds a small “Made with Celebrate” line. <a href="#/plans">Remove it</a></p>' : "") + "</div>" +
       '<div class="card" id="invForm">' +
       '<h3>1. Choose a design</h3><div class="tpl-grid">' + Invite.TEMPLATES.map(function (t) { var locked = t.premium && !plan.premiumTemplates; return '<button class="tpl' + (inv.template === t.id ? " on" : "") + '" data-tpl="' + t.id + '"' + (locked ? ' data-locked="1"' : "") + '><canvas data-thumb="' + t.id + '"></canvas>' + (t.premium ? '<span class="lock badge gold">' + (locked ? "🔒 " : "") + "Premium</span>" : "") + "<small>" + t.name + "</small></button>"; }).join("") + "</div>" +
@@ -521,6 +544,7 @@
       var fname = (ev.name || "invitation").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") || "invitation";
       async function fresh() { await Invite.render(canvas, ev, inv, opts()); return canvas; }
       $("#dlPng").onclick = async function () { var c = await fresh(); c.toBlob(function (b) { saveFile(b, fname + ".png"); }, "image/png"); };
+      $("#shMail").onclick = function () { openUrl("mailto:?subject=" + encodeURIComponent(ev.name) + "&body=" + encodeURIComponent(inviteText(ev))); };
       $("#dlPdf").onclick = async function () { var c = await fresh(); saveFile(Invite.pdfFromCanvas(c), fname + ".pdf"); };
       $("#shAny").onclick = async function () { var c = await fresh(); c.toBlob(function (b) { shareFile(b, fname + ".png", inviteText(ev)); }, "image/png"); };
       $("#shWa").onclick = function () { sendSheet(ev, "wa"); };
@@ -571,7 +595,9 @@
         (!gFilter.q || (g.name + " " + (g.phone || "")).toLowerCase().indexOf(gFilter.q.toLowerCase()) >= 0);
     }).sort(function (a, b) { return a.name.localeCompare(b.name); });
     var html = '<div class="grid g4"><div class="stat gold"><b>' + st.guests + '</b><span>' + esc(I18N.t("Invited ({n} people)", { n: st.people })) + '</span></div><div class="stat"><b style="color:var(--ok)">' + st.yesPeople + '</b><span>People attending</span></div><div class="stat"><b>' + st.pending + '</b><span>Waiting reply</span></div><div class="stat"><b>' + st.notSent + '</b><span>Not sent yet</span></div></div>' +
-      '<div class="row wrap" style="margin:14px 0;gap:8px"><button class="btn gold" id="addG">' + ic("plus") + 'Add guest</button><button class="btn" id="impG">' + ic("upload") + 'Import</button><button class="btn" id="sendG"' + (all.length ? "" : " disabled") + ">" + ic("wa") + 'Send invitations</button><button class="btn" id="pasteG"' + (all.length ? "" : " disabled") + ">" + ic("check") + 'Record replies</button><button class="btn" id="repG"' + (all.length ? "" : " disabled") + ">" + ic("list") + "Report</button></div>" +
+      '<div class="row wrap" style="margin:14px 0;gap:8px"><button class="btn gold" id="addG">' + ic("plus") + 'Add guest</button><button class="btn" id="impG">' + ic("upload") + 'Import</button><button class="btn" id="sendG"' + (all.length ? "" : " disabled") + ">" + ic("wa") + 'Send invitations</button><button class="btn" id="pasteG"' + (all.length ? "" : " disabled") + ">" + ic("check") + 'Record replies</button><button class="btn" id="repG"' + (all.length ? "" : " disabled") + ">" + ic("list") + "Report</button>" +
+      (C.can(ev, "guests") && st.pending && all.some(function (g) { return g.phone && g.delivery && g.delivery !== "not_sent" && (!g.rsvp || g.rsvp === "pending"); }) ? '<button class="btn" id="remG">💌 ' + esc(I18N.t("Remind those who haven't replied")) + "</button>" : "") +
+      (C.can(ev, "guests") && st.yes && daysLeft(ev) >= 0 && daysLeft(ev) <= 3 ? '<button class="btn" id="eveG">📍 ' + esc(I18N.t("Send location and programme")) + "</button>" : "") + "</div>" +
       '<div class="card"><input class="input" id="gq" placeholder="Search guests" value="' + esc(gFilter.q) + '" style="margin-bottom:10px">' +
       '<div class="scroll-x" style="margin-bottom:6px">' + [["all", "All"]].concat(CATS).map(function (c) { return '<button class="chip' + (gFilter.cat === c[0] ? " on" : "") + '" data-cat="' + c[0] + '">' + c[1] + "</button>"; }).join("") + "</div>" +
       '<div class="scroll-x">' + [["all", "Any reply"], ["pending", "Waiting"], ["yes", "Attending"], ["maybe", "Maybe"], ["no", "Not attending"]].map(function (c) { return '<button class="chip' + (gFilter.status === c[0] ? " on" : "") + '" data-st="' + c[0] + '">' + c[1] + "</button>"; }).join("") + "</div>" +
@@ -580,6 +606,8 @@
       }).join("") : '<div class="empty"><div class="art">👥</div>' + (all.length ? "No guests match." : "No guests yet. Add them one by one or import your contacts.") + "</div>") + "</div>" +
       '<p class="tiny muted">' + esc(planFor(ev).guests > 1e6 ? I18N.t("Plan limit: unlimited guests per event.") : I18N.t("Plan limit: {n} guests per event.", { n: planFor(ev).guests })) + "</p>";
     return { html: html, mount: function () {
+      var rb = $("#remG"); if (rb) rb.onclick = function () { C.remindRsvp(ev); };
+      var eb = $("#eveG"); if (eb) eb.onclick = function () { C.sendEve(ev); };
       $("#gq").oninput = function () { gFilter.q = this.value; var p = this.selectionStart; render(); var n = $("#gq"); n.focus(); n.setSelectionRange(p, p); };
       $$("[data-cat]").forEach(function (b) { b.onclick = function () { gFilter.cat = b.dataset.cat; render(); }; });
       $$("[data-st]").forEach(function (b) { b.onclick = function () { gFilter.status = b.dataset.st; render(); }; });
@@ -905,7 +933,9 @@
         (p.g ? "" : '<label class="field" style="text-align:left"><span>Your name</span><input class="input" id="nm"></label>') +
         '<label class="field" style="text-align:left"><span>Message to the host (optional)</span><textarea class="input" id="msg" rows="2"></textarea></label>' +
         (p.e && Store.online ? '<button class="btn gold block" id="sendL" disabled>' + ic("check") + "Send my reply</button>" + '<button class="btn block" id="sendR" disabled style="margin-top:6px">' + ic("wa") + "Also tell the host on WhatsApp</button>" : '<button class="btn gold block" id="sendR" disabled>' + ic("wa") + "Send my reply</button>") + (p.p ? '<button class="btn block ghost" id="sendS" disabled style="margin-top:6px">' + ic("sms") + "Reply by SMS</button>" : "")) +
+      (p.i ? '<div class="entry-pass"><h3>🎟️ ' + esc(T("Your entry pass")) + '</h3><canvas id="passQr" width="220" height="220"></canvas><div class="pass-code">' + esc(p.i.toUpperCase()) + '</div><p class="tiny muted">' + esc(T("Show this at the entrance on the day. Take a screenshot to keep it.")) + "</p></div>" : "") +
       '<p class="tiny muted" style="margin-top:18px">Made with Celebrate – Events &amp; Memories</p></div></div>');
+    if (p.i) { var pq = $("#passQr"); if (pq) Invite.drawQR(pq.getContext("2d"), "CELEBRATE:" + (p.e || "x") + ":" + p.i, 0, 0, 220, "#2B2622", "#FFFFFF"); }
     tick();
     $$("[data-a]").forEach(function (b) { b.onclick = function () { ans = b.dataset.a; $$("[data-a]").forEach(function (x) { x.classList.toggle("on", x === b); }); $("#cnt").classList.toggle("hidden", ans !== "Y"); $$("#sendR,#sendS,#sendL").forEach(function (x) { x.disabled = false; }); }; });
     function reply() {

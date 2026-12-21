@@ -5,7 +5,7 @@
  * The screens only talk to `Store`; all data lives in memory in D and is drawn from there. */
 (function () {
   "use strict";
-  var KINDS = ["guests", "contributors", "payments", "expenses", "tasks", "committee", "msgs", "rsvps"];
+  var KINDS = ["guests", "contributors", "payments", "expenses", "tasks", "committee", "msgs", "rsvps", "programme", "tables", "vendors", "gifts", "issues"];
   var LKEY = "celebrate.v1", PKEY = "celebrate.prefs";
   var listeners = [], changeTimer = null;
   function changed() { clearTimeout(changeTimer); changeTimer = setTimeout(function () { listeners.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); }, 60); }
@@ -361,8 +361,14 @@
       ["Design and send the invitations", 8], ["Book catering (food and drinks)", 8], ["Book decoration", 6], ["Book photographer / videographer", 6], ["Choose outfits", 5],
       ["Arrange transport", 4], ["Plan the programme (order of events)", 3], ["Collect outstanding pledges", 2], ["Confirm RSVPs and final numbers", 1], ["Pay all suppliers", 1], ["Send thank-you messages and final report", -1]];
     var extra = { engagement: [["Buy the ring and gifts", 10], ["Agree on the dowry / family visit plans", 12]], wedding: [["Book church / officiant", 20], ["Buy wedding rings", 10], ["Book MC and DJ", 8], ["Hold the send-off / kitchen party", 4]],
+      kitchenparty: [["Plan games and teachings for the bride", 3], ["Make the gift list", 4]], sendoff: [["Plan the family introductions", 4], ["Book MC and DJ", 8]],
+      dowry: [["Agree on the dowry with both families", 10], ["Choose the family representatives", 12], ["Prepare the gifts for the family", 4]],
+      reunion: [["Contact every family branch", 10], ["Plan activities for children and elders", 4]], corporate: [["Send the agenda to speakers", 3], ["Arrange sound system and projector", 4], ["Prepare name badges", 2]],
+      religious: [["Meet the religious leader", 8], ["Prepare the order of service", 3]], fundraising: [["Set the fundraising target", 12], ["Invite a guest of honour", 8], ["Prepare the pledge cards", 4]],
+      funeral: [["Inform family and friends", 0], ["Arrange the service and burial", 0], ["Organise food for mourners", 0]],
       birthday: [["Order the cake", 2], ["Plan games and entertainment", 3]], graduation: [["Collect gown and plan photos", 3]], babyshower: [["Plan games and gift table", 3]], anniversary: [["Plan the surprise and gifts", 3]], bridalshower: [["Plan games and gifts for the bride", 3]] };
     return base.concat(extra[type] || []).sort(function (a, b) { return b[1] - a[1]; });
   }
+  Store.defaultTasks = defaultTasks;
   window.Store = Store;
 })();

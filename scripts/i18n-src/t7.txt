@@ -1,0 +1,270 @@
+A friendly reminder: please let us know if you can come to {e} on {d}.|Ukumbusho wa kirafiki: tafadhali tujulishe kama utaweza kuja kwenye {e} tarehe {d}.|Petit rappel : merci de nous dire si vous pouvez venir à {e} le {d}.|Un recordatorio amistoso: avísanos si puedes venir a {e} el {d}.|Um lembrete amigável: diga-nos se pode vir a {e} no dia {d}.|تذكير ودي: أخبرنا إن كنت تستطيع حضور {e} يوم {d}.
+A suggested split of {m}, the money you have or were promised.|Mgawanyo unaopendekezwa wa {m}, pesa ulizonazo au ulizoahidiwa.|Une répartition suggérée de {m}, l'argent que vous avez ou qui vous a été promis.|Un reparto sugerido de {m}, el dinero que tienes o te prometieron.|Uma divisão sugerida de {m}, o dinheiro que tem ou que lhe foi prometido.|تقسيم مقترح لـ {m}، المال المتوفر لديك أو الموعود.
+Activity|Shughuli|Activité|Actividad|Atividade|النشاط
+Add a quote|Ongeza bei ya muuzaji|Ajouter un devis|Añadir presupuesto|Adicionar orçamento|إضافة عرض سعر
+Add ceremony|Ongeza sherehe|Ajouter une cérémonie|Añadir ceremonia|Adicionar cerimónia|إضافة مراسم
+Add every contributor with a phone number and the amount they promised. Celebrate reminds only the people who still owe, and sends a receipt after every payment.|Ongeza kila mchangiaji na namba ya simu na kiasi alichoahidi. Celebrate inawakumbusha wale tu wenye deni, na inatuma risiti baada ya kila malipo.|Ajoutez chaque contributeur avec son numéro et le montant promis. Celebrate ne relance que ceux qui doivent encore et envoie un reçu après chaque paiement.|Añade cada contribuyente con su teléfono y el monto prometido. Celebrate recuerda solo a quienes deben y envía un recibo tras cada pago.|Adicione cada contribuinte com o telefone e o valor prometido. O Celebrate lembra só quem ainda deve e envia um recibo após cada pagamento.|أضف كل مساهم برقم هاتفه والمبلغ الذي وعد به. يذكّر Celebrate من عليهم مبالغ فقط ويرسل إيصالًا بعد كل دفعة.
+Add every quote in Suppliers. Celebrate marks the cheapest, and when you book one it goes straight into the budget with its balance and due date.|Ongeza kila bei kwenye Wauzaji. Celebrate inaonyesha iliyo nafuu zaidi, na ukimchagua mmoja anaingia moja kwa moja kwenye bajeti na salio na tarehe ya malipo.|Ajoutez chaque devis dans Fournisseurs. Celebrate indique le moins cher, et quand vous en réservez un, il entre dans le budget avec son solde et son échéance.|Añade cada presupuesto en Proveedores. Celebrate marca el más barato y, al reservar uno, entra al presupuesto con su saldo y fecha de pago.|Adicione cada orçamento em Fornecedores. O Celebrate marca o mais barato e, ao reservar um, entra no orçamento com o saldo e a data de pagamento.|أضف كل عرض سعر في الموردين. يحدد Celebrate الأرخص، وعند حجز أحدهم يدخل الميزانية مع المتبقي وتاريخ الدفع.
+Add gift|Ongeza zawadi|Ajouter un cadeau|Añadir regalo|Adicionar presente|إضافة هدية
+Add item|Ongeza kipengele|Ajouter un élément|Añadir elemento|Adicionar item|إضافة عنصر
+Add table|Ongeza meza|Ajouter une table|Añadir mesa|Adicionar mesa|إضافة طاولة
+Add the prices you get from photographers, caterers, decorators, DJs, MCs and venues. Celebrate shows the cheapest, and when you book one it goes into the budget.|Ongeza bei unazopata kutoka kwa wapiga picha, wapishi, wapambaji, DJ, MC na kumbi. Celebrate inaonyesha iliyo nafuu, na ukimchagua mmoja anaingia kwenye bajeti.|Ajoutez les prix des photographes, traiteurs, décorateurs, DJ, animateurs et salles. Celebrate montre le moins cher, et la réservation entre dans le budget.|Añade los precios de fotógrafos, catering, decoradores, DJ, maestros de ceremonia y salones. Celebrate muestra el más barato y, al reservar, entra al presupuesto.|Adicione os preços de fotógrafos, catering, decoradores, DJ, mestres de cerimónia e espaços. O Celebrate mostra o mais barato e, ao reservar, entra no orçamento.|أضف الأسعار من المصورين ومقدمي الطعام والمزينين ومنسقي الموسيقى ومقدمي الحفل والقاعات. يعرض Celebrate الأرخص، وعند الحجز يدخل الميزانية.
+Add them to the checklist|Ziongeze kwenye orodha ya kazi|Les ajouter à la liste|Añadirlas a la lista|Adicioná-las à lista|أضفها إلى قائمة المهام
+Added to the checklist|Zimeongezwa kwenye orodha|Ajouté à la liste|Añadido a la lista|Adicionado à lista|أُضيفت إلى القائمة
+Advice to the bride|Mawaidha kwa bibi harusi|Conseils à la mariée|Consejos a la novia|Conselhos à noiva|نصائح للعروس
+Agree on the dowry with both families|Kubaliana mahari na familia zote mbili|Convenir de la dot avec les deux familles|Acordar la dote con ambas familias|Acordar o dote com as duas famílias|الاتفاق على المهر مع العائلتين
+Agreed total|Jumla iliyokubaliwa|Total convenu|Total acordado|Total acordado|المبلغ المتفق عليه
+Allow the camera to scan passes.|Ruhusu kamera ili kuscan pasi.|Autorisez la caméra pour scanner les passes.|Permite la cámara para escanear pases.|Permita a câmara para ler os passes.|اسمح بالكاميرا لمسح التذاكر.
+Already checked in at {t}.|Ameshaingia saa {t}.|Déjà enregistré à {t}.|Ya registrado a las {t}.|Já entrou às {t}.|سُجّل دخوله مسبقًا عند {t}.
+Amount paid to {n}|Kiasi kilicholipwa kwa {n}|Montant payé à {n}|Monto pagado a {n}|Valor pago a {n}|المبلغ المدفوع لـ {n}
+Arrange sound system and projector|Andaa vyombo vya sauti na projekta|Prévoir la sonorisation et le projecteur|Organizar sonido y proyector|Preparar som e projetor|تجهيز الصوت وجهاز العرض
+Arrange the service and burial|Andaa ibada na maziko|Organiser la cérémonie et l'inhumation|Organizar el servicio y el entierro|Organizar a cerimónia e o enterro|ترتيب الصلاة والدفن
+Arrived|Amefika|Arrivé|Llegó|Chegou|وصل
+Ask|Uliza|Demander|Preguntar|Perguntar|اسأل
+Ask me|Niulize|Demandez-moi|Pregúntame|Pergunte-me|اسألني
+Ask the venue for a weekday or off-season price, or use a family compound or church hall.|Omba bei ya siku za kazi au msimu usio na shughuli nyingi, au tumia uwanja wa familia au ukumbi wa kanisa.|Demandez un tarif en semaine ou hors saison, ou utilisez une cour familiale ou une salle paroissiale.|Pide precio entre semana o en temporada baja, o usa un patio familiar o salón parroquial.|Peça um preço de dia de semana ou época baixa, ou use um quintal da família ou salão da igreja.|اطلب سعر أيام الأسبوع أو خارج الموسم، أو استخدم فناء العائلة أو قاعة الكنيسة.
+Assistant|Msaidizi|Assistant|Asistente|Assistente|المساعد
+Available cash|Pesa iliyopo|Trésorerie disponible|Efectivo disponible|Dinheiro disponível|النقد المتاح
+Awards and recognition|Tuzo na pongezi|Prix et distinctions|Premios y reconocimientos|Prémios e reconhecimentos|الجوائز والتكريم
+Balance due date|Tarehe ya kulipa salio|Échéance du solde|Fecha de pago del saldo|Data de pagamento do saldo|تاريخ دفع المتبقي
+Book one photographer with a second shooter instead of two companies, and ask for a digital album only.|Chukua mpiga picha mmoja na msaidizi badala ya kampuni mbili, na omba albamu ya kidijitali tu.|Prenez un photographe avec un second plutôt que deux sociétés, et demandez un album numérique seulement.|Contrata un fotógrafo con un ayudante en vez de dos empresas, y pide solo álbum digital.|Contrate um fotógrafo com assistente em vez de duas empresas, e peça só álbum digital.|احجز مصورًا واحدًا مع مساعد بدل شركتين، واطلب ألبومًا رقميًا فقط.
+Book suppliers in the Suppliers page to follow them here.|Chagua wauzaji kwenye ukurasa wa Wauzaji ili uwafuatilie hapa.|Réservez des fournisseurs dans Fournisseurs pour les suivre ici.|Reserva proveedores en Proveedores para seguirlos aquí.|Reserve fornecedores em Fornecedores para os acompanhar aqui.|احجز الموردين من صفحة الموردين لتتابعهم هنا.
+Book the DJ and MC together as one package.|Chukua DJ na MC pamoja kama kifurushi kimoja.|Réservez le DJ et l'animateur ensemble en un seul forfait.|Contrata DJ y maestro de ceremonias juntos en un paquete.|Contrate o DJ e o mestre de cerimónias juntos num pacote.|احجز منسق الموسيقى ومقدم الحفل معًا كباقة واحدة.
+Book this supplier|Mchague muuzaji huyu|Réserver ce fournisseur|Reservar este proveedor|Reservar este fornecedor|احجز هذا المورد
+Booked|Amechaguliwa|Réservé|Reservado|Reservado|محجوز
+Booked and added to the budget|Amechaguliwa na kuongezwa kwenye bajeti|Réservé et ajouté au budget|Reservado y añadido al presupuesto|Reservado e adicionado ao orçamento|تم الحجز والإضافة إلى الميزانية
+Booked total|Jumla ya waliochaguliwa|Total réservé|Total reservado|Total reservado|إجمالي المحجوز
+Break|Mapumziko|Pause|Descanso|Intervalo|استراحة
+Bridal shower|Sherehe ya bi harusi mtarajiwa|Enterrement de vie de jeune fille|Despedida de soltera|Chá de panela|حفل العروس
+Bride's family|Familia ya bibi harusi|Famille de la mariée|Familia de la novia|Família da noiva|عائلة العروس
+Budget limits saved|Vikomo vya bajeti vimehifadhiwa|Limites du budget enregistrées|Límites del presupuesto guardados|Limites do orçamento guardados|تم حفظ حدود الميزانية
+Budget plan|Mpango wa bajeti|Plan de budget|Plan de presupuesto|Plano de orçamento|خطة الميزانية
+By family group|Kwa kundi la familia|Par groupe familial|Por grupo familiar|Por grupo familiar|حسب المجموعة العائلية
+Cash gift|Zawadi ya pesa|Cadeau en espèces|Regalo en efectivo|Presente em dinheiro|هدية نقدية
+Cash gifts|Zawadi za pesa|Cadeaux en espèces|Regalos en efectivo|Presentes em dinheiro|الهدايا النقدية
+Cashbook|Daftari la fedha|Livre de caisse|Libro de caja|Livro de caixa|دفتر النقدية
+Ceremonies in this celebration|Sherehe ndani ya tukio hili|Cérémonies de cette fête|Ceremonias de esta celebración|Cerimónias desta celebração|المراسم في هذا الاحتفال
+Change item|Badilisha kipengele|Modifier l'élément|Cambiar elemento|Alterar item|تعديل العنصر
+Check in|Ingiza|Enregistrer l'arrivée|Registrar llegada|Registar entrada|تسجيل الدخول
+Choose a responsible person with a phone number for the items first.|Kwanza chagua mhusika mwenye namba ya simu kwa kila kipengele.|Choisissez d'abord un responsable avec un numéro pour chaque élément.|Primero elige un responsable con teléfono para cada elemento.|Primeiro escolha um responsável com telefone para cada item.|اختر أولًا مسؤولًا لديه رقم هاتف لكل عنصر.
+Choose table|Chagua meza|Choisir une table|Elegir mesa|Escolher mesa|اختر طاولة
+Choose the family representatives|Chagua wawakilishi wa familia|Choisir les représentants des familles|Elegir a los representantes de la familia|Escolher os representantes da família|اختيار ممثلي العائلة
+Chosen by (name)|Imechaguliwa na (jina)|Choisi par (nom)|Elegido por (nombre)|Escolhido por (nome)|اختاره (الاسم)
+Chosen by {n}|Imechaguliwa na {n}|Choisi par {n}|Elegido por {n}|Escolhido por {n}|اختاره {n}
+Closing and farewell|Kufunga na kuagana|Clôture et au revoir|Cierre y despedida|Encerramento e despedida|الختام والوداع
+Closing remarks|Hotuba ya kufunga|Mot de clôture|Palabras de cierre|Palavras de encerramento|الكلمة الختامية
+Code or name|Msimbo au jina|Code ou nom|Código o nombre|Código ou nome|الرمز أو الاسم
+Contact every family branch|Wasiliana na kila tawi la familia|Contacter chaque branche de la famille|Contactar a cada rama de la familia|Contactar cada ramo da família|التواصل مع كل فرع من العائلة
+Contract or agreement notes|Maelezo ya mkataba au makubaliano|Notes du contrat ou de l'accord|Notas del contrato o acuerdo|Notas do contrato ou acordo|ملاحظات العقد أو الاتفاق
+Contribution|Mchango|Contribution|Contribución|Contribuição|مساهمة
+Corporate event|Tukio la kampuni|Événement d'entreprise|Evento corporativo|Evento corporativo|مناسبة شركة
+Create tables automatically|Tengeneza meza moja kwa moja|Créer les tables automatiquement|Crear mesas automáticamente|Criar mesas automaticamente|إنشاء الطاولات تلقائيًا
+Cutting the cake|Kukata keki|Découpe du gâteau|Corte del pastel|Corte do bolo|قطع الكعكة
+Details|Maelezo|Détails|Detalles|Detalhes|التفاصيل
+Dinner and networking|Chakula cha jioni na kufahamiana|Dîner et networking|Cena y networking|Jantar e networking|عشاء وتعارف
+Dinner is served|Chakula kinaandaliwa|Le dîner est servi|Se sirve la cena|O jantar é servido|تقديم العشاء
+Dowry / Traditional ceremony|Mahari / Sherehe ya kimila|Dot / Cérémonie traditionnelle|Dote / Ceremonia tradicional|Dote / Cerimónia tradicional|المهر / حفل تقليدي
+Emergency contacts|Mawasiliano ya dharura|Contacts d'urgence|Contactos de emergencia|Contactos de emergência|جهات الاتصال للطوارئ
+Empty|Tupu|Vide|Vacía|Vazia|فارغة
+Entrance of the bride|Kuingia kwa bibi harusi|Entrée de la mariée|Entrada de la novia|Entrada da noiva|دخول العروس
+Entrance of the couple|Kuingia kwa maharusi|Entrée des mariés|Entrada de los novios|Entrada dos noivos|دخول العروسين
+Even if every pledge is paid, you are {m} short. Find more contributors or reduce costs.|Hata ahadi zote zikilipwa, mtapungukiwa {m}. Tafuteni wachangiaji zaidi au punguzeni gharama.|Même si toutes les promesses sont payées, il manque {m}. Trouvez d'autres contributeurs ou réduisez les coûts.|Aunque se paguen todas las promesas, faltan {m}. Busca más contribuyentes o reduce costos.|Mesmo que todas as promessas sejam pagas, faltam {m}. Encontre mais contribuintes ou reduza custos.|حتى لو دُفعت كل الوعود، ينقصك {m}. ابحث عن مساهمين أكثر أو قلل التكاليف.
+Event day|Siku ya tukio|Jour J|Día del evento|Dia do evento|يوم المناسبة
+Every item that is not done moves later. Then you can tell everyone the new times.|Kila kipengele ambacho hakijafanyika kinasogezwa mbele. Kisha unaweza kuwajulisha wote muda mpya.|Chaque élément non terminé est décalé. Ensuite vous pouvez prévenir chacun des nouveaux horaires.|Cada elemento no hecho se retrasa. Luego puedes avisar a todos los nuevos horarios.|Cada item por fazer passa para mais tarde. Depois pode avisar todos dos novos horários.|يتأخر كل عنصر لم يُنجز. ثم يمكنك إبلاغ الجميع بالمواعيد الجديدة.
+Everything for this celebration|Kila kitu cha sherehe hii|Tout pour cette fête|Todo para esta celebración|Tudo para esta celebração|كل ما يخص هذا الاحتفال
+Everything looks on track. Readiness {p}%.|Kila kitu kiko sawa. Utayari {p}%.|Tout est en bonne voie. Préparation {p} %.|Todo va bien. Preparación {p}%.|Tudo está no bom caminho. Preparação {p}%.|كل شيء يسير جيدًا. الجاهزية {p}%.
+Family reunion|Mkutano wa familia|Réunion de famille|Reunión familiar|Reunião de família|لقاء عائلي
+First dance|Ngoma ya kwanza|Première danse|Primer baile|Primeira dança|الرقصة الأولى
+For example the send-off, kitchen party and wedding under one main wedding. Each keeps its own budget, guests and reports.|Kwa mfano send-off, kitchen party na harusi chini ya harusi kuu moja. Kila moja ina bajeti, wageni na ripoti zake.|Par exemple le send-off, la kitchen party et le mariage sous un même mariage. Chacun garde son budget, ses invités et ses rapports.|Por ejemplo la despedida, la kitchen party y la boda bajo una boda principal. Cada una tiene su presupuesto, invitados e informes.|Por exemplo a despedida, a kitchen party e o casamento sob um casamento principal. Cada um tem o seu orçamento, convidados e relatórios.|مثل حفل الوداع وحفل المطبخ والزفاف تحت زفاف رئيسي واحد. لكل منها ميزانيته وضيوفه وتقاريره.
+From|Kutoka kwa|De|De|De|من
+Fundraising / Harambee|Harambee / Uchangishaji|Collecte de fonds / Harambee|Recaudación / Harambee|Angariação de fundos / Harambee|جمع التبرعات / هارامبي
+Funeral / Memorial|Msiba / Kumbukumbu|Funérailles / Commémoration|Funeral / Memorial|Funeral / Memorial|عزاء / تأبين
+Games and entertainment|Michezo na burudani|Jeux et animation|Juegos y entretenimiento|Jogos e entretenimento|ألعاب وترفيه
+Games and teachings|Michezo na mafundisho|Jeux et enseignements|Juegos y enseñanzas|Jogos e ensinamentos|ألعاب ونصائح
+General|Kawaida|Général|General|Geral|عام
+Gift|Zawadi|Cadeau|Regalo|Presente|الهدية
+Gifts|Zawadi|Cadeaux|Regalos|Presentes|الهدايا
+Gifts received|Zawadi zilizopokelewa|Cadeaux reçus|Regalos recibidos|Presentes recebidos|الهدايا المستلمة
+Groom's family|Familia ya bwana harusi|Famille du marié|Familia del novio|Família do noivo|عائلة العريس
+Guests arrive|Wageni wanawasili|Arrivée des invités|Llegan los invitados|Chegada dos convidados|وصول الضيوف
+Guests arrive and are seated|Wageni wanawasili na kuketi|Arrivée et installation des invités|Llegan y se sientan los invitados|Chegada e acomodação dos convidados|وصول الضيوف وجلوسهم
+Guests arrived|Wageni waliofika|Invités arrivés|Invitados que llegaron|Convidados que chegaram|الضيوف الواصلون
+Guests at this table|Wageni kwenye meza hii|Invités à cette table|Invitados en esta mesa|Convidados nesta mesa|الضيوف على هذه الطاولة
+Guests by name|Wageni kwa majina|Invités par nom|Invitados por nombre|Convidados por nome|الضيوف حسب الاسم
+Guests without a table|Wageni wasio na meza|Invités sans table|Invitados sin mesa|Convidados sem mesa|ضيوف بلا طاولة
+How was their service?|Huduma yao ilikuwaje?|Comment était leur service ?|¿Qué tal su servicio?|Como foi o serviço?|كيف كانت خدمتهم؟
+I could not find an answer to that. Try words like budget, contributions, guests, seating, programme, suppliers, gifts or check-in, or write to the Celebrate team from Help.|Sijapata jibu la hilo. Jaribu maneno kama bajeti, michango, wageni, meza, ratiba, wauzaji, zawadi au kuingia, au iandikie timu ya Celebrate kupitia Msaada.|Je n'ai pas trouvé de réponse. Essayez des mots comme budget, contributions, invités, tables, programme, fournisseurs, cadeaux ou entrée, ou écrivez à l'équipe Celebrate depuis l'Aide.|No encontré respuesta. Prueba palabras como presupuesto, contribuciones, invitados, mesas, programa, proveedores, regalos o entrada, o escribe al equipo de Celebrate desde Ayuda.|Não encontrei resposta. Experimente palavras como orçamento, contribuições, convidados, mesas, programa, fornecedores, presentes ou entrada, ou escreva à equipa Celebrate na Ajuda.|لم أجد إجابة. جرّب كلمات مثل الميزانية أو المساهمات أو الضيوف أو الطاولات أو البرنامج أو الموردين أو الهدايا أو الدخول، أو راسل فريق Celebrate من المساعدة.
+I watch your money, tasks, guests and suppliers and tell you what needs attention.|Ninafuatilia pesa, kazi, wageni na wauzaji wako na kukuambia kinachohitaji uangalizi.|Je surveille l'argent, les tâches, les invités et les fournisseurs, et je vous dis ce qui demande votre attention.|Vigilo tu dinero, tareas, invitados y proveedores y te digo qué necesita atención.|Acompanho o dinheiro, tarefas, convidados e fornecedores e digo-lhe o que precisa de atenção.|أراقب أموالك ومهامك وضيوفك ومورديك وأخبرك بما يحتاج انتباهك.
+Import your contacts in Guests, design the card in Invitation, then send it one by one so every guest gets their own reply link and entry pass.|Leta anwani zako kwenye Wageni, tengeneza kadi kwenye Mwaliko, kisha itume mmoja mmoja ili kila mgeni apate kiungo chake na pasi ya kuingia.|Importez vos contacts dans Invités, créez la carte dans Invitation, puis envoyez-la un par un pour que chacun ait son lien et son pass.|Importa tus contactos en Invitados, diseña la tarjeta en Invitación y envíala uno por uno para que cada invitado tenga su enlace y pase.|Importe os contactos em Convidados, crie o cartão em Convite e envie um a um para cada convidado ter o seu link e passe.|استورد جهات الاتصال في الضيوف، وصمّم البطاقة في الدعوة، ثم أرسلها واحدًا تلو الآخر ليحصل كل ضيف على رابطه وتذكرة دخوله.
+In|Ingia|Entrée|Entrada|Entrada|وارد
+Inform family and friends|Wajulishe familia na marafiki|Prévenir la famille et les amis|Avisar a familia y amigos|Avisar família e amigos|إبلاغ العائلة والأصدقاء
+Introduction of the families|Utambulisho wa familia|Présentation des familles|Presentación de las familias|Apresentação das famílias|تعريف العائلات
+Invite a guest of honour|Alika mgeni rasmi|Inviter un invité d'honneur|Invitar a un invitado de honor|Convidar um convidado de honra|دعوة ضيف شرف
+Issues|Matatizo|Incidents|Incidencias|Problemas|المشكلات
+Keynote speech|Hotuba kuu|Discours principal|Discurso principal|Discurso principal|الكلمة الرئيسية
+Kitchen party|Kitchen party|Kitchen party|Kitchen party|Kitchen party|حفل المطبخ
+Latest arrivals|Waliofika karibuni|Dernières arrivées|Últimas llegadas|Últimas chegadas|أحدث الواصلين
+Leave empty while nobody has chosen it|Acha wazi kama hakuna aliyekichagua|Laissez vide tant que personne ne l'a choisi|Déjalo vacío si nadie lo eligió|Deixe vazio enquanto ninguém o escolheu|اتركه فارغًا ما لم يختره أحد
+Look at your two biggest costs first. The tips above show what usually saves the most.|Angalia kwanza gharama zako mbili kubwa. Ushauri ulio juu unaonyesha kinachookoa zaidi.|Regardez d'abord vos deux plus gros coûts. Les conseils ci-dessus montrent ce qui fait le plus économiser.|Mira primero tus dos mayores gastos. Los consejos de arriba muestran lo que más ahorra.|Veja primeiro os seus dois maiores custos. As dicas acima mostram o que mais poupa.|انظر أولًا إلى أكبر تكلفتين. النصائح أعلاه توضح ما يوفر أكثر.
+Lowest price|Bei nafuu zaidi|Prix le plus bas|Precio más bajo|Preço mais baixo|أقل سعر
+Main ceremony|Sherehe kuu|Cérémonie principale|Ceremonia principal|Cerimónia principal|المراسم الرئيسية
+Make a wish list so guests know what you need, and nobody buys the same thing twice.|Tengeneza orodha ya mahitaji ili wageni wajue mnachohitaji, na mtu asinunue kitu kimoja mara mbili.|Faites une liste de souhaits pour que les invités sachent ce qu'il vous faut, sans doublons.|Haz una lista de deseos para que los invitados sepan qué necesitas y nadie compre lo mismo dos veces.|Faça uma lista de desejos para os convidados saberem o que precisa, sem repetições.|أنشئ قائمة أمنيات ليعرف الضيوف ما تحتاجه ولا يشتري أحد الشيء نفسه مرتين.
+Make the gift list|Andaa orodha ya zawadi|Préparer la liste de cadeaux|Hacer la lista de regalos|Fazer a lista de presentes|إعداد قائمة الهدايا
+Mark as arrived|Weka amefika|Marquer comme arrivé|Marcar como llegado|Marcar como chegou|تحديد كواصل
+Meet the religious leader|Kutana na kiongozi wa dini|Rencontrer le responsable religieux|Reunirse con el líder religioso|Reunir com o líder religioso|لقاء القائد الديني
+Minutes|Dakika|Minutes|Minutos|Minutos|الدقائق
+Missing activities|Shughuli zinazokosekana|Activités manquantes|Actividades que faltan|Atividades em falta|أنشطة ناقصة
+Money in|Pesa zilizoingia|Entrées|Ingresos|Entradas|الوارد
+Money out|Pesa zilizotoka|Sorties|Egresos|Saídas|الصادر
+Money today|Pesa za leo|Argent du jour|Dinero de hoy|Dinheiro de hoje|أموال اليوم
+Name or number|Jina au namba|Nom ou numéro|Nombre o número|Nome ou número|الاسم أو الرقم
+Next|Inayofuata|Ensuite|Siguiente|A seguir|التالي
+No issues. 🎉|Hakuna matatizo. 🎉|Aucun incident. 🎉|Sin incidencias. 🎉|Sem problemas. 🎉|لا مشكلات. 🎉
+No programme yet.|Hakuna ratiba bado.|Pas encore de programme.|Aún no hay programa.|Ainda sem programa.|لا يوجد برنامج بعد.
+No programme yet. Start with a ready-made one and change it as you like.|Hakuna ratiba bado. Anza na iliyoandaliwa tayari na uibadilishe upendavyo.|Pas encore de programme. Partez d'un modèle prêt et modifiez-le à votre goût.|Aún no hay programa. Empieza con uno listo y cámbialo a tu gusto.|Ainda sem programa. Comece com um pronto e altere como quiser.|لا يوجد برنامج بعد. ابدأ ببرنامج جاهز وعدّله كما تحب.
+No suppliers yet.|Hakuna wauzaji bado.|Pas encore de fournisseurs.|Aún no hay proveedores.|Ainda sem fornecedores.|لا يوجد موردون بعد.
+No table yet|Hana meza bado|Pas encore de table|Aún sin mesa|Ainda sem mesa|لا طاولة بعد
+No tables yet. Let Celebrate create them from your guest list.|Hakuna meza bado. Acha Celebrate izitengeneze kutoka kwenye orodha ya wageni.|Pas encore de tables. Laissez Celebrate les créer à partir de votre liste d'invités.|Aún no hay mesas. Deja que Celebrate las cree desde tu lista de invitados.|Ainda sem mesas. Deixe o Celebrate criá-las a partir da lista de convidados.|لا طاولات بعد. دع Celebrate ينشئها من قائمة ضيوفك.
+No, this is the main celebration|Hapana, hii ndiyo sherehe kuu|Non, c'est la fête principale|No, esta es la celebración principal|Não, esta é a celebração principal|لا، هذا هو الاحتفال الرئيسي
+Nobody found.|Hakuna aliyepatikana.|Personne trouvé.|No se encontró a nadie.|Ninguém encontrado.|لم يُعثر على أحد.
+Nobody has arrived yet.|Hakuna aliyefika bado.|Personne n'est encore arrivé.|Nadie ha llegado aún.|Ainda ninguém chegou.|لم يصل أحد بعد.
+Not yet|Bado|Pas encore|Aún no|Ainda não|ليس بعد
+Nothing booked yet for {c}.|Hakuna aliyechaguliwa bado kwa {c}.|Rien de réservé pour l'instant : {c}.|Nada reservado aún para {c}.|Nada reservado ainda para {c}.|لم يُحجز شيء بعد لـ {c}.
+Now|Sasa|Maintenant|Ahora|Agora|الآن
+On the day, open Event day and scan the entry pass on each guest's phone. Celebrate stops the same pass from being used twice.|Siku ya tukio, fungua Siku ya tukio na uscan pasi ya kuingia kwenye simu ya kila mgeni. Celebrate inazuia pasi moja kutumika mara mbili.|Le jour J, ouvrez Jour J et scannez le pass sur le téléphone de chaque invité. Celebrate empêche d'utiliser deux fois le même pass.|El día del evento, abre Día del evento y escanea el pase en el teléfono de cada invitado. Celebrate impide usar el mismo pase dos veces.|No dia, abra Dia do evento e leia o passe no telemóvel de cada convidado. O Celebrate impede que o mesmo passe seja usado duas vezes.|في يوم المناسبة افتح يوم المناسبة وامسح تذكرة الدخول على هاتف كل ضيف. يمنع Celebrate استخدام التذكرة نفسها مرتين.
+Only {p}% of pledges are collected with {d} days left. Send payment reminders now.|Ni {p}% tu ya ahadi zimekusanywa zikiwa zimebaki siku {d}. Tuma vikumbusho vya malipo sasa.|Seulement {p} % des promesses sont collectées à {d} jours. Envoyez les rappels maintenant.|Solo se ha cobrado el {p}% de las promesas y quedan {d} días. Envía recordatorios ahora.|Só {p}% das promessas foram recebidas e faltam {d} dias. Envie lembretes agora.|جُمع {p}% فقط من الوعود ويتبقى {d} يومًا. أرسل التذكيرات الآن.
+Open Programme, add a ready-made one, then choose who leads each item. If you run late, move the rest with one tap and tell everyone the new times.|Fungua Ratiba, ongeza iliyoandaliwa tayari, kisha chagua anayeongoza kila kipengele. Mkichelewa, sogeza vilivyobaki kwa kubonyeza mara moja na uwajulishe wote.|Ouvrez Programme, ajoutez un modèle prêt, puis choisissez qui mène chaque élément. En cas de retard, décalez le reste d'un geste et prévenez tout le monde.|Abre Programa, añade uno listo y elige quién dirige cada elemento. Si vas tarde, mueve el resto con un toque y avisa a todos.|Abra Programa, adicione um pronto e escolha quem lidera cada item. Se houver atraso, mova o resto com um toque e avise todos.|افتح البرنامج وأضف برنامجًا جاهزًا ثم اختر من يقود كل فقرة. إذا تأخرت، انقل الباقي بلمسة وأبلغ الجميع.
+Open Seating, create tables automatically, then seat everyone automatically. Ushers can search any name to find the table.|Fungua Meza, tengeneza meza moja kwa moja, kisha waketishe wote moja kwa moja. Wahudumu wanaweza kutafuta jina lolote kupata meza.|Ouvrez Tables, créez les tables puis placez tout le monde automatiquement. Les placeurs cherchent un nom pour trouver la table.|Abre Mesas, crea las mesas y sienta a todos automáticamente. Los ujieres buscan cualquier nombre para encontrar la mesa.|Abra Mesas, crie as mesas e sente todos automaticamente. Os recetores procuram qualquer nome para achar a mesa.|افتح الجلوس وأنشئ الطاولات ثم أجلس الجميع تلقائيًا. يمكن للمرشدين البحث عن أي اسم لمعرفة الطاولة.
+Opening|Ufunguzi|Ouverture|Apertura|Abertura|الافتتاح
+Opening prayer|Sala ya ufunguzi|Prière d'ouverture|Oración de apertura|Oração de abertura|دعاء الافتتاح
+Opening remarks|Hotuba ya ufunguzi|Mot d'ouverture|Palabras de apertura|Palavras de abertura|الكلمة الافتتاحية
+Or cash amount|Au kiasi cha pesa|Ou montant en espèces|O monto en efectivo|Ou valor em dinheiro|أو مبلغ نقدي
+Organise food for mourners|Andaa chakula kwa waombolezaji|Organiser le repas des proches|Organizar comida para los dolientes|Organizar comida para os presentes|ترتيب الطعام للمعزين
+Out|Toka|Sortie|Salida|Saída|صادر
+Part of a bigger celebration (optional)|Sehemu ya sherehe kubwa (si lazima)|Fait partie d'une plus grande fête (facultatif)|Parte de una celebración mayor (opcional)|Parte de uma celebração maior (opcional)|جزء من احتفال أكبر (اختياري)
+Part of {e}|Sehemu ya {e}|Fait partie de {e}|Parte de {e}|Parte de {e}|جزء من {e}
+Party and dancing|Sherehe na kucheza|Fête et danse|Fiesta y baile|Festa e dança|حفلة ورقص
+Pay {n} the balance of {m} by {d}.|Mlipe {n} salio la {m} kabla ya {d}.|Payer à {n} le solde de {m} avant le {d}.|Paga a {n} el saldo de {m} antes del {d}.|Pague a {n} o saldo de {m} até {d}.|ادفع لـ {n} المتبقي {m} قبل {d}.
+People to seat|Watu wa kuketishwa|Personnes à placer|Personas por sentar|Pessoas a sentar|أشخاص بحاجة لمقاعد
+Plan activities for children and elders|Panga shughuli za watoto na wazee|Prévoir des activités pour enfants et aînés|Planear actividades para niños y mayores|Planear atividades para crianças e idosos|تخطيط أنشطة للأطفال وكبار السن
+Plan games and teachings for the bride|Panga michezo na mafundisho kwa bibi harusi|Prévoir jeux et enseignements pour la mariée|Planear juegos y enseñanzas para la novia|Planear jogos e ensinamentos para a noiva|تخطيط ألعاب ونصائح للعروس
+Plan the family introductions|Panga utambulisho wa familia|Préparer la présentation des familles|Planear la presentación de las familias|Planear a apresentação das famílias|تخطيط تعريف العائلات
+Planned costs are {m} above your budget.|Gharama zilizopangwa zimezidi bajeti kwa {m}.|Les coûts prévus dépassent le budget de {m}.|Los costos previstos superan el presupuesto en {m}.|Os custos previstos ultrapassam o orçamento em {m}.|التكاليف المخططة تتجاوز الميزانية بـ {m}.
+Planned now: {m}|Iliyopangwa sasa: {m}|Prévu actuellement : {m}|Previsto ahora: {m}|Previsto agora: {m}|المخطط حاليًا: {m}
+Prepare name badges|Andaa beji za majina|Préparer les badges|Preparar gafetes|Preparar crachás|تجهيز بطاقات الأسماء
+Prepare the gifts for the family|Andaa zawadi kwa familia|Préparer les cadeaux pour la famille|Preparar los regalos para la familia|Preparar os presentes para a família|تجهيز الهدايا للعائلة
+Prepare the order of service|Andaa mpangilio wa ibada|Préparer le déroulement du culte|Preparar el orden del servicio|Preparar a ordem do culto|تجهيز ترتيب الصلاة
+Prepare the pledge cards|Andaa kadi za ahadi|Préparer les cartes de promesse|Preparar las tarjetas de promesa|Preparar os cartões de promessa|تجهيز بطاقات التعهد
+Presentation of gifts|Kutoa zawadi|Remise des cadeaux|Entrega de regalos|Entrega de presentes|تقديم الهدايا
+Presentations|Mawasilisho|Présentations|Presentaciones|Apresentações|العروض
+Price (about)|Bei (takriban)|Prix (environ)|Precio (aprox.)|Preço (cerca de)|السعر (تقريبًا)
+Price quoted|Bei iliyotajwa|Prix proposé|Precio cotizado|Preço orçado|السعر المعروض
+Print|Chapisha|Imprimer|Imprimir|Imprimir|طباعة
+Programme|Ratiba|Programme|Programa|Programa|البرنامج
+Programme of the day|Ratiba ya siku|Programme de la journée|Programa del día|Programa do dia|برنامج اليوم
+Programme updated|Ratiba imesasishwa|Programme mis à jour|Programa actualizado|Programa atualizado|تم تحديث البرنامج
+Ready-made programme|Ratiba iliyoandaliwa tayari|Programme prêt à l'emploi|Programa listo|Programa pronto|برنامج جاهز
+Record a payment|Rekodi malipo|Enregistrer un paiement|Registrar un pago|Registar um pagamento|تسجيل دفعة
+Record each gift so you can thank everyone.|Rekodi kila zawadi ili uweze kumshukuru kila mtu.|Enregistrez chaque cadeau pour remercier tout le monde.|Registra cada regalo para agradecer a todos.|Registe cada presente para agradecer a todos.|سجّل كل هدية لتشكر الجميع.
+Record gifts in Gifts as they arrive. After the celebration, thank everyone with one tap.|Rekodi zawadi kwenye Zawadi zinapofika. Baada ya sherehe, washukuru wote kwa kubonyeza mara moja.|Enregistrez les cadeaux dans Cadeaux à leur arrivée. Après la fête, remerciez tout le monde d'un geste.|Registra los regalos en Regalos al llegar. Después, agradece a todos con un toque.|Registe os presentes em Presentes quando chegam. Depois, agradeça a todos com um toque.|سجّل الهدايا في الهدايا عند وصولها. بعد الاحتفال اشكر الجميع بلمسة.
+Registration and welcome drinks|Usajili na vinywaji vya kukaribisha|Accueil et cocktail de bienvenue|Registro y bebida de bienvenida|Registo e bebida de boas-vindas|التسجيل ومشروبات الترحيب
+Religious celebration|Sherehe ya kidini|Fête religieuse|Celebración religiosa|Celebração religiosa|احتفال ديني
+Remind those who haven't replied|Wakumbushe wasiojibu|Relancer ceux qui n'ont pas répondu|Recordar a quienes no respondieron|Lembrar quem não respondeu|ذكّر من لم يردوا
+Rent outfits or ask a tailor for a package for the whole family group.|Kodi mavazi au omba fundi akupe bei ya kifurushi kwa kundi zima la familia.|Louez les tenues ou demandez à un tailleur un forfait pour tout le groupe familial.|Alquila los trajes o pide a un sastre un paquete para todo el grupo familiar.|Alugue as roupas ou peça a um alfaiate um pacote para todo o grupo familiar.|استأجر الملابس أو اطلب من خياط باقة لكل المجموعة العائلية.
+Report an issue|Ripoti tatizo|Signaler un incident|Reportar una incidencia|Comunicar um problema|الإبلاغ عن مشكلة
+Responsible (MC, speaker, family member…)|Mhusika (MC, mzungumzaji, mwanafamilia…)|Responsable (animateur, orateur, membre de la famille…)|Responsable (presentador, orador, familiar…)|Responsável (mestre de cerimónias, orador, familiar…)|المسؤول (مقدم الحفل، متحدث، فرد من العائلة…)
+Reuse ceremony flowers at the reception and rent decorations instead of buying.|Tumia tena maua ya ibada kwenye ukumbi na kodi mapambo badala ya kununua.|Réutilisez les fleurs de la cérémonie à la réception et louez la décoration au lieu d'acheter.|Reutiliza las flores de la ceremonia en la recepción y alquila la decoración en vez de comprar.|Reutilize as flores da cerimónia na receção e alugue a decoração em vez de comprar.|أعد استخدام زهور المراسم في الاستقبال واستأجر الزينة بدل شرائها.
+Review|Tathmini|Avis|Reseña|Avaliação|التقييم
+Running late? Move the rest|Mmechelewa? Sogeza vilivyobaki|En retard ? Décaler la suite|¿Vas tarde? Mueve el resto|Atrasado? Mova o resto|متأخر؟ انقل الباقي
+Say thank you|Sema asante|Dire merci|Dar las gracias|Agradecer|قل شكرًا
+Scan entry pass|Scan pasi ya kuingia|Scanner le pass d'entrée|Escanear pase de entrada|Ler passe de entrada|مسح تذكرة الدخول
+Seat everyone automatically|Waketishe wote moja kwa moja|Placer tout le monde automatiquement|Sentar a todos automáticamente|Sentar todos automaticamente|أجلس الجميع تلقائيًا
+Seating|Meza na viti|Plan de table|Mesas|Mesas|الجلوس
+Seating plan|Mpangilio wa meza|Plan de table|Plano de mesas|Plano de mesas|مخطط الجلوس
+Seats|Viti|Places|Asientos|Lugares|المقاعد
+Seats per table|Viti kwa kila meza|Places par table|Asientos por mesa|Lugares por mesa|مقاعد لكل طاولة
+Send by email|Tuma kwa barua pepe|Envoyer par e-mail|Enviar por correo|Enviar por e-mail|إرسال بالبريد
+Send location and programme|Tuma mahali na ratiba|Envoyer le lieu et le programme|Enviar ubicación y programa|Enviar local e programa|إرسال الموقع والبرنامج
+Send the agenda to speakers|Tuma ratiba kwa wazungumzaji|Envoyer l'ordre du jour aux intervenants|Enviar la agenda a los ponentes|Enviar a agenda aos oradores|إرسال جدول الأعمال للمتحدثين
+Send the programme to the committee|Tuma ratiba kwa kamati|Envoyer le programme au comité|Enviar el programa al comité|Enviar o programa à comissão|إرسال البرنامج إلى اللجنة
+Serve a buffet instead of plated meals, and confirm final numbers from the RSVPs before paying.|Andaa bufee badala ya kupakulia sahani, na thibitisha idadi kamili kutoka kwa majibu ya wageni kabla ya kulipa.|Servez un buffet plutôt qu'un repas à l'assiette, et confirmez le nombre final grâce aux réponses avant de payer.|Sirve bufé en lugar de platos servidos, y confirma el número final con las respuestas antes de pagar.|Sirva bufete em vez de pratos servidos, e confirme o número final pelas respostas antes de pagar.|قدّم بوفيه بدل الأطباق المقدمة، وأكّد العدد النهائي من الردود قبل الدفع.
+Set a budget or add contributions first.|Kwanza weka bajeti au ongeza michango.|Fixez d'abord un budget ou ajoutez des contributions.|Primero fija un presupuesto o añade contribuciones.|Primeiro defina um orçamento ou adicione contribuições.|حدد ميزانية أو أضف مساهمات أولًا.
+Set a small limit for extras and ask the treasurer to approve each one.|Weka kikomo kidogo kwa ziada na mwombe mweka hazina aidhinishe kila moja.|Fixez une petite limite pour les extras et faites approuver chacun par le trésorier.|Pon un límite pequeño para extras y pide al tesorero aprobar cada uno.|Defina um limite pequeno para extras e peça ao tesoureiro que aprove cada um.|ضع حدًا صغيرًا للإضافات واطلب من أمين الصندوق الموافقة على كل منها.
+Set the fundraising target|Weka lengo la uchangishaji|Fixer l'objectif de collecte|Fijar la meta de recaudación|Definir a meta de angariação|تحديد هدف جمع التبرعات
+Share cars between families and plan one trip route.|Shirikini magari kati ya familia na pangeni njia moja ya safari.|Partagez les voitures entre familles et prévoyez un seul trajet.|Compartan autos entre familias y planeen una sola ruta.|Partilhem carros entre famílias e planeiem um só percurso.|تشاركوا السيارات بين العائلات وخططوا لمسار واحد.
+Share the wish list|Shiriki orodha ya mahitaji|Partager la liste de souhaits|Compartir la lista de deseos|Partilhar a lista de desejos|مشاركة قائمة الأمنيات
+Shop link (optional)|Kiungo cha duka (si lazima)|Lien de la boutique (facultatif)|Enlace de la tienda (opcional)|Link da loja (opcional)|رابط المتجر (اختياري)
+Show on a big screen|Onyesha kwenye skrini kubwa|Afficher sur grand écran|Mostrar en pantalla grande|Mostrar num ecrã grande|اعرض على شاشة كبيرة
+Show this at the entrance on the day. Take a screenshot to keep it.|Onyesha hii mlangoni siku ya tukio. Piga picha ya skrini kuihifadhi.|Montrez-le à l'entrée le jour J. Faites une capture d'écran pour le garder.|Muéstralo en la entrada el día del evento. Haz una captura para guardarlo.|Mostre isto à entrada no dia. Faça uma captura de ecrã para guardar.|اعرض هذا عند المدخل يوم المناسبة. التقط صورة للشاشة لحفظه.
+Show your entry pass at the entrance: {u}|Onyesha pasi yako ya kuingia mlangoni: {u}|Montrez votre pass à l'entrée : {u}|Muestra tu pase en la entrada: {u}|Mostre o seu passe à entrada: {u}|اعرض تذكرة دخولك عند المدخل: {u}
+Someone else|Mtu mwingine|Quelqu'un d'autre|Otra persona|Outra pessoa|شخص آخر
+Speeches and thanks|Hotuba na shukrani|Discours et remerciements|Discursos y agradecimientos|Discursos e agradecimentos|الكلمات والشكر
+Spent today|Matumizi ya leo|Dépensé aujourd'hui|Gastado hoy|Gasto hoje|المصروف اليوم
+Start from the money you are sure of: contributions already paid plus pledges from close family. Use the budget plan above to split it, and keep 5% for surprises.|Anza na pesa ulizo na uhakika nazo: michango iliyolipwa pamoja na ahadi za familia ya karibu. Tumia mpango wa bajeti ulio juu kuigawanya, na weka 5% kwa dharura.|Partez de l'argent sûr : contributions déjà payées et promesses de la famille proche. Utilisez le plan ci-dessus pour répartir, et gardez 5 % pour les imprévus.|Parte del dinero seguro: contribuciones ya pagadas y promesas de la familia cercana. Usa el plan de arriba para repartirlo y guarda un 5% para imprevistos.|Comece pelo dinheiro garantido: contribuições já pagas e promessas da família próxima. Use o plano acima para dividir e guarde 5% para imprevistos.|ابدأ بالمال المضمون: المساهمات المدفوعة ووعود العائلة القريبة. استخدم خطة الميزانية أعلاه لتقسيمه واحتفظ بـ 5% للطوارئ.
+Still to thank|Bado kushukuru|Reste à remercier|Por agradecer|Por agradecer|بانتظار الشكر
+Suppliers|Wauzaji|Fournisseurs|Proveedores|Fornecedores|الموردون
+Suppliers and quotes|Wauzaji na bei|Fournisseurs et devis|Proveedores y presupuestos|Fornecedores e orçamentos|الموردون والعروض
+Table|Meza|Table|Mesa|Mesa|الطاولة
+Tables|Meza|Tables|Mesas|Mesas|الطاولات
+Tables are made for VIP, family, friends and other guests, by the number of people in each group.|Meza zinatengenezwa kwa wageni maalum, familia, marafiki na wengine, kulingana na idadi ya watu kwenye kila kundi.|Les tables sont créées pour VIP, famille, amis et autres invités, selon le nombre de personnes de chaque groupe.|Se crean mesas para VIP, familia, amigos y otros invitados, según las personas de cada grupo.|As mesas são criadas para VIP, família, amigos e outros, conforme o número de pessoas de cada grupo.|تُنشأ طاولات لكبار الضيوف والعائلة والأصدقاء وغيرهم حسب عدد الأشخاص في كل مجموعة.
+Tables created|Meza zimetengenezwa|Tables créées|Mesas creadas|Mesas criadas|تم إنشاء الطاولات
+Tell each person their time|Mjulishe kila mtu muda wake|Prévenir chacun de son horaire|Avisar a cada persona su hora|Avisar cada pessoa da sua hora|أبلغ كل شخص بموعده
+Tell us which one you choose, so nobody buys the same thing twice. Thank you! 💛|Tujulishe utakachochagua, ili mtu asinunue kitu kimoja mara mbili. Asante! 💛|Dites-nous ce que vous choisissez, pour éviter les doublons. Merci ! 💛|Dinos cuál eliges, para que nadie compre lo mismo dos veces. ¡Gracias! 💛|Diga-nos qual escolhe, para ninguém comprar o mesmo duas vezes. Obrigado! 💛|أخبرنا بما تختاره حتى لا يشتري أحد الشيء نفسه مرتين. شكرًا! 💛
+Thank everyone ({n})|Washukuru wote ({n})|Remercier tout le monde ({n})|Agradecer a todos ({n})|Agradecer a todos ({n})|اشكر الجميع ({n})
+Thank you so much for your gift ({g}) for {e}. It means a lot to us! 💛|Asante sana kwa zawadi yako ({g}) kwa {e}. Ina maana kubwa kwetu! 💛|Merci beaucoup pour votre cadeau ({g}) pour {e}. Cela nous touche beaucoup ! 💛|Muchas gracias por tu regalo ({g}) para {e}. ¡Significa mucho para nosotros! 💛|Muito obrigado pelo seu presente ({g}) para {e}. Significa muito para nós! 💛|شكرًا جزيلًا على هديتك ({g}) في {e}. إنها تعني لنا الكثير! 💛
+Thanked|Ameshukuriwa|Remercié|Agradecido|Agradecido|تم الشكر
+The celebration is over. Tap a supplier to give a review.|Sherehe imeisha. Gusa muuzaji kutoa tathmini.|La fête est terminée. Touchez un fournisseur pour donner un avis.|La celebración terminó. Toca un proveedor para dejar una reseña.|A celebração terminou. Toque num fornecedor para o avaliar.|انتهى الاحتفال. اضغط على مورد لتقييمه.
+This page is for the celebration day: check guests in at the entrance and follow everything from one screen.|Ukurasa huu ni wa siku ya sherehe: wapokee wageni mlangoni na ufuatilie kila kitu kwenye skrini moja.|Cette page est pour le jour J : enregistrez les invités à l'entrée et suivez tout sur un seul écran.|Esta página es para el día: registra a los invitados en la entrada y sigue todo desde una pantalla.|Esta página é para o dia: registe os convidados à entrada e acompanhe tudo num só ecrã.|هذه الصفحة ليوم الاحتفال: سجّل دخول الضيوف عند المدخل وتابع كل شيء من شاشة واحدة.
+This pass is for another celebration.|Pasi hii ni ya sherehe nyingine.|Ce pass est pour une autre fête.|Este pase es de otra celebración.|Este passe é de outra celebração.|هذه التذكرة لاحتفال آخر.
+This pass was not found in the guest list.|Pasi hii haipo kwenye orodha ya wageni.|Ce pass n'est pas dans la liste des invités.|Este pase no está en la lista de invitados.|Este passe não está na lista de convidados.|هذه التذكرة غير موجودة في قائمة الضيوف.
+This phone can't scan here. Type the guest's code or search the name instead.|Simu hii haiwezi kuscan hapa. Andika msimbo wa mgeni au tafuta jina.|Ce téléphone ne peut pas scanner ici. Tapez le code de l'invité ou cherchez son nom.|Este teléfono no puede escanear aquí. Escribe el código o busca el nombre.|Este telemóvel não consegue ler aqui. Escreva o código ou procure o nome.|لا يمكن لهذا الهاتف المسح هنا. اكتب رمز الضيف أو ابحث بالاسم.
+Time|Muda|Heure|Hora|Hora|الوقت
+Today is the day! The control room updates live for the whole committee.|Leo ndiyo siku! Chumba cha uongozi kinasasishwa moja kwa moja kwa kamati nzima.|C'est le jour J ! La salle de contrôle se met à jour en direct pour tout le comité.|¡Hoy es el día! La sala de control se actualiza en vivo para todo el comité.|Hoje é o dia! A sala de controlo atualiza ao vivo para toda a comissão.|اليوم هو اليوم! غرفة التحكم تتحدث مباشرة لكل اللجنة.
+Tools|Zana|Outils|Herramientas|Ferramentas|الأدوات
+Type a name or phone|Andika jina au simu|Tapez un nom ou un numéro|Escribe un nombre o teléfono|Escreva um nome ou telefone|اكتب اسمًا أو رقمًا
+Use these as budget limits|Tumia hizi kama vikomo vya bajeti|Utiliser comme limites du budget|Usar como límites del presupuesto|Usar como limites do orçamento|استخدمها كحدود للميزانية
+Usher: find a guest|Mhudumu: tafuta mgeni|Placeur : trouver un invité|Ujier: buscar invitado|Recetor: encontrar convidado|المرشد: ابحث عن ضيف
+VIP arrived: {a} of {b}|Wageni maalum waliofika: {a} kati ya {b}|VIP arrivés : {a} sur {b}|VIP llegados: {a} de {b}|VIP chegados: {a} de {b}|كبار الضيوف الواصلون: {a} من {b}
+VIP guest|Mgeni maalum (VIP)|Invité VIP|Invitado VIP|Convidado VIP|ضيف مميز
+Ways to save money|Njia za kuokoa pesa|Comment économiser|Formas de ahorrar|Formas de poupar|طرق لتوفير المال
+We add a programme for this kind of celebration, starting at {t}. You can change every item afterwards.|Tunaongeza ratiba ya aina hii ya sherehe, kuanzia {t}. Unaweza kubadilisha kila kipengele baadaye.|Nous ajoutons un programme pour ce type de fête, à partir de {t}. Vous pourrez tout modifier ensuite.|Añadimos un programa para este tipo de celebración, desde las {t}. Puedes cambiar todo después.|Adicionamos um programa para este tipo de celebração, a partir das {t}. Pode alterar tudo depois.|نضيف برنامجًا لهذا النوع من الاحتفالات يبدأ عند {t}. يمكنك تعديل كل فقرة لاحقًا.
+We look forward to seeing you tomorrow at {e}!|Tunatarajia kukuona kesho kwenye {e}!|Nous avons hâte de vous voir demain à {e} !|¡Te esperamos mañana en {e}!|Esperamos vê-lo amanhã em {e}!|نتطلع لرؤيتك غدًا في {e}!
+Welcome|Karibu|Accueil|Bienvenida|Boas-vindas|الترحيب
+Welcome by the MC|Makaribisho ya MC|Mot de bienvenue de l'animateur|Bienvenida del presentador|Boas-vindas do mestre de cerimónias|ترحيب مقدم الحفل
+Welcome, {n}!|Karibu, {n}!|Bienvenue, {n} !|¡Bienvenido/a, {n}!|Bem-vindo/a, {n}!|أهلًا بك يا {n}!
+What needs attention|Kinachohitaji uangalizi|Ce qui demande votre attention|Lo que necesita atención|O que precisa de atenção|ما يحتاج الانتباه
+Wish list|Orodha ya mahitaji|Liste de souhaits|Lista de deseos|Lista de desejos|قائمة الأمنيات
+Wish list item|Kipengele cha orodha ya mahitaji|Élément de la liste|Elemento de la lista|Item da lista|عنصر من القائمة
+Wish list taken|Orodha iliyochaguliwa|Liste réservée|Lista elegida|Lista escolhida|المختار من القائمة
+Write the gift or the cash amount.|Andika zawadi au kiasi cha pesa.|Indiquez le cadeau ou le montant.|Escribe el regalo o el monto.|Escreva o presente ou o valor.|اكتب الهدية أو المبلغ النقدي.
+You need {n} more seats.|Unahitaji viti {n} zaidi.|Il vous faut {n} places de plus.|Necesitas {n} asientos más.|Precisa de mais {n} lugares.|تحتاج {n} مقاعد إضافية.
+Your celebration assistant|Msaidizi wa sherehe yako|Votre assistant de fête|Tu asistente de celebración|O seu assistente de celebração|مساعد احتفالك
+Your checklist has everything for this kind of celebration.|Orodha yako ina kila kitu kwa aina hii ya sherehe.|Votre liste contient tout pour ce type de fête.|Tu lista tiene todo para este tipo de celebración.|A sua lista tem tudo para este tipo de celebração.|قائمتك تحتوي كل ما يلزم لهذا النوع من الاحتفالات.
+Your entry pass|Pasi yako ya kuingia|Votre pass d'entrée|Tu pase de entrada|O seu passe de entrada|تذكرة دخولك
+e.g. Cutting the cake|mf. Kukata keki|ex. Découpe du gâteau|ej. Corte del pastel|ex. Corte do bolo|مثال: قطع الكعكة
+e.g. Fridge|mf. Jokofu|ex. Réfrigérateur|ej. Nevera|ex. Frigorífico|مثال: ثلاجة
+e.g. How do I collect contributions?|mf. Nakusanyaje michango?|ex. Comment collecter les contributions ?|ej. ¿Cómo cobro las contribuciones?|ex. Como recolho as contribuições?|مثال: كيف أجمع المساهمات؟
+e.g. The generator is not working|mf. Jenereta haifanyi kazi|ex. Le groupe électrogène ne marche pas|ej. El generador no funciona|ex. O gerador não funciona|مثال: المولد لا يعمل
+min|dak|min|min|min|د
+seats|viti|places|asientos|lugares|مقاعد
+{e} is over. Send thank-you messages to guests and contributors.|{e} imeisha. Tuma ujumbe wa shukrani kwa wageni na wachangiaji.|{e} est terminé. Envoyez des remerciements aux invités et contributeurs.|{e} terminó. Envía mensajes de agradecimiento a invitados y contribuyentes.|{e} terminou. Envie agradecimentos a convidados e contribuintes.|انتهى {e}. أرسل رسائل شكر للضيوف والمساهمين.
+{e} is tomorrow! Send the location and programme to the guests who are coming.|{e} ni kesho! Tuma mahali na ratiba kwa wageni watakaokuja.|{e}, c'est demain ! Envoyez le lieu et le programme aux invités présents.|¡{e} es mañana! Envía la ubicación y el programa a los invitados que vienen.|{e} é amanhã! Envie o local e o programa aos convidados que vêm.|{e} غدًا! أرسل الموقع والبرنامج للضيوف القادمين.
+{n} free|{n} wazi|{n} libres|{n} libres|{n} livres|{n} متاحة
+{n} guests have not received the invitation yet.|Wageni {n} bado hawajapata mwaliko.|{n} invités n'ont pas encore reçu l'invitation.|{n} invitados aún no recibieron la invitación.|{n} convidados ainda não receberam o convite.|{n} ضيوف لم يستلموا الدعوة بعد.
+{n} guests have not replied to the invitation for {e}. Send a friendly reminder.|Wageni {n} hawajajibu mwaliko wa {e}. Tuma ukumbusho wa kirafiki.|{n} invités n'ont pas répondu pour {e}. Envoyez un petit rappel.|{n} invitados no han respondido a {e}. Envía un recordatorio amable.|{n} convidados não responderam a {e}. Envie um lembrete amigável.|{n} ضيوف لم يردوا على دعوة {e}. أرسل تذكيرًا وديًا.
+{n} guests seated|Wageni {n} wameketishwa|{n} invités placés|{n} invitados sentados|{n} convidados sentados|تم إجلاس {n} ضيوف
+{n} min|dak {n}|{n} min|{n} min|{n} min|{n} د
+{n} open|{n} wazi|{n} en cours|{n} abiertas|{n} em aberto|{n} مفتوحة
+{n} tasks are late.|Kazi {n} zimechelewa.|{n} tâches sont en retard.|{n} tareas van con retraso.|{n} tarefas estão atrasadas.|{n} مهام متأخرة.
+Kitchen party|Kitchen party|Kitchen party|Kitchen party|Kitchen party|حفل المطبخ
+Send-off|Send-off|Send-off|Despedida|Despedida|حفل الوداع
+Report|Ripoti|Signaler|Reportar|Comunicar|إبلاغ
+Not attending|Hatahudhuria|Absent|No asistirá|Não vai|لن يحضر
+Ready|Tayari|Prêt|Listo|Pronto|جاهز
+Solved|Imetatuliwa|Résolu|Resuelto|Resolvido|تم الحل
+Open|Fungua|Ouvrir|Abrir|Abrir|فتح
+Done|Imekamilika|Terminé|Hecho|Feito|تم
+Service|Huduma|Service|Servicio|Serviço|الخدمة
+Group|Kundi|Groupe|Grupo|Grupo|المجموعة
+Add expense|Ongeza matumizi|Ajouter une dépense|Añadir gasto|Adicionar despesa|إضافة مصروف
+Check in at the entrance|Kuingia mlangoni|Accueil à l'entrée|Entrada|Entrada|الدخول عند المدخل
