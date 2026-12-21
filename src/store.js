@@ -5,7 +5,7 @@
  * The screens only talk to `Store`; all data lives in memory in D and is drawn from there. */
 (function () {
   "use strict";
-  var KINDS = ["guests", "contributors", "payments", "expenses", "tasks", "committee", "msgs", "rsvps", "programme", "tables", "vendors", "gifts", "issues", "chat", "meets", "meetings"];
+  var KINDS = ["guests", "contributors", "payments", "expenses", "tasks", "committee", "msgs", "rsvps", "programme", "tables", "vendors", "gifts", "issues", "chat", "meetings", "chatgroups"];
   var LKEY = "celebrate.v1", PKEY = "celebrate.prefs";
   var listeners = [], changeTimer = null;
   function changed() { clearTimeout(changeTimer); changeTimer = setTimeout(function () { listeners.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); }, 60); }

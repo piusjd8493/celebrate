@@ -1,0 +1,82 @@
+A warm screen that is easier on your eyes, especially at night.|Skrini yenye joto inayopumzisha macho, hasa usiku.|Un écran chaud, plus doux pour les yeux, surtout la nuit.|Una pantalla cálida, más suave para los ojos, sobre todo de noche.|Um ecrã quente, mais suave para os olhos, sobretudo à noite.|شاشة دافئة أريح للعينين، خاصة في الليل.
+Allow location to share where you are.|Ruhusu mahali ulipo ili kushiriki ulipo.|Autorisez la localisation pour partager où vous êtes.|Permite la ubicación para compartir dónde estás.|Permita a localização para partilhar onde está.|اسمح بالموقع لمشاركة مكانك.
+Attach|Ambatisha|Joindre|Adjuntar|Anexar|إرفاق
+Back to default look|Rudisha mwonekano wa awali|Revenir à l'apparence d'origine|Volver al aspecto original|Voltar ao aspeto original|العودة إلى المظهر الافتراضي
+Back to default look?|Rudisha mwonekano wa awali?|Revenir à l'apparence d'origine ?|¿Volver al aspecto original?|Voltar ao aspeto original?|العودة إلى المظهر الافتراضي؟
+Choose a file.|Chagua faili.|Choisissez un fichier.|Elige un archivo.|Escolha um ficheiro.|اختر ملفًا.
+Choose one in Background.|Chagua moja kwenye Mandhari.|Choisissez-en un dans Arrière-plan.|Elige uno en Fondo.|Escolha um em Fundo.|اختر واحدة من الخلفية.
+Could not read the file.|Imeshindwa kusoma faili.|Impossible de lire le fichier.|No se pudo leer el archivo.|Não foi possível ler o ficheiro.|تعذّرت قراءة الملف.
+Delete this message?|Futa ujumbe huu?|Supprimer ce message ?|¿Eliminar este mensaje?|Eliminar esta mensagem?|حذف هذه الرسالة؟
+Document|Hati|Document|Documento|Documento|مستند
+Finding your location…|Inatafuta mahali ulipo…|Recherche de votre position…|Buscando tu ubicación…|A procurar a sua localização…|جارٍ تحديد موقعك…
+Font style|Mtindo wa herufi|Style de police|Estilo de letra|Estilo de letra|نمط الخط
+Group chat for the whole committee|Gumzo la kamati nzima|Discussion de tout le comité|Chat de todo el comité|Chat de toda a comissão|دردشة اللجنة كلها
+Group name|Jina la kikundi|Nom du groupe|Nombre del grupo|Nome do grupo|اسم المجموعة
+It is deleted for everyone in this chat.|Unafutwa kwa kila mtu kwenye gumzo hili.|Il est supprimé pour tout le monde dans cette discussion.|Se elimina para todos en este chat.|É eliminada para todos neste chat.|ستُحذف لدى الجميع في هذه الدردشة.
+Make a group chat and pick who is in it|Tengeneza gumzo la kikundi na uchague walio ndani|Créez une discussion de groupe et choisissez qui en fait partie|Crea un chat de grupo y elige quién está|Crie um chat de grupo e escolha quem participa|أنشئ دردشة جماعية واختر أعضاءها
+New group|Kikundi kipya|Nouveau groupe|Nuevo grupo|Novo grupo|مجموعة جديدة
+Open in maps|Fungua kwenye ramani|Ouvrir dans Maps|Abrir en mapas|Abrir nos mapas|افتح في الخرائط
+Preview|Muonekano|Aperçu|Vista previa|Pré-visualização|معاينة
+Reset|Rudisha|Réinitialiser|Restablecer|Repor|إعادة تعيين
+Search chats|Tafuta gumzo|Rechercher|Buscar chats|Procurar chats|ابحث في الدردشات
+Theme and look|Mandhari na mwonekano|Thème et apparence|Tema y aspecto|Tema e aspeto|السمة والمظهر
+Theme, colour, background, text, eyes and see-through go back to how they were at the start.|Mandhari, rangi, picha ya nyuma, maandishi, macho na uwazi vinarudi kama mwanzo.|Le thème, la couleur, l'arrière-plan, le texte, les yeux et la transparence reviennent comme au début.|El tema, el color, el fondo, el texto, los ojos y la transparencia vuelven a como estaban al principio.|O tema, a cor, o fundo, o texto, os olhos e a transparência voltam ao início.|تعود السمة واللون والخلفية والنص والعينان والشفافية إلى ما كانت عليه في البداية.
+This device cannot share its location.|Kifaa hiki hakiwezi kushiriki mahali kilipo.|Cet appareil ne peut pas partager sa position.|Este dispositivo no puede compartir su ubicación.|Este dispositivo não pode partilhar a localização.|هذا الجهاز لا يستطيع مشاركة موقعه.
+This file is too big. Send files under 700 KB, or share a link.|Faili hili ni kubwa sana. Tuma faili chini ya KB 700, au tuma kiungo.|Ce fichier est trop gros. Envoyez des fichiers de moins de 700 Ko, ou partagez un lien.|Este archivo es demasiado grande. Envía archivos de menos de 700 KB o comparte un enlace.|Este ficheiro é grande demais. Envie ficheiros com menos de 700 KB ou partilhe um link.|هذا الملف كبير جدًا. أرسل ملفات أقل من 700 كيلوبايت أو شارك رابطًا.
+This is how your words look in Celebrate.|Hivi ndivyo maandishi yako yanavyoonekana kwenye Celebrate.|Voici comment vos mots apparaissent dans Celebrate.|Así se ven tus palabras en Celebrate.|É assim que as suas palavras aparecem no Celebrate.|هكذا تبدو كلماتك في Celebrate.
+This message was deleted|Ujumbe huu umefutwa|Ce message a été supprimé|Este mensaje fue eliminado|Esta mensagem foi eliminada|تم حذف هذه الرسالة
+Who is in the group|Walio kwenye kikundi|Qui fait partie du groupe|Quién está en el grupo|Quem está no grupo|من في المجموعة
+You see the background picture through the app. It needs a background picture or pattern.|Unaona picha ya nyuma kupitia programu. Inahitaji picha au pambo la nyuma.|Vous voyez l'image de fond à travers l'application. Il faut une image ou un motif de fond.|Ves la imagen de fondo a través de la app. Necesita una imagen o un patrón de fondo.|Vê a imagem de fundo através da aplicação. Precisa de uma imagem ou padrão de fundo.|ترى صورة الخلفية عبر التطبيق. يحتاج ذلك إلى صورة أو نقش خلفية.
+background, see-through, text and eyes|picha ya nyuma, uwazi, maandishi na macho|arrière-plan, transparence, texte et yeux|fondo, transparencia, texto y ojos|fundo, transparência, texto e olhos|الخلفية والشفافية والنص والعينان
+e.g. Food committee|mf. Kamati ya chakula|ex. Comité repas|p. ej. Comité de comida|ex.: Comissão da comida|مثال: لجنة الطعام
+{n} made the group "{g}".|{n} ameunda kikundi "{g}".|{n} a créé le groupe « {g} ».|{n} creó el grupo "{g}".|{n} criou o grupo "{g}".|أنشأ {n} المجموعة "{g}".
+{n} members|wajumbe {n}|{n} membres|{n} miembros|{n} membros|{n} أعضاء
+Same as my device|Sawa na kifaa changu|Comme mon appareil|Igual que mi dispositivo|Igual ao meu dispositivo|مثل جهازي
+Warm cream|Krimu ya joto|Crème chaude|Crema cálida|Creme quente|كريمي دافئ
+Fresh mint|Mnanaa|Menthe fraîche|Menta fresca|Menta fresca|نعناع منعش
+Clear sky|Anga safi|Ciel clair|Cielo despejado|Céu limpo|سماء صافية
+Soft rose|Waridi laini|Rose doux|Rosa suave|Rosa suave|وردي ناعم
+Midnight blue|Bluu ya usiku|Bleu nuit|Azul medianoche|Azul meia-noite|أزرق ليلي
+Night forest|Msitu wa usiku|Forêt de nuit|Bosque nocturno|Floresta noturna|غابة ليلية
+High contrast|Utofauti mkubwa|Contraste élevé|Alto contraste|Alto contraste|تباين عالٍ
+Blue|Bluu|Bleu|Azul|Azul|أزرق
+Maroon|Damu ya mzee|Bordeaux|Granate|Bordô|خمري
+Forest|Msitu|Forêt|Bosque|Floresta|غابة
+Default|Kawaida|Par défaut|Predeterminado|Predefinido|افتراضي
+Plain|Rahisi|Simple|Sencillo|Simples|بسيط
+Book|Kitabu|Livre|Libro|Livro|كتاب
+Round|Duara|Arrondi|Redonda|Arredondada|مستدير
+Typewriter|Taipureta|Machine à écrire|Máquina de escribir|Máquina de escrever|آلة كاتبة
+Handwriting|Mwandiko wa mkono|Manuscrite|Manuscrita|Manuscrita|خط اليد
+Narrow|Nyembamba|Étroite|Estrecha|Estreita|ضيق
+Sunrise|Macheo|Lever du soleil|Amanecer|Nascer do sol|شروق
+Ocean|Bahari|Océan|Océano|Oceano|محيط
+Sand|Mchanga|Sable|Arena|Areia|رمل
+Night|Usiku|Nuit|Noche|Noite|ليل
+Mango|Embe|Mangue|Mango|Manga|مانجو
+Savanna|Savana|Savane|Sabana|Savana|سافانا
+Champagne|Shampeni|Champagne|Champán|Champanhe|شمبانيا
+Blossom|Maua|Fleurs|Flores|Flores|أزهار
+Dots|Vitone|Points|Puntos|Pontos|نقاط
+Grid|Gridi|Grille|Cuadrícula|Grelha|شبكة
+Stripes|Mistari|Rayures|Rayas|Riscas|خطوط
+Kitenge|Kitenge|Kitenge|Kitenge|Kitenge|كيتنغي
+Waves|Mawimbi|Vagues|Olas|Ondas|أمواج
+Hearts|Mioyo|Cœurs|Corazones|Corações|قلوب
+Background|Picha ya nyuma|Arrière-plan|Fondo|Fundo|الخلفية
+Dim the background|Fifisha picha ya nyuma|Assombrir l'arrière-plan|Oscurecer el fondo|Escurecer o fundo|تعتيم الخلفية
+Blur|Ukungu|Flou|Desenfoque|Desfoque|ضبابية
+See-through|Uwazi|Transparence|Transparencia|Transparência|الشفافية
+See-through panels|Paneli zinazoonyesha nyuma|Panneaux transparents|Paneles transparentes|Painéis transparentes|لوحات شفافة
+How see-through|Uwazi kiasi gani|Niveau de transparence|Cuánta transparencia|Quanta transparência|درجة الشفافية
+Boldness|Unene wa herufi|Épaisseur|Grosor|Espessura|سُمك الخط
+Eyes|Macho|Yeux|Ojos|Olhos|العينان
+Eye protection|Kulinda macho|Protection des yeux|Protección de ojos|Proteção dos olhos|حماية العين
+Warmth|Joto|Chaleur|Calidez|Calor|الدفء
+My colour|Rangi yangu|Ma couleur|Mi color|A minha cor|لوني
+My photo|Picha yangu|Ma photo|Mi foto|A minha foto|صورتي
+Unread|Hazijasomwa|Non lus|No leídos|Não lidas|غير مقروءة
+Groups|Vikundi|Groupes|Grupos|Grupos|المجموعات
+Camera|Kamera|Appareil photo|Cámara|Câmara|الكاميرا
+Gallery|Picha zangu|Galerie|Galería|Galeria|المعرض
+No messages yet. Say hello!|Bado hakuna ujumbe. Sema habari!|Pas encore de messages. Dites bonjour !|Aún no hay mensajes. ¡Saluda!|Ainda sem mensagens. Diga olá!|لا توجد رسائل بعد. قل مرحبًا!

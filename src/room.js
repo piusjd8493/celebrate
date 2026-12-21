@@ -27,7 +27,11 @@
     smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
     cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
-    x: '<path d="M6 6l12 12M18 6L6 18"/>'
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    clip: '<path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>',
+    back: '<path d="M15 5l-7 7 7 7"/>',
+    dots: '<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>'
   };
   function ic(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (SV[n] || "") + "</svg>"; }
   function me() { return Store.user ? Store.user.id : ""; }
@@ -41,56 +45,94 @@
   function linkify(s) { return E(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g, "<br>"); }
 
   /* =====================================================================
-     CHAT
+     CHAT, laid out like Tanza: a list of chats (everyone, groups, each person) with search and filters,
+     and the open chat with a WhatsApp-style bar: attach menu, emoji, voice notes, reply and delete.
      ===================================================================== */
-  var chan = {}, draft = {};      // the open chat per celebration, and what was being typed
+  var chan = {}, draft = {}, open = {}, ui = { q: "", f: "all" }, reply = {};
   function key2(a, b) { return [a, b].sort().join("~"); }
   function chatPeople(ev) { return C.people(ev).filter(function (p) { return p.app && p.uid && p.uid !== me(); }); }
-  function mineChannel(c) { return c === "all" || String(c).split("~").indexOf(me()) >= 0; }
+  function groups(ev) { return Store.list("chatgroups", ev.id).filter(function (g) { return !g.gone; }).sort(function (a, b) { return String(a.name).localeCompare(b.name); }); }
+  function groupOf(ev, c) { return String(c).indexOf("g:") === 0 ? Store.list("chatgroups", ev.id).find(function (g) { return g.id === c.slice(2); }) : null; }
+  function inGroup(g) { return !!g && !g.gone && ((g.members || []).indexOf(me()) >= 0 || (g.by && g.by.uid === me())); }
+  function mineChannel(c, ev) { if (c === "all") return true; if (String(c).indexOf("g:") === 0) { var evs = ev ? [ev] : Store.events(); return evs.some(function (e) { return inGroup(groupOf(e, c)); }); } return String(c).split("~").indexOf(me()) >= 0; }
   function msgs(ev, c) { return Store.list("chat", ev.id).filter(function (m) { return (m.c || "all") === c; }).sort(function (a, b) { return (a.at || 0) - (b.at || 0); }); }
   function seenMap() { var p = Store.prefs; return p.chatSeen || (p.chatSeen = {}); }
   function unread(ev, c) {
     var s = seenMap(), mine = me();
-    return Store.list("chat", ev.id).filter(function (m) { var mc = m.c || "all"; return m.f !== mine && (c ? mc === c : mineChannel(mc)) && (m.at || 0) > (s[ev.id + "|" + mc] || 0); }).length;
+    return Store.list("chat", ev.id).filter(function (m) { var mc = m.c || "all"; return m.f !== mine && !m.del && (c ? mc === c : mineChannel(mc, ev)) && (m.at || 0) > (s[ev.id + "|" + mc] || 0); }).length;
   }
   C.chatUnread = function (ev) { return unread(ev); };
   function markSeen(ev, c) {
     var l = msgs(ev, c), last = l.length ? l[l.length - 1].at || 0 : 0, s = seenMap(), k = ev.id + "|" + c;
     if (last > (s[k] || 0)) { s[k] = last; Store.savePrefs(); }
   }
+  function otherOf(c) { return String(c).split("~").filter(function (x) { return x !== me(); })[0]; }
   function chanName(ev, c) {
     if (c === "all") return T("Everyone in the committee");
-    var other = String(c).split("~").filter(function (x) { return x !== me(); })[0], p = chatPeople(ev).find(function (x) { return x.uid === other; });
-    return p ? p.name : T("Someone");
+    var g = groupOf(ev, c); if (g) return g.name;
+    var p = chatPeople(ev).find(function (x) { return x.uid === otherOf(c); });
+    return p ? p.name : personName(ev.id, otherOf(c));
   }
-  function msgHtml(m, prev) {
-    var mine = m.f === me(), same = prev && prev.f === m.f && (m.at - prev.at) < 300000 && dayKey(prev.at) === dayKey(m.at), body = "";
-    if (m.img) body += '<img class="msg-img" src="' + E(m.img) + '" alt="" data-zoomimg>';
-    if (m.voice && window.TzVoice) body += TzVoice.html(m.voice, T, m.id);
-    if (m.text) body += '<div class="msg-text">' + linkify(m.text) + "</div>";
-    if (m.room) body += '<button type="button" class="btn sm gold" data-joinroom="' + E(m.room) + '" style="margin-top:6px">' + ic(m.rv === false ? "phone" : "video") + E(T("Join")) + "</button>";
-    return '<div class="msg' + (mine ? " me" : "") + (same ? " same" : "") + '">' + (!mine && !same ? '<b class="msg-n" data-noi18n>' + E(m.fn || "") + "</b>" : "") + body + '<span class="msg-t">' + hm(m.at) + "</span></div>";
+  function convos(ev) {
+    var list = [{ k: "all", name: T("Everyone"), sub: T("Group chat for the whole committee"), group: true }]
+      .concat(groups(ev).filter(inGroup).map(function (g) { return { k: "g:" + g.id, name: g.name, sub: T("{n} members", { n: (g.members || []).length }), group: true, cg: true }; }))
+      .concat(chatPeople(ev).map(function (p) { return { k: key2(me(), p.uid), name: p.name, sub: T(C.roleName(p.role)) }; }));
+    list.forEach(function (c) { var l = msgs(ev, c.k); c.last = l[l.length - 1]; c.n = unread(ev, c.k); });
+    return list.sort(function (a, b) { if (a.k === "all") return -1; if (b.k === "all") return 1; return ((b.last && b.last.at) || 0) - ((a.last && a.last.at) || 0); });
   }
-  function listHtml(ev, c) {
+  function preview(m) { if (m.del) return "🚫 " + T("This message was deleted"); if (m.loc) return "📍 " + T("Location"); return m.text || (m.img ? "📷 " + T("Photo") : m.file ? "📎 " + (m.file.n || T("Document")) : m.voice ? "🎤 " + T("Voice note") : m.room ? "📞 " + T("Call") : ""); }
+  function when(at) { var d = new Date(at); return dayKey(at) === dayKey(Date.now()) ? hm(at) : d.toLocaleDateString(I18N.locale ? I18N.locale() : undefined, { day: "numeric", month: "short" }); }
+  function av(name, cls) { return '<span class="avatar ' + (cls || "") + '" data-noi18n>' + C.initials(name || "?") + "</span>"; }
+  function listHtml(ev) {
+    var cur = chan[ev.id] || "all", q = ui.q.toLowerCase(), f = ui.f;
+    var top = '<div class="chat-find"><label class="chat-q">' + ic("search") + '<input id="chatQ" type="search" placeholder="' + E(T("Search chats")) + '" value="' + E(ui.q) + '" autocomplete="off"></label><div class="chat-fl">' +
+      [["all", "All"], ["unread", "Unread"], ["groups", "Groups"]].map(function (x) { return '<button type="button" class="chat-fc' + (f === x[0] ? " on" : "") + '" data-cf="' + x[0] + '">' + E(T(x[1])) + "</button>"; }).join("") + "</div></div>";
+    var rows = convos(ev).map(function (c) {
+      var hide = (q && String(c.name).toLowerCase().indexOf(q) < 0) || (f === "unread" && !c.n) || (f === "groups" && !c.group);
+      var last = c.last ? (c.last.f === me() ? T("You") + ": " : c.group ? (c.last.fn || "") + ": " : "") + preview(c.last) : c.sub;
+      return '<button type="button" class="chat-c' + (c.k === cur ? " on" : "") + '" data-chan="' + E(c.k) + '"' + (hide ? " hidden" : "") + ">" + (c.group ? '<span class="avatar grp">' + (c.k === "all" ? "👥" : "💬") + "</span>" : av(c.name)) +
+        '<span class="grow"><b data-noi18n>' + E(c.name) + '</b><span class="chat-last" data-noi18n>' + E(last) + "</span></span>" +
+        '<span class="chat-side">' + (c.last ? '<span class="tiny">' + E(when(c.last.at)) + "</span>" : "") + (c.n ? '<span class="dot-n">' + c.n + "</span>" : "") + "</span></button>";
+    }).join("");
+    return top + '<button type="button" class="chat-c grp-new" id="grpNew"><span class="avatar grp">＋</span><span class="grow"><b>' + E(T("New group")) + '</b><span class="chat-last">' + E(T("Make a group chat and pick who is in it")) + "</span></span></button>" + rows;
+  }
+  function msgHtml(ev, m, prev, c) {
+    var mine = m.f === me(), same = prev && prev.f === m.f && (m.at - prev.at) < 300000 && dayKey(prev.at) === dayKey(m.at), group = c === "all" || String(c).indexOf("g:") === 0, body = "";
+    if (m.del) body = '<div class="msg-text gone">🚫 ' + E(T("This message was deleted")) + "</div>";
+    else {
+      if (m.rp) body += '<div class="msg-quote"><b data-noi18n>' + E(m.rp.n || "") + '</b><span data-noi18n>' + E(m.rp.t || "") + "</span></div>";
+      if (m.img) body += '<img class="msg-img" src="' + E(m.img) + '" alt="" data-zoomimg>';
+      if (m.voice && window.TzVoice) body += TzVoice.html(m.voice, T, m.id);
+      if (m.file) body += '<button type="button" class="msg-file" data-file="' + E(m.id) + '"><span>📎</span><span class="grow"><b data-noi18n>' + E(m.file.n || T("Document")) + '</b><small>' + E(Math.max(1, Math.round((m.file.s || 0) / 1024)) + " KB") + "</small></span></button>";
+      if (m.loc) body += '<a class="msg-file" href="https://www.google.com/maps?q=' + E(m.loc.lat + "," + m.loc.lng) + '" target="_blank" rel="noopener"><span>📍</span><span class="grow"><b>' + E(T("Location")) + "</b><small>" + E(T("Open in maps")) + "</small></span></a>";
+      if (m.text) body += '<div class="msg-text">' + linkify(m.text) + "</div>";
+      if (m.room) body += '<button type="button" class="btn sm gold" data-joinroom="' + E(m.room) + '" style="margin-top:6px">' + ic(m.rv === false ? "phone" : "video") + E(T("Join")) + "</button>";
+    }
+    var tools = m.del ? "" : '<span class="msg-tools"><button type="button" data-reply="' + E(m.id) + '" title="' + E(T("Reply")) + '">↩</button>' + (mine ? '<button type="button" data-del="' + E(m.id) + '" title="' + E(T("Delete")) + '">🗑</button>' : "") + "</span>";
+    return '<div class="msg-row' + (mine ? " me" : "") + (same ? " same" : "") + '">' + (!mine ? (same ? '<span class="av-sp"></span>' : av(m.fn)) : "") +
+      '<div class="msg' + (mine ? " me" : "") + '">' + tools + (!mine && group && !same ? '<b class="msg-n" data-noi18n>' + E(m.fn || "") + "</b>" : "") + body + '<span class="msg-t">' + hm(m.at) + "</span></div></div>";
+  }
+  function threadHtml(ev, c) {
     var l = msgs(ev, c), out = "", lastDay = "";
-    if (!l.length) return '<div class="empty"><div class="art">💬</div><p>' + E(T(c === "all" ? "Say hello to the committee. Everyone in this celebration sees the messages here." : "Write the first message. Only the two of you see this chat.")) + "</p></div>";
-    l.forEach(function (m, i) {
-      var dk = dayKey(m.at); if (dk !== lastDay) { lastDay = dk; out += '<div class="msg-day">' + E(C.niceDate(dk)) + "</div>"; }
-      out += msgHtml(m, l[i - 1]);
+    if (!l.length) return '<div class="empty"><div class="art">💬</div><p>' + E(T(c === "all" ? "Say hello to the committee. Everyone in this celebration sees the messages here." : String(c).indexOf("g:") === 0 ? "No messages yet. Say hello!" : "Write the first message. Only the two of you see this chat.")) + "</p></div>";
+    l.slice(-300).forEach(function (m, i, arr) {
+      var dk = dayKey(m.at); if (dk !== lastDay) { lastDay = dk; out += '<div class="msg-day">' + E(new Date(m.at).toLocaleDateString(I18N.locale ? I18N.locale() : undefined, { weekday: "long", day: "numeric", month: "long" })) + "</div>"; }
+      out += msgHtml(ev, m, arr[i - 1], c);
     });
     return out;
   }
   function paintChat(ev) {
     var box = $("#chatList"); if (!box || box.dataset.ev !== ev.id) return;
     var c = chan[ev.id] || "all", near = box.scrollHeight - box.scrollTop - box.clientHeight < 80 || !box.dataset.painted;
-    box.innerHTML = listHtml(ev, c); box.dataset.painted = "1";
+    box.innerHTML = threadHtml(ev, c); box.dataset.painted = "1";
     if (near) box.scrollTop = box.scrollHeight;
-    markSeen(ev, c);
-    $$("[data-chan]").forEach(function (b) { var n = b.dataset.chan === c ? 0 : unread(ev, b.dataset.chan), s = b.querySelector(".dot-n"); if (s) { s.textContent = n || ""; s.hidden = !n; } });
+    if (open[ev.id] || window.innerWidth > 820) markSeen(ev, c);
+    var pane = $("#chatPane"); if (pane && !pane.contains(document.activeElement)) { var st = pane.scrollTop; pane.innerHTML = listHtml(ev); pane.scrollTop = st; bindPane(ev); }
   }
   function send(ev, extra) {
     var c = chan[ev.id] || "all";
     var m = Object.assign({ eventId: ev.id, at: Date.now(), f: me(), fn: myName(), c: c }, extra);
+    var r = reply[ev.id]; if (r && !extra.room) { m.rp = r; delete reply[ev.id]; var rb = $("#replyBar"); if (rb) rb.remove(); }
     Store.put("chat", m, true);
     paintChat(ev);
     return m;
@@ -114,7 +156,32 @@
       r.readAsDataURL(file);
     });
   }
-
+  function readDoc(file) {
+    return new Promise(function (res, rej) {
+      if (!file) return rej(new Error(T("Choose a file.")));
+      if (file.size > 700 * 1024) return rej(new Error(T("This file is too big. Send files under 700 KB, or share a link.")));
+      var r = new FileReader(); r.onload = function () { res({ n: file.name, s: file.size, t: file.type || "application/octet-stream", d: r.result }); }; r.onerror = function () { rej(new Error(T("Could not read the file."))); }; r.readAsDataURL(file);
+    });
+  }
+  function groupSheet(ev, g) {
+    var ppl = chatPeople(ev), mem = (g && g.members) || [];
+    C.sheet("<h2>" + E(T(g ? "Group" : "New group")) + '</h2><form id="gpf">' + C.field(T("Group name"), "name", g ? g.name : "", 'required placeholder="' + E(T("e.g. Food committee")) + '"') +
+      '<div class="small muted" style="margin:4px 0 6px">' + E(T("Who is in the group")) + "</div>" +
+      (ppl.length ? ppl.map(function (p) { return '<label class="list-item" style="cursor:pointer"><input type="checkbox" value="' + E(p.uid) + '"' + (mem.indexOf(p.uid) >= 0 ? " checked" : "") + ">" + av(p.name) + '<div class="grow"><b data-noi18n>' + E(p.name) + '</b><div class="tiny muted">' + E(T(C.roleName(p.role))) + "</div></div></label>"; }).join("") : '<p class="small muted">' + E(T("Everyone with the app is already here. Add members in Committee.")) + "</p>") +
+      '<div class="actions">' + (g ? '<button type="button" class="btn danger" id="gpDel">' + E(T("Delete")) + "</button>" : "") + '<button type="button" class="btn" data-close>' + E(T("Cancel")) + '</button><button class="btn gold">' + E(T("Save")) + "</button></div></form>",
+      function (s) {
+        $("#gpf", s).onsubmit = function (e) {
+          e.preventDefault(); var name = this.name.value.trim(), ids = $$("input[type=checkbox]:checked", s).map(function (i) { return i.value; });
+          if (!ids.length) return C.toast(T("Pick at least one person."));
+          ids.push(me());
+          var rec = Store.put("chatgroups", Object.assign({ eventId: ev.id, name: name, members: ids.filter(function (x, i, a) { return a.indexOf(x) === i; }) }, g ? { id: g.id } : {}));
+          C.closeSheet(); chan[ev.id] = "g:" + rec.id; open[ev.id] = true;
+          if (!g) send(ev, { text: "👋 " + T("{n} made the group \"{g}\".", { n: myName(), g: name }) });
+          C.render();
+        };
+        var d = $("#gpDel", s); if (d) d.onclick = function () { Store.put("chatgroups", { id: g.id, eventId: ev.id, gone: true }); C.closeSheet(); chan[ev.id] = "all"; C.render(); };
+      });
+  }
   /* =====================================================================
      CALLS AND MEETINGS (the way Tanza does it): every call is a "room".
      Calling one person = a room only for the two of you that rings their phone.
@@ -503,39 +570,73 @@
   /* =====================================================================
      THE TEAM ROOM TAB
      ===================================================================== */
+  function bindPane(ev) {
+    $$("#chatPane [data-chan]").forEach(function (b) { b.onclick = function () { chan[ev.id] = b.dataset.chan; open[ev.id] = true; C.render(); }; });
+    $$("#chatPane [data-cf]").forEach(function (b) { b.onclick = function () { ui.f = b.dataset.cf; var p = $("#chatPane"); p.innerHTML = listHtml(ev); bindPane(ev); }; });
+    var q = $("#chatQ"); if (q) q.oninput = function () { ui.q = q.value; var lo = q.value.toLowerCase(); $$("#chatPane [data-chan]").forEach(function (b) { var nm = (b.querySelector("b") || {}).textContent || ""; b.hidden = !!lo && nm.toLowerCase().indexOf(lo) < 0; }); };
+    var gn = $("#grpNew"); if (gn) gn.onclick = function () { groupSheet(ev); };
+  }
+  function replyBar(ev) {
+    var r = reply[ev.id], old = $("#replyBar"); if (old) old.remove(); if (!r) return;
+    var d = document.createElement("div"); d.id = "replyBar"; d.className = "reply-bar"; d.innerHTML = '<div class="grow"><b data-noi18n></b><span data-noi18n></span></div><button type="button" class="icon-btn" aria-label="' + E(T("Cancel")) + '">' + ic("x") + "</button>";
+    d.querySelector("b").textContent = r.n; d.querySelector("span").textContent = r.t;
+    d.querySelector("button").onclick = function () { delete reply[ev.id]; d.remove(); };
+    var bar = $("#composer"); bar.parentNode.insertBefore(d, bar);
+  }
   C.tabs.room = function (ev) {
-    var c = chan[ev.id] || "all"; if (!mineChannel(c)) c = chan[ev.id] = "all";
-    var ppl = chatPeople(ev), dm = c !== "all", other = dm ? String(c).split("~").filter(function (x) { return x !== me(); })[0] : null;
-    var chips = '<div class="chan-row"><button type="button" class="chan' + (c === "all" ? " on" : "") + '" data-chan="all">👥 <span>' + E(T("Everyone")) + '</span><span class="dot-n" hidden></span></button>' +
-      ppl.map(function (p) { var k = key2(me(), p.uid); return '<button type="button" class="chan' + (c === k ? " on" : "") + '" data-chan="' + E(k) + '"><span class="avatar xs" data-noi18n>' + C.initials(p.name) + '</span><span data-noi18n>' + E(p.name.split(" ")[0]) + '</span><span class="dot-n" hidden></span></button>'; }).join("") + "</div>";
-    var head = '<div class="chat-head"><div class="grow"><b data-noi18n>' + E(chanName(ev, c)) + '</b><div class="tiny muted">' + E(dm ? T("Private chat") : T("{n} people with the app", { n: ppl.length + 1 })) + '</div></div>' +
-      '<button type="button" class="icon-btn" data-call="voice" title="' + E(T(dm ? "Voice call" : "Group voice call")) + '">' + ic("phone") + '</button><button type="button" class="icon-btn" data-call="video" title="' + E(T(dm ? "Video call" : "Video meeting")) + '">' + ic("video") + "</button></div>";
-    var composer = '<div class="composer" id="composer"><button type="button" class="icon-btn" data-tzemoji="#chatIn" title="' + E(T("Emoji")) + '">' + ic("smile") + '</button><button type="button" class="icon-btn" id="chatPic" title="' + E(T("Send a photo")) + '">' + ic("photo") + "</button>" +
-      '<textarea id="chatIn" class="input" rows="1" placeholder="' + E(T("Write a message…")) + '">' + E(draft[ev.id + c] || "") + '</textarea><button type="button" class="icon-btn gold" id="chatMic" title="' + E(T("Hold to record a voice note")) + '">' + ic("mic") + '</button><button type="button" class="icon-btn gold" id="chatSend" title="' + E(T("Send")) + '" hidden>' + ic("send") + "</button></div>";
+    var c = chan[ev.id] || "all"; if (!mineChannel(c, ev)) c = chan[ev.id] = "all";
+    var dm = c !== "all" && c.indexOf("g:") !== 0, g = groupOf(ev, c), other = dm ? otherOf(c) : null;
+    var sub = dm ? T("Private chat") : g ? T("{n} members", { n: (g.members || []).length }) : T("{n} people with the app", { n: chatPeople(ev).length + 1 });
+    var head = '<div class="chat-h"><button type="button" class="icon-btn chat-back" id="chatBack" aria-label="' + E(T("Back")) + '">' + ic("back") + "</button>" + (dm ? av(chanName(ev, c)) : '<span class="avatar grp">' + (g ? "💬" : "👥") + "</span>") +
+      '<div class="grow"><b data-noi18n>' + E(chanName(ev, c)) + '</b><div class="tiny muted">' + E(sub) + "</div></div>" +
+      '<button type="button" class="icon-btn call-ic" data-call="voice" title="' + E(T(dm ? "Voice call" : "Group voice call")) + '">' + ic("phone") + '</button><button type="button" class="icon-btn call-ic" data-call="video" title="' + E(T(dm ? "Video call" : "Video meeting")) + '">' + ic("video") + "</button>" +
+      (g ? '<button type="button" class="icon-btn" id="grpEdit" title="' + E(T("Group")) + '">' + ic("dots") + "</button>" : "") + "</div>";
+    var menu = '<div class="wa-menu" id="waMenu" hidden>' + [["camera", "📷", "Camera", "c2"], ["gallery", "🖼️", "Gallery", "c3"], ["doc", "📄", "Document", "c1"], ["loc", "📍", "Location", "c4"]].map(function (x) { return '<button type="button" class="wa-mi" data-wa="' + x[0] + '"><span class="wa-mc ' + x[3] + '">' + x[1] + "</span><span>" + E(T(x[2])) + "</span></button>"; }).join("") + "</div>";
+    var composer = '<div class="wa-bar" id="composer">' + menu + '<div class="wa-pill"><button type="button" class="wa-ib" data-tzemoji="#chatIn" title="' + E(T("Emoji")) + '">' + ic("smile") + '</button><textarea id="chatIn" rows="1" placeholder="' + E(T("Write a message…")) + '">' + E(draft[ev.id + c] || "") + '</textarea><button type="button" class="wa-ib" id="waAttach" title="' + E(T("Attach")) + '">' + ic("clip") + '</button><button type="button" class="wa-ib wa-cam" id="chatPic" title="' + E(T("Send a photo")) + '">' + ic("photo") + "</button></div>" +
+      '<button type="button" class="wa-go" id="chatMic" title="' + E(T("Hold to record a voice note")) + '">' + ic("mic") + '</button><button type="button" class="wa-go" id="chatSend" title="' + E(T("Send")) + '" hidden>' + ic("send") + "</button></div>";
     var calls = '<div class="card"><h3 style="margin-top:0">' + E(T("Calls and meetings")) + '</h3><div id="roomLive" data-ev="' + E(ev.id) + '">' + roomsCardHtml(ev) + "</div>" +
       '<div class="grid g2" style="gap:8px"><button type="button" class="btn gold block" id="grpVideo">' + ic("video") + E(T("Video meeting")) + '</button><button type="button" class="btn block" id="grpVoice">' + ic("phone") + E(T("Group voice call")) + "</button></div>" +
       '<p class="tiny muted" style="margin-bottom:0">' + E(T("Up to 6 people, free, right inside the app. To call one person, open their chat and tap the phone or camera. For bigger meetings, schedule one with a Zoom, Google Meet or free Jitsi link.")) + "</p></div>";
-    var html = '<div class="room grid lg-g3"><div class="room-main card">' + chips + head + '<div class="chat-list" id="chatList" data-ev="' + E(ev.id) + '"></div>' + composer + "</div><div>" + calls + meetingsHtml(ev) + "</div></div>";
+    var html = '<div class="chat-wrap' + (open[ev.id] ? " open" : "") + '"><div class="chat-pane" id="chatPane">' + listHtml(ev) + '</div><div class="chat-thread">' + head + '<div class="chat-msgs" id="chatList" data-ev="' + E(ev.id) + '"></div>' + composer + "</div></div>" +
+      '<div class="grid md-g2" style="margin-top:14px;align-items:start">' + calls + meetingsHtml(ev) + "</div>";
     return { html: html, mount: function () {
-      paintChat(ev);
-      var inp = $("#chatIn"), sendB = $("#chatSend"), mic = $("#chatMic");
-      var sync = function () { var has = inp.value.trim().length > 0; sendB.hidden = !has; mic.hidden = has; draft[ev.id + (chan[ev.id] || "all")] = inp.value; inp.style.height = "auto"; inp.style.height = Math.min(120, inp.scrollHeight) + "px"; };
+      paintChat(ev); bindPane(ev); replyBar(ev);
+      var inp = $("#chatIn"), sendB = $("#chatSend"), mic = $("#chatMic"), bar = $("#composer");
+      var sync = function () { var has = inp.value.trim().length > 0; sendB.hidden = !has; mic.hidden = has; bar.classList.toggle("has-t", has); draft[ev.id + (chan[ev.id] || "all")] = inp.value; inp.style.height = "auto"; inp.style.height = Math.min(140, inp.scrollHeight) + "px"; };
       inp.addEventListener("input", sync); sync();
       var go = function () { var v = inp.value.trim(); if (!v) return; send(ev, { text: v }); inp.value = ""; draft[ev.id + (chan[ev.id] || "all")] = ""; sync(); if (window.matchMedia("(pointer:fine)").matches) inp.focus(); };
       sendB.onclick = go;
       inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(pointer:fine)").matches) { e.preventDefault(); go(); } });
-      $$("[data-chan]").forEach(function (b) { b.onclick = function () { chan[ev.id] = b.dataset.chan; C.render(); }; });
-      $("#chatPic").onclick = function () { C.pickFile("image/*", function (file) { shrinkPhoto(file).then(function (d) { send(ev, { img: d }); }).catch(function (e) { C.toast(e.message); }); }); };
+      $("#chatBack").onclick = function () { open[ev.id] = false; C.render(); };
+      var sendPhoto = function (file) { shrinkPhoto(file).then(function (d) { send(ev, { img: d }); }).catch(function (e) { C.toast(e.message); }); };
+      $("#chatPic").onclick = function () { C.pickFile("image/*", sendPhoto); };
+      var menuEl = $("#waMenu");
+      $("#waAttach").onclick = function (e) { e.stopPropagation(); menuEl.hidden = !menuEl.hidden; };
+      document.addEventListener("click", function close(e) { if (!menuEl.isConnected) return document.removeEventListener("click", close, true); if (!e.target.closest("#waMenu,#waAttach")) menuEl.hidden = true; }, true);
+      $$("[data-wa]", menuEl).forEach(function (b) { b.onclick = function () {
+        menuEl.hidden = true; var a = b.dataset.wa;
+        if (a === "gallery") C.pickFile("image/*", sendPhoto);
+        else if (a === "camera") { var i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.setAttribute("capture", "environment"); i.onchange = function () { if (i.files[0]) sendPhoto(i.files[0]); }; i.click(); }
+        else if (a === "doc") C.pickFile("*/*", function (f) { readDoc(f).then(function (d) { send(ev, { file: d }); }).catch(function (e) { C.toast(e.message); }); });
+        else if (a === "loc") { if (!navigator.geolocation) return C.toast(T("This device cannot share its location.")); C.toast(T("Finding your location…")); navigator.geolocation.getCurrentPosition(function (p) { send(ev, { loc: { lat: +p.coords.latitude.toFixed(5), lng: +p.coords.longitude.toFixed(5) } }); }, function () { C.toast(T("Allow location to share where you are.")); }, { enableHighAccuracy: true, timeout: 15000 }); }
+      }; });
       mic.onclick = async function () {
-        if (!window.TzVoice) return;
-        if (TzVoice.busy()) return;
+        if (!window.TzVoice || TzVoice.busy()) return;
         try {
           var fin = function (ok) { TzVoice.stop(ok).then(function (v) { if (v) send(ev, { voice: v }); }).catch(function (e) { C.toast(e.message); }); };
           await TzVoice.start({ max: 60, tr: T, onAuto: function () { fin(true); } });
-          TzVoice.bar($("#composer"), T, fin);
+          TzVoice.bar(bar, T, fin);
         } catch (e) { C.toast(e.message); }
       };
-      $$("[data-call]").forEach(function (b) { b.onclick = function () { var video = b.dataset.call === "video"; if (other) startRoom(ev, { video: video, inv: [other] }); else startRoom(ev, { video: video }); }; });
+      $("#chatList").addEventListener("click", function (e) {
+        var r = e.target.closest("[data-reply]"), d = e.target.closest("[data-del]"), f = e.target.closest("[data-file]");
+        var find = function (id) { return Store.list("chat", ev.id).find(function (m) { return m.id === id; }); };
+        if (r) { var m = find(r.dataset.reply); if (m) { reply[ev.id] = { id: m.id, n: m.f === me() ? T("You") : m.fn, t: preview(m).slice(0, 120) }; replyBar(ev); inp.focus(); } }
+        if (d) { var m2 = find(d.dataset.del); if (m2) C.confirmSheet(T("Delete this message?"), T("It is deleted for everyone in this chat."), T("Delete"), function () { Store.put("chat", { id: m2.id, eventId: ev.id, del: true, text: "", img: null, voice: null, file: null, loc: null, rp: null }); paintChat(ev); }, true); }
+        if (f) { var m3 = find(f.dataset.file); if (m3 && m3.file) { fetch(m3.file.d).then(function (x) { return x.blob(); }).then(function (bl) { C.saveFile(bl, m3.file.n || "file"); }); } }
+      });
+      $$(".chat-h [data-call]").forEach(function (b) { b.onclick = function () { var video = b.dataset.call === "video"; if (other) startRoom(ev, { video: video, inv: [other] }); else if (g) startRoom(ev, { video: video, inv: (g.members || []).filter(function (u) { return u !== me(); }), title: g.name }); else startRoom(ev, { video: video }); }; });
+      var ge = $("#grpEdit"); if (ge) ge.onclick = function () { groupSheet(ev, g); };
       $("#grpVideo").onclick = function () { startRoom(ev, { video: true }); };
       $("#grpVoice").onclick = function () { startRoom(ev, { video: false }); };
       $("#mtAdd").onclick = function () { meetingSheet(ev); };
@@ -553,7 +654,7 @@
 
   /* new messages: update the open chat at once, and tell the person when they are somewhere else */
   Store.on("chat", function (m) {
-    if (!m || m.f === me() || Date.now() - (m.at || 0) > 120000 || !mineChannel(m.c || "all")) return;
+    if (!m || m.f === me() || Date.now() - (m.at || 0) > 120000 || !mineChannel(m.c || "all", Store.event(m.eventId))) return;
     var r = curRoute(), here = r && r.name === "event" && r.args[0] === m.eventId && r.args[1] === "room" && (chan[m.eventId] || "all") === (m.c || "all") && !document.hidden;
     if (here) return;
     var ev = Store.event(m.eventId), txt = (m.fn || "") + ": " + (m.text || (m.voice ? "🎤 " + T("Voice note") : m.img ? "📷 " + T("Photo") : ""));
