@@ -1559,5 +1559,7 @@ I18N.dicts.sw = {
 "Groups": "Vikundi",
 "Camera": "Kamera",
 "Gallery": "Picha zangu",
-"No messages yet. Say hello!": "Bado hakuna ujumbe. Sema habari!"
+"No messages yet. Say hello!": "Bado hakuna ujumbe. Sema habari!",
+"Show password": "Onyesha nenosiri",
+"Hide password": "Ficha nenosiri"
 };

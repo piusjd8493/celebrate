@@ -263,7 +263,7 @@
       '<p class="muted" style="font-size:17px;max-width:460px">Engagements, weddings, birthdays, graduations, baby showers and anniversaries: from the first plan to the last thank-you.</p>' +
       "<ul><li>Collect contributions with pledges, receipts and reminders</li><li>Your committee works together: chair, secretary, treasurer and members</li><li>Budget, tasks and a readiness score that show where you stand</li><li>Invitations with QR code and RSVP, sent by WhatsApp and SMS</li></ul>" +
       '<p class="small muted" style="margin-top:26px">Works on your phone, your computer and the web.</p></div>' +
-      '<div class="form-side"><div style="display:flex;justify-content:flex-end;margin-bottom:8px">' + langSelect("authLang") + '</div><form class="box" id="authForm" novalidate><div class="mob-hero"><img src="logo.svg" alt=""><h1>Celebrate</h1><p>Events &amp; Memories</p></div>' + form + "</form></div></div>");
+      '<div class="form-side"><div style="display:flex;justify-content:flex-end;margin-bottom:8px;width:100%;max-width:400px">' + langSelect("authLang") + '</div><form class="auth-box" id="authForm" novalidate><div class="mob-hero"><img src="logo.svg" alt=""><h1>Celebrate</h1><p>Events &amp; Memories</p></div>' + form + "</form></div></div>");
     $("#authLang").onchange = function () { I18N.set(this.value); renderAuth(); };
     $$("[data-mode]").forEach(function (b) { b.onclick = function (e) { e.preventDefault(); authMode = b.dataset.mode; renderAuth(); }; });
     $("#authForm").onsubmit = async function (e) {

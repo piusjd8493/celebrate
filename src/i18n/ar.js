@@ -1559,5 +1559,7 @@ I18N.dicts.ar = {
 "Groups": "المجموعات",
 "Camera": "الكاميرا",
 "Gallery": "المعرض",
-"No messages yet. Say hello!": "لا توجد رسائل بعد. قل مرحبًا!"
+"No messages yet. Say hello!": "لا توجد رسائل بعد. قل مرحبًا!",
+"Show password": "إظهار كلمة المرور",
+"Hide password": "إخفاء كلمة المرور"
 };

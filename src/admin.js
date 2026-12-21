@@ -30,7 +30,7 @@
 
   /* ------------------------------------------------------------ sign in */
   function renderLogin(msg) {
-    root.innerHTML = '<div class="auth" style="grid-template-columns:1fr"><div class="form-side"><form class="box" id="lf"><div class="mob-hero" style="display:block"><img src="logo.svg" alt=""><h1>Celebrate Admin</h1><p>For the app owner</p><div style="margin-top:8px">' + langSel() + '</div></div>' +
+    root.innerHTML = '<div class="auth" style="grid-template-columns:1fr"><div class="form-side"><form class="auth-box" id="lf"><div class="mob-hero" style="display:block"><img src="logo.svg" alt=""><h1>Celebrate Admin</h1><p>For the app owner</p><div style="margin-top:8px">' + langSel() + '</div></div>' +
       '<label class="field"><span>Admin email</span><input class="input" name="email" type="email" autocomplete="username" required></label>' +
       '<label class="field"><span>Password</span><input class="input" name="pw" type="password" autocomplete="current-password" required></label>' +
       '<div class="error" id="err">' + esc(msg || "") + '</div><button class="btn gold block">Sign in</button>' +

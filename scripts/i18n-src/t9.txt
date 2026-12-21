@@ -80,3 +80,5 @@ Groups|Vikundi|Groupes|Grupos|Grupos|المجموعات
 Camera|Kamera|Appareil photo|Cámara|Câmara|الكاميرا
 Gallery|Picha zangu|Galerie|Galería|Galeria|المعرض
 No messages yet. Say hello!|Bado hakuna ujumbe. Sema habari!|Pas encore de messages. Dites bonjour !|Aún no hay mensajes. ¡Saluda!|Ainda sem mensagens. Diga olá!|لا توجد رسائل بعد. قل مرحبًا!
+Show password|Onyesha nenosiri|Afficher le mot de passe|Mostrar contraseña|Mostrar senha|إظهار كلمة المرور
+Hide password|Ficha nenosiri|Masquer le mot de passe|Ocultar contraseña|Ocultar senha|إخفاء كلمة المرور

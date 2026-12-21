@@ -1559,5 +1559,7 @@ I18N.dicts.pt = {
 "Groups": "Grupos",
 "Camera": "Câmara",
 "Gallery": "Galeria",
-"No messages yet. Say hello!": "Ainda sem mensagens. Diga olá!"
+"No messages yet. Say hello!": "Ainda sem mensagens. Diga olá!",
+"Show password": "Mostrar senha",
+"Hide password": "Ocultar senha"
 };

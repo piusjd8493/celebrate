@@ -1559,5 +1559,7 @@ I18N.dicts.fr = {
 "Groups": "Groupes",
 "Camera": "Appareil photo",
 "Gallery": "Galerie",
-"No messages yet. Say hello!": "Pas encore de messages. Dites bonjour !"
+"No messages yet. Say hello!": "Pas encore de messages. Dites bonjour !",
+"Show password": "Afficher le mot de passe",
+"Hide password": "Masquer le mot de passe"
 };
