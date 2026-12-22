@@ -205,7 +205,7 @@
     var q = S.q.toLowerCase(), list = S.users.filter(function (u) { return !q || (u.name + " " + u.login + " " + (u.phone || "")).toLowerCase().indexOf(q) >= 0; });
     var evCount = {}; (S.events || []).forEach(function (e) { (e.memberUids || []).forEach(function (m) { evCount[m] = (evCount[m] || 0) + 1; }); });
     var html = '<div class="row" style="margin-bottom:12px"><input class="input" id="q" placeholder="Search name, phone or email" value="' + esc(S.q) + '"><button class="btn" id="rl">Refresh</button></div>' +
-      '<div class="card"><p class="small muted" style="margin-top:0">' + list.length + " of " + S.users.length + ' users</p><div class="tw"><table class="t"><tr><th>Name</th><th>Login</th><th>Type</th><th>Plan</th><th>Events</th><th>Joined</th><th></th></tr>' +
+      '<div class="card"><p class="small muted" style="margin-top:0">' + esc(I18N.t("{n} of {t} users", { n: list.length, t: S.users.length })) + '</p><div class="tw"><table class="t"><tr><th>Name</th><th>Login</th><th>Type</th><th>Plan</th><th>Events</th><th>Joined</th><th></th></tr>' +
       list.slice(0, 300).map(function (u) {
         return "<tr><td><b>" + esc(u.name) + "</b>" + (u.business && u.business.name ? '<div class="tiny muted">' + esc(u.business.name) + " · " + esc(u.business.category || "") + "</div>" : "") + "</td><td>" + esc(u.login) + "</td><td>" + (u.role === "provider" ? "Service provider" : "Customer") + "</td><td>" + esc(planOf(u.id)) + "</td><td>" + (evCount[u.id] || 0) + "</td><td>" + day(u.created) + '</td><td><button class="btn sm" data-give="' + u.id + '">Give plan</button></td></tr>';
       }).join("") + "</table></div></div>";
@@ -273,7 +273,7 @@
     var s = S.seller || {}, p = Object.assign({}, DEFAULT_PRICES, s.prices || {});
     var html = '<form class="card" id="sf" style="max-width:640px"><h3>Prices (TSh per month)</h3><div class="grid g3" style="gap:0 10px">' + Object.keys(PLANS).map(function (k) { return '<label class="field"><span>' + PLANS[k] + '</span><input class="input" type="number" min="0" name="p_' + k + '" value="' + (p[k] || 0) + '"></label>'; }).join("") + "</div>" +
       '<p class="tiny muted" style="margin-top:0">6 months get 10% off and 12 months 15% off in the app.</p>' +
-      '<h3>How users pay you</h3><label class="field"><span>Payment instructions (shown in the app)</span><textarea class="input" name="payTo" rows="4" placeholder="M-Pesa: 0712 345 678 (Your Name)&#10;Airtel Money: 0688 ...&#10;Lipa namba: ...">' + esc(s.payTo || "") + "</textarea></label>" +
+      '<h3>How users pay you</h3><label class="field"><span>Payment instructions (shown in the app)</span><textarea class="input" name="payTo" rows="4" placeholder="M-Pesa: 0712 345 678 (' + esc(I18N.t("Your name")) + ')&#10;Airtel Money: 0688 ...&#10;Lipa namba: ...">' + esc(s.payTo || "") + "</textarea></label>" +
       '<label class="field"><span>Support WhatsApp number (with country code)</span><input class="input" name="whatsapp" placeholder="255712345678" value="' + esc(s.whatsapp || "") + '"></label>' +
       '<button class="btn gold">Save</button></form>' +
       '<div class="card" style="max-width:640px"><h3>Admin account</h3><p class="small muted">' + esc(I18N.t("Signed in as {e}. This is the same admin list as Tanza (admins collection). To add another admin, add their uid to admins in the Firebase console.", { e: auth.currentUser.email })) + "</p></div>";

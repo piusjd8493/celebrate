@@ -1561,5 +1561,9 @@ I18N.dicts.es = {
 "Gallery": "Galería",
 "No messages yet. Say hello!": "Aún no hay mensajes. ¡Saluda!",
 "Show password": "Mostrar contraseña",
-"Hide password": "Ocultar contraseña"
+"Hide password": "Ocultar contraseña",
+"{n} of {t} users": "{n} de {t} usuarios",
+"Give plan": "Dar plan",
+"e.g. New: wedding video invitations": "p. ej. Nuevo: invitaciones de boda en vídeo",
+"6 months get 10% off and 12 months 15% off in the app.": "6 meses tienen un 10 % de descuento y 12 meses un 15 % en la app."
 };

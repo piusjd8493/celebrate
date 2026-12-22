@@ -1561,5 +1561,9 @@ I18N.dicts.ar = {
 "Gallery": "المعرض",
 "No messages yet. Say hello!": "لا توجد رسائل بعد. قل مرحبًا!",
 "Show password": "إظهار كلمة المرور",
-"Hide password": "إخفاء كلمة المرور"
+"Hide password": "إخفاء كلمة المرور",
+"{n} of {t} users": "{n} من {t} مستخدمين",
+"Give plan": "منح باقة",
+"e.g. New: wedding video invitations": "مثال: جديد: دعوات زفاف بالفيديو",
+"6 months get 10% off and 12 months 15% off in the app.": "6 أشهر تحصل على خصم 10% و12 شهرًا على خصم 15% في التطبيق."
 };

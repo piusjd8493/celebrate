@@ -1561,5 +1561,9 @@ I18N.dicts.fr = {
 "Gallery": "Galerie",
 "No messages yet. Say hello!": "Pas encore de messages. Dites bonjour !",
 "Show password": "Afficher le mot de passe",
-"Hide password": "Masquer le mot de passe"
+"Hide password": "Masquer le mot de passe",
+"{n} of {t} users": "{n} utilisateurs sur {t}",
+"Give plan": "Donner un forfait",
+"e.g. New: wedding video invitations": "ex. Nouveau : invitations vidéo de mariage",
+"6 months get 10% off and 12 months 15% off in the app.": "6 mois ont 10 % de réduction et 12 mois 15 % dans l'application."
 };

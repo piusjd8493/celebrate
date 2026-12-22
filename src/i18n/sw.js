@@ -1561,5 +1561,9 @@ I18N.dicts.sw = {
 "Gallery": "Picha zangu",
 "No messages yet. Say hello!": "Bado hakuna ujumbe. Sema habari!",
 "Show password": "Onyesha nenosiri",
-"Hide password": "Ficha nenosiri"
+"Hide password": "Ficha nenosiri",
+"{n} of {t} users": "Watumiaji {n} kati ya {t}",
+"Give plan": "Mpe kifurushi",
+"e.g. New: wedding video invitations": "mf. Mpya: mialiko ya video ya harusi",
+"6 months get 10% off and 12 months 15% off in the app.": "Miezi 6 wanapata punguzo la 10% na miezi 12 punguzo la 15% ndani ya programu."
 };

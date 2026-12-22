@@ -82,3 +82,7 @@ Gallery|Picha zangu|Galerie|Galería|Galeria|المعرض
 No messages yet. Say hello!|Bado hakuna ujumbe. Sema habari!|Pas encore de messages. Dites bonjour !|Aún no hay mensajes. ¡Saluda!|Ainda sem mensagens. Diga olá!|لا توجد رسائل بعد. قل مرحبًا!
 Show password|Onyesha nenosiri|Afficher le mot de passe|Mostrar contraseña|Mostrar senha|إظهار كلمة المرور
 Hide password|Ficha nenosiri|Masquer le mot de passe|Ocultar contraseña|Ocultar senha|إخفاء كلمة المرور
+{n} of {t} users|Watumiaji {n} kati ya {t}|{n} utilisateurs sur {t}|{n} de {t} usuarios|{n} de {t} utilizadores|{n} من {t} مستخدمين
+Give plan|Mpe kifurushi|Donner un forfait|Dar plan|Dar plano|منح باقة
+e.g. New: wedding video invitations|mf. Mpya: mialiko ya video ya harusi|ex. Nouveau : invitations vidéo de mariage|p. ej. Nuevo: invitaciones de boda en vídeo|ex. Novo: convites de casamento em vídeo|مثال: جديد: دعوات زفاف بالفيديو
+6 months get 10% off and 12 months 15% off in the app.|Miezi 6 wanapata punguzo la 10% na miezi 12 punguzo la 15% ndani ya programu.|6 mois ont 10 % de réduction et 12 mois 15 % dans l'application.|6 meses tienen un 10 % de descuento y 12 meses un 15 % en la app.|6 meses têm 10% de desconto e 12 meses 15% na app.|6 أشهر تحصل على خصم 10% و12 شهرًا على خصم 15% في التطبيق.
